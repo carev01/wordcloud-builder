@@ -1,0 +1,11 @@
+<div id="url-actions" class="url-actions">
+  <p><strong>{% if url.decision == "include" %}Included{% else %}Excluded: {{ url.exclude_reason or "unknown" }}{% endif %}</strong>
+     {% if url.manual_override %}(decided by hand; the rules no longer change it){% else %}(decided by the rules){% endif %}</p>
+  <p class="actions">
+    {% if url.decision != "include" %}<button hx-post="/urls/{{ url.id }}/decision" hx-vals='{"decision": "include"}' hx-target="#url-actions" hx-swap="outerHTML">Include this page</button>{% endif %}
+    {% if url.decision != "exclude" %}<button hx-post="/urls/{{ url.id }}/decision" hx-vals='{"decision": "exclude"}' hx-target="#url-actions" hx-swap="outerHTML">Exclude this page</button>{% endif %}
+    {% if url.manual_override %}<button class="quiet" hx-post="/urls/{{ url.id }}/decision" hx-vals='{"decision": "auto"}' hx-target="#url-actions" hx-swap="outerHTML">Let the rules decide again</button>{% endif %}
+    <button class="quiet" hx-post="/urls/{{ url.id }}/rescrape" hx-target="#url-actions" hx-swap="outerHTML">Scrape again</button>
+  </p>
+  {% if requested_run %}<p class="note" role="status">Run {{ requested_run }} was requested for this page. Follow it on the <a href="/runs">Runs</a> screen.</p>{% endif %}
+</div>

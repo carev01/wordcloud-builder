@@ -12,26 +12,29 @@ firecrawl:
   # In-cluster service of the self-hosted Firecrawl (no ingress, no API key)
   url: http://firecrawl-firecrawl-api.firecrawl.svc:3002
 
-# The collection: `cwc collect` = discovery, then scraping. One pod at a time, always:
-# the 1-request-per-2-seconds pacing per domain lives inside that process.
-collect:
-  schedule: "0 6 * * 1"      # Mondays 06:00 UTC, when not suspended
-  suspend: true              # start a run by hand: kubectl create job --from=cronjob/<release>-collect <name>
-  deadlineSeconds: 21600     # 6 h; the full first collection takes about 1 h 15 min
-  backoffLimit: 6            # pod restarts resume the same run
-  reportEverySeconds: 60
+# The worker: the ONE process that executes runs (discover, scrape, analyze). Always a single
+# replica: the 1-request-per-2-seconds pacing per domain lives inside it. Runs are requested from
+# the web UI, by `cwc enqueue`, or by the schedule below; a restarted worker resumes the run it was on.
+worker:
   resources:
-    requests: { cpu: 100m, memory: 256Mi }
-    limits: { memory: 1Gi }
+    requests: { cpu: 250m, memory: 512Mi }
+    limits: { memory: 3Gi }          # tokenizing with spaCy during an analysis
 
-# The analysis: `cwc analyze` = clean and tokenize new or changed documents, then count terms.
-analyze:
-  schedule: "0 12 * * 1"     # Mondays 12:00 UTC, after the collection, when not suspended
-  suspend: true              # by hand: kubectl create job --from=cronjob/<release>-analyze <name>
-  deadlineSeconds: 7200      # the first full pass takes about 15 min; later passes only touch changes
+# The web UI. One replica: counts for new settings run in a background thread of this process.
+web:
   resources:
-    requests: { cpu: 500m, memory: 1Gi }
-    limits: { memory: 3Gi }
+    requests: { cpu: 100m, memory: 384Mi }
+    limits: { memory: 2Gi }
+
+ingress:
+  enabled: true
+  className: traefik
+  host: wordcloud-builder.k3s.home.lan
+
+# Optional schedule: requests a full run (discover, scrape, analyze); the worker executes it.
+schedule:
+  full: "0 6 * * 1"          # Mondays 06:00 UTC, when not suspended
+  suspend: true              # runs are normally started from the web UI
 
 postgres:
   image: postgres:16-alpine

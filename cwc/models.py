@@ -55,7 +55,8 @@ class Run(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[str] = mapped_column(String(20))  # discover, scrape, analyze, full
-    # running, paused (by the user or because Firecrawl is down), interrupted (process stopped), done, failed, cancelled
+    # queued (requested, waiting for the worker), running, paused (by the user or because Firecrawl
+    # is down), interrupted (process stopped), done, failed, cancelled
     status: Mapped[str] = mapped_column(String(20), default="running")
     started_at: Mapped[datetime] = mapped_column(default=utcnow)
     finished_at: Mapped[datetime | None]
@@ -108,6 +109,16 @@ class RunEvent(Base):
     kind: Mapped[str] = mapped_column(String(30))  # breaker_open, firecrawl_down, paused, interrupted, started, finished
     message: Mapped[str] = mapped_column(Text)
     data_json: Mapped[dict[str, Any]] = mapped_column(default=dict)
+
+
+class AppState(Base):
+    """Small facts shared between processes, such as the worker's heartbeat."""
+
+    __tablename__ = "app_state"
+
+    key: Mapped[str] = mapped_column(String(50), primary_key=True)
+    value_json: Mapped[dict[str, Any]] = mapped_column(default=dict)
+    updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
 
 
 class FetchJob(Base):

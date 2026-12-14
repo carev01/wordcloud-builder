@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Summary · Messaging clouds{% endblock %}
+{% block main %}
+<div class="workspace">
+  <aside class="rail">{% include "_filters.html" %}</aside>
+  <section id="panel" class="stage" hx-get="/summary/panel?{{ qs }}" hx-trigger="load">
+    <p class="waiting">Loading the summary…</p>
+  </section>
+</div>
+{% endblock %}

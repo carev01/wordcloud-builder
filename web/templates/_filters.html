@@ -1,0 +1,42 @@
+<form id="filters" class="filters" hx-get="{{ panel_url }}" hx-target="#panel" hx-trigger="change, settings-changed from:body" hx-push-url="false" aria-label="What to count">
+  <input type="hidden" name="layers_set" value="1">
+  <input type="hidden" name="types_set" value="1">
+
+  <fieldset>
+    <legend>Show</legend>
+    {% for name, label in [("mixed", "Words and phrases"), ("words", "Words only"), ("phrases", "Phrases only")] %}
+    <label><input type="radio" name="view" value="{{ name }}" {% if query.view == name %}checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+    <label class="inline">Terms per cloud
+      <select name="top">
+        {% for n in (40, 60, 80, 120, 160) %}<option value="{{ n }}" {% if query.top == n %}selected{% endif %}>{{ n }}</option>{% endfor %}
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Page types</legend>
+    <p class="hint"><button type="button" class="link" onclick="this.closest('fieldset').querySelectorAll('input').forEach(function(i){i.checked=true});htmx.trigger('#filters','change')">All</button>
+       <button type="button" class="link" onclick="this.closest('fieldset').querySelectorAll('input').forEach(function(i){i.checked=false});htmx.trigger('#filters','change')">None</button></p>
+    {% for name, count in page_types %}
+    <label><input type="checkbox" name="type" value="{{ name }}" {% if query.page_types is none or name in query.page_types %}checked{% endif %}>
+      {{ name }} <span class="count">{{ count|thousands }}</span></label>
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Press releases</legend>
+    <label><input type="checkbox" name="history" value="1" {% if query.press_history %}checked{% endif %}> Include releases older than 6 months</label>
+    <p class="hint">Blog posts are always limited to {{ window[0].strftime("%-d %b %Y") }} to {{ window[1].strftime("%-d %b %Y") }}.</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Hide</legend>
+    {% for name in layers %}
+    <label><input type="checkbox" name="layer" value="{{ name }}" {% if name in query.layers %}checked{% endif %}> {{ layer_labels[name] }}</label>
+    {% endfor %}
+  </fieldset>
+</form>
+<section id="term-panel" class="term-panel" aria-live="polite">
+  <p class="hint">Select a word in a cloud, or a term in a table, to compare it across vendors, see its pages, or hide it.</p>
+</section>

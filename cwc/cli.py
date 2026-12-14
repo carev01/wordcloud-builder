@@ -143,7 +143,7 @@ def sample(
 def _latest_scrape_run(session, run_id: int | None = None) -> Run | None:
     if run_id is not None:
         return session.get(Run, run_id)
-    return session.scalar(select(Run).where(Run.kind == "scrape").order_by(Run.id.desc()).limit(1))
+    return session.scalar(select(Run).where(Run.kind.in_(("scrape", "full"))).order_by(Run.id.desc()).limit(1))
 
 
 def _last_event_kind(session, run_id: int) -> str | None:
@@ -334,14 +334,20 @@ def status(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
             typer.echo(f"  event {event.at:%Y-%m-%d %H:%M:%S} {event.kind}: {event.message}")
 
 
-def _load_synonyms():
+def _load_synonyms(session=None):
+    """Synonyms from config/synonyms.yaml plus the ones added from the UI (the `synonyms` table)."""
     import yaml
 
     from cwc.config import ROOT
+    from cwc.models import Synonym
     from cwc.nlp import Synonyms
     from cwc.pipeline import synonyms_fingerprint
 
     mapping = yaml.safe_load((ROOT / "config" / "synonyms.yaml").read_text()) or {}
+    mapping = {str(k): [str(v) for v in vs] for k, vs in mapping.items()}
+    if session is not None:
+        for row in session.scalars(select(Synonym)):
+            mapping.setdefault(row.canonical, []).append(row.variant)
     return Synonyms(mapping), synonyms_fingerprint(mapping)
 
 
@@ -357,12 +363,10 @@ def _load_products():
 
 
 def _analysis_run(session) -> Run:
-    """Analyses hang off a run that carries the blog window: the latest scrape run's, else today's."""
-    scrape_run = _latest_scrape_run(session)
-    run = start_run(session, "analyze", scrape_run.window_end if scrape_run else None)
-    finish_run(session, run, "done")
-    session.commit()
-    return run
+    """The run whose 6-month window the analysis uses (the latest collection)."""
+    from cwc.worker import analysis_window_run
+
+    return analysis_window_run(session)
 
 
 def _print_top(rows, vendor: str, top: int, view: str, page_types: set[str] | None) -> None:
@@ -394,7 +398,7 @@ def analyze(
 
     with _session() as session:
         if not skip_process:
-            synonyms, version = _load_synonyms()
+            synonyms, version = _load_synonyms(session)
             typer.echo("Cleaning and tokenizing documents...")
             stats = process_documents(
                 session, load_nlp(), synonyms, version,
@@ -439,6 +443,60 @@ def terms(
                     typer.echo(f"  {rank:>3}. {term:<34}{score:>7.1f}")
             else:
                 _print_top(rows, slug, top, view, page_types)
+
+
+@app.command()
+def enqueue(
+    kind: Annotated[str, typer.Argument(help="discover, scrape, analyze or full (all three in order).")],
+    vendor: VendorOption = None,
+    limit: Annotated[Optional[int], typer.Option(help="At most this many URLs per vendor.")] = None,
+) -> None:
+    """Request a run; the worker executes it. This is what the schedules call."""
+    from cwc.worker import request_run
+
+    with _session() as session:
+        try:
+            run = request_run(session, kind, _vendors(vendor) if vendor else None, params={"limit": limit} if limit else None)
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc)) from exc
+        session.commit()
+        typer.echo(f"Run {run.id} ({kind}) requested")
+
+
+@app.command()
+def worker() -> None:
+    """Execute requested runs, one at a time, until stopped. Run exactly one of these."""
+    from cwc.worker import run_worker
+
+    settings = Settings.from_env()
+    if not settings.firecrawl_url:
+        typer.echo("FIRECRAWL_URL is not set", err=True)
+        raise typer.Exit(2)
+    upgrade_to_head(settings.database_url)
+    sessions = session_factory(make_engine(settings.database_url))
+
+    async def main() -> None:
+        stop = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        for sig in (signal.SIGTERM, signal.SIGINT):
+            loop.add_signal_handler(sig, stop.set)
+        typer.echo("worker: waiting for runs")
+        await run_worker(sessions, settings.firecrawl_url, stop)
+        typer.echo("worker: stopped")
+
+    asyncio.run(main())
+
+
+@app.command()
+def web(
+    host: Annotated[str, typer.Option()] = "0.0.0.0",
+    port: Annotated[int, typer.Option()] = 8000,
+) -> None:
+    """Serve the web UI."""
+    import uvicorn
+
+    upgrade_to_head(Settings.from_env().database_url)
+    uvicorn.run("web.main:app", host=host, port=port, log_level="info")
 
 
 if __name__ == "__main__":

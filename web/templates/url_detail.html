@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ url.url }} · Messaging clouds{% endblock %}
+{% block main %}
+<article class="detail">
+  <p><a href="/urls">All pages</a></p>
+  <h1>{{ (document.title if document else None) or url.url }}</h1>
+  <p class="address"><a href="{{ url.url }}" target="_blank" rel="noopener">{{ url.url }}</a></p>
+  {% include "_url_actions.html" %}
+  <dl class="facts">
+    <div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>
+    <div><dt>Page type</dt><dd>{{ url.page_type or "other" }}</dd></div>
+    <div><dt>Published</dt><dd>{{ url.published_at.strftime("%-d %b %Y") if url.published_at else "unknown" }}{% if url.date_source %} (from {{ url.date_source }}){% endif %}</dd></div>
+    <div><dt>Last changed, per sitemap</dt><dd>{{ url.sitemap_lastmod.strftime("%-d %b %Y") if url.sitemap_lastmod else "unknown" }}</dd></div>
+    {% if document %}
+    <div><dt>Scraped</dt><dd>{{ document.fetched_at|ago }}</dd></div>
+    <div><dt>Words</dt><dd>{{ document.word_count|thousands }}</dd></div>
+    <div><dt>Language</dt><dd>{{ document.lang_detected or "not checked yet" }}</dd></div>
+    {% endif %}
+    {% if url.canonical_url %}<div><dt>Canonical address</dt><dd>{{ url.canonical_url }}</dd></div>{% endif %}
+  </dl>
+  {% if jobs %}
+  <h2>Scrape history</h2>
+  <table class="data compact">
+    <thead><tr><th>Run</th><th>Result</th><th class="num">Attempts</th><th>Note</th><th>When</th></tr></thead>
+    <tbody>{% for job, kind in jobs %}<tr><td>{{ job.run_id }} ({{ kind }})</td><td>{{ job.state }}</td><td class="num">{{ job.attempts }}</td><td>{{ job.last_error or "" }}</td><td>{{ job.updated_at|ago }}</td></tr>{% endfor %}</tbody>
+  </table>
+  {% endif %}
+  <h2>Text that is counted</h2>
+  {% if document and document.clean_text %}
+  <pre class="clean">{{ document.clean_text }}</pre>
+  {% elif document %}
+  <p class="hint">This page is stored but has not been analyzed yet. Request an “Analyze” run on the Runs screen.</p>
+  <pre class="clean">{{ document.markdown }}</pre>
+  {% else %}
+  <p class="hint">No stored page. {% if url.decision == "include" %}It is scraped on the next run.{% else %}Excluded pages are not scraped.{% endif %}</p>
+  {% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% if state == "counting" %}
+<div class="waiting" hx-get="{{ poll_url }}" hx-trigger="every 2s" hx-target="#panel" hx-swap="innerHTML">
+  <p><strong>Counting terms for these settings.</strong></p>
+  <p>The first time a combination is used it takes about 30 seconds. After that it is instant.</p>
+  <div class="progress-bar" role="progressbar" aria-label="Counting"><span></span></div>
+</div>
+{% else %}
+<div class="waiting error" role="alert">
+  <p><strong>Counting failed.</strong> {{ state }}</p>
+  <p><button hx-get="{{ poll_url }}" hx-target="#panel">Try again</button></p>
+</div>
+{% endif %}

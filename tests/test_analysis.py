@@ -216,6 +216,17 @@ def test_run_analysis_stores_counts_and_reuses_them_for_the_same_settings(tmp_pa
 # ---- press window ---------------------------------------------------------------------------
 
 
+_open_sessions = []
+
+
+@pytest.fixture(autouse=True)
+def _close_sessions():
+    """An open session holds locks on PostgreSQL and blocks the next test's schema reset."""
+    yield
+    while _open_sessions:
+        _open_sessions.pop().close()
+
+
 def corpus(tmp_path, entries):
     """entries: (page_type, published_at or None). Returns (session, run)."""
     from datetime import date
@@ -224,6 +235,7 @@ def corpus(tmp_path, entries):
     from cwc.models import DocTokens, Document, Url, Vendor
 
     s = session_factory(make_test_engine(tmp_path))()
+    _open_sessions.append(s)
     run = start_run(s, "analyze", today=date(2026, 12, 14))
     vendor = Vendor(slug="veeam", name="Veeam", base_url="https://www.veeam.com", rules_file="x")
     s.add(vendor)

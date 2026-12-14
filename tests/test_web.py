@@ -1,0 +1,257 @@
+"""The web UI, driven through its HTTP routes on a small seeded database."""
+
+from datetime import date
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+
+from cwc.db import create_all, make_engine, session_factory
+from cwc.discovery.run import start_run
+from cwc.models import DocTokens, Document, FetchJob, Run, Stopword, Synonym, Url, Vendor
+from web.main import create_app
+
+VENDORS = {"veeam": "data resilience backup", "cohesity": "data security backup", "rubrik": "cyber recovery backup"}
+
+
+@pytest.fixture
+def app(tmp_path):
+    import os
+
+    url = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{tmp_path / 'web.sqlite3'}"
+    engine = make_engine(url)
+    if os.environ.get("TEST_DATABASE_URL"):
+        from cwc.models import Base
+
+        Base.metadata.drop_all(engine)
+    create_all(engine)
+    with session_factory(engine)() as s:
+        run = start_run(s, "scrape", today=date(2026, 12, 14))
+        run.status = "done"
+        for slug, text in VENDORS.items():
+            vendor = Vendor(slug=slug, name=slug.capitalize(), base_url=f"https://www.{slug}.com", rules_file="x")
+            s.add(vendor)
+            s.flush()
+            for i in range(6):
+                page_type = "blog" if i < 2 else "product"
+                row = Url(vendor_id=vendor.id, url=f"https://www.{slug}.com/page-{i}", url_norm=f"https://www.{slug}.com/page-{i}",
+                          source="sitemap", decision="include", page_type=page_type, first_seen_run=run.id, last_seen_run=run.id,
+                          published_at=date(2026, 11, 1) if page_type == "blog" else None)
+                s.add(row)
+                s.flush()
+                doc = Document(url_id=row.id, content_hash=f"{slug}{i}", markdown="# Page\n\nSome copy.", clean_text=f"Clean text {i} about {text}",
+                               title=f"{slug} page {i}", word_count=120, lang_detected="en", is_current=True)
+                s.add(doc)
+                s.flush()
+                s.add(DocTokens(document_id=doc.id, segments=f"{text}\nransomware", n_tokens=4, clean_hash=f"{slug}{i}", nlp_version="t"))
+                s.add(FetchJob(url_id=row.id, run_id=run.id, state="done", attempts=1))
+            excluded = Url(vendor_id=vendor.id, url=f"https://www.{slug}.com/kb1", url_norm=f"https://www.{slug}.com/kb1", source="sitemap",
+                           decision="exclude", exclude_reason="kb", first_seen_run=run.id, last_seen_run=run.id)
+            s.add(excluded)
+        s.commit()
+    return create_app(url, count_in_background=False)
+
+
+@pytest.fixture
+def client(app):
+    with TestClient(app) as c:
+        yield c
+
+
+def db(app):
+    return app.state.sessions()
+
+
+def test_health_and_home(client):
+    assert client.get("/healthz").json() == {"status": "ok"}
+    assert client.get("/", follow_redirects=False).status_code in (302, 307)
+
+
+# ---- runs: acceptance "start and pause a run from the UI" ------------------------------------
+
+
+def test_runs_page_lists_runs_and_worker_state(client):
+    page = client.get("/runs")
+    assert page.status_code == 200
+    assert "Start a run" in page.text and "done" in page.text
+    assert "worker has not been seen" in page.text.lower()
+
+
+def test_start_a_run_from_the_ui(client, app):
+    response = client.post("/runs", data={"kind": "full", "vendor": ["veeam", "rubrik"], "limit": "5"})
+    assert response.status_code == 200
+    with db(app) as s:
+        run = s.scalar(select(Run).order_by(Run.id.desc()))
+        assert (run.kind, run.status) == ("full", "queued")
+        assert run.params_json["vendors"] == ["veeam", "rubrik"] and run.params_json["limit"] == 5
+    assert "queued" in response.text
+
+
+def test_pause_resume_and_cancel_from_the_ui(client, app):
+    client.post("/runs", data={"kind": "scrape", "vendor": ["veeam"]})
+    with db(app) as s:
+        run_id = s.scalar(select(func.max(Run.id)))
+    assert "paused" in client.post(f"/runs/{run_id}/pause").text
+    with db(app) as s:
+        assert s.get(Run, run_id).status == "paused"
+    client.post(f"/runs/{run_id}/resume")
+    with db(app) as s:
+        assert s.get(Run, run_id).status == "queued"
+    client.post(f"/runs/{run_id}/cancel")
+    with db(app) as s:
+        assert s.get(Run, run_id).status == "cancelled"
+
+
+def test_retry_failed_puts_jobs_back_and_requeues_the_run(client, app):
+    with db(app) as s:
+        run = s.scalar(select(Run).where(Run.kind == "scrape"))
+        job = s.scalar(select(FetchJob).where(FetchJob.run_id == run.id))
+        job.state, job.last_error = "failed", "HTTP 404"
+        s.commit()
+        run_id = run.id
+    client.post(f"/runs/{run_id}/retry-failed")
+    with db(app) as s:
+        assert s.get(Run, run_id).status == "queued"
+        assert s.scalar(select(func.count()).select_from(FetchJob).where(FetchJob.state == "pending")) == 1
+
+
+def test_unknown_run_kind_is_rejected_with_a_message(client):
+    response = client.post("/runs", data={"kind": "everything"})
+    assert response.status_code == 400 and "unknown run kind" in response.text
+
+
+# ---- urls --------------------------------------------------------------------------------
+
+
+def test_url_inventory_filters(client):
+    page = client.get("/urls", params={"vendor": "veeam", "decision": "exclude"})
+    # the table shows the path; the vendor has its own column
+    assert ">kb1<" in page.text and ">page-0<" not in page.text and "excluded: kb" in page.text
+    page = client.get("/urls", params={"q": "page-3", "vendor": "rubrik"})
+    assert ">page-3<" in page.text and ">page-2<" not in page.text and "1 pages match" in page.text
+
+
+def test_url_detail_shows_the_cleaned_text(client, app):
+    with db(app) as s:
+        url_id = s.scalar(select(Url.id).where(Url.url == "https://www.veeam.com/page-0"))
+    page = client.get(f"/urls/{url_id}")
+    assert "Clean text 0 about data resilience backup" in page.text
+
+
+def test_manual_override_and_clearing_it(client, app):
+    with db(app) as s:
+        url_id = s.scalar(select(Url.id).where(Url.url == "https://www.veeam.com/kb1"))
+    client.post(f"/urls/{url_id}/decision", data={"decision": "include"})
+    with db(app) as s:
+        row = s.get(Url, url_id)
+        assert (row.decision, row.manual_override, row.exclude_reason) == ("include", True, None)
+    client.post(f"/urls/{url_id}/decision", data={"decision": "exclude"})
+    with db(app) as s:
+        row = s.get(Url, url_id)
+        assert (row.decision, row.manual_override, row.exclude_reason) == ("exclude", True, "manual")
+
+
+def test_scrape_again_requests_a_run_for_that_url_only(client, app):
+    with db(app) as s:
+        url_id = s.scalar(select(Url.id).where(Url.url == "https://www.cohesity.com/page-1"))
+    client.post(f"/urls/{url_id}/rescrape")
+    with db(app) as s:
+        run = s.scalar(select(Run).order_by(Run.id.desc()))
+        assert (run.kind, run.status, run.params_json["url_ids"], run.params_json["force"]) == ("scrape", "queued", [url_id], True)
+        assert run.params_json["vendors"] == ["cohesity"]
+
+
+# ---- word clouds: acceptance "export PNG and PDF of the three word clouds" ---------------------
+
+
+def test_cloud_screen_shows_three_clouds_with_their_terms(client):
+    assert client.get("/clouds").status_code == 200
+    panel = client.get("/clouds/panel")
+    assert panel.status_code == 200
+    for name in ("Veeam", "Cohesity", "Rubrik"):
+        assert name in panel.text
+    assert panel.text.count("<svg") == 3
+    assert "resilience" in panel.text and "ransomware" in panel.text
+
+
+def test_cloud_png_svg_and_pdf_exports(client):
+    png = client.get("/clouds/veeam.png")
+    assert png.headers["content-type"] == "image/png" and png.content[:8] == b"\x89PNG\r\n\x1a\n"
+    assert "attachment" in client.get("/clouds/veeam.png", params={"download": 1}).headers["content-disposition"]
+    svg = client.get("/clouds/rubrik.svg")
+    assert svg.headers["content-type"].startswith("image/svg+xml") and "cyber" in svg.text
+    pdf = client.get("/clouds/export.pdf")
+    assert pdf.headers["content-type"] == "application/pdf" and pdf.content[:5] == b"%PDF-" and len(pdf.content) > 20_000
+
+
+def test_page_type_and_view_filters_change_the_cloud(client):
+    words = client.get("/clouds/panel", params={"view": "words", "top": 50})
+    assert "data resilience" not in words.text
+    phrases = client.get("/clouds/panel", params={"view": "phrases", "top": 50})
+    assert "data resilience" in phrases.text
+    blog_only = client.get("/clouds/panel", params={"types_set": 1, "type": ["blog"]})
+    assert "2 pages" in blog_only.text
+
+
+def test_hiding_a_term_from_the_cloud(client, app):
+    assert "ransomware" in client.get("/clouds/panel").text
+    response = client.post("/stopwords", data={"term": "ransomware", "scope": "global"})
+    assert response.status_code == 200
+    with db(app) as s:
+        assert s.scalar(select(Stopword.term)) == "ransomware"
+    assert ">ransomware<" not in client.get("/clouds/panel").text
+
+
+def test_term_panel_compares_vendors_and_lists_pages(client):
+    panel = client.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"})
+    assert "data resilience" in panel.text
+    assert "veeam.com/page-0" in panel.text
+    assert "Hide" in panel.text
+
+
+def test_adding_a_synonym_requests_a_new_analysis(client, app):
+    client.post("/synonyms", data={"variant": "cyber recovery", "canonical": "cyber resilience"})
+    with db(app) as s:
+        assert s.scalar(select(Synonym.canonical)) == "cyber resilience"
+        run = s.scalar(select(Run).order_by(Run.id.desc()))
+        assert (run.kind, run.status) == ("analyze", "queued")
+
+
+def test_counting_in_the_background_shows_a_waiting_state_then_the_clouds(tmp_path, app):
+    background = create_app(str(app.state.database_url), count_in_background=True)
+    with TestClient(background) as c:
+        first = c.get("/clouds/panel")
+        assert first.status_code == 200
+        for _ in range(100):
+            panel = c.get("/clouds/panel")
+            if "<svg" in panel.text:
+                break
+            assert "Counting" in panel.text and "every" in panel.text  # keeps polling
+            import time
+
+            time.sleep(0.1)
+        assert panel.text.count("<svg") == 3
+
+
+# ---- summary: acceptance "export the summary table as CSV" -----------------------------------
+
+
+def test_summary_page_has_a_table_per_vendor(client):
+    page = client.get("/summary")
+    assert page.status_code == 200
+    panel = client.get("/summary/panel")
+    for name in ("Veeam", "Cohesity", "Rubrik"):
+        assert name in panel.text
+    assert "blog posts" in panel.text.lower() and "Most distinctive" in panel.text
+
+
+def test_summary_csv_and_xlsx_exports(client):
+    csv_file = client.get("/summary/export.csv")
+    assert csv_file.headers["content-type"].startswith("text/csv")
+    assert "attachment" in csv_file.headers["content-disposition"]
+    lines = csv_file.text.splitlines()
+    assert lines[0] == "vendor,section,item,value,pages"
+    assert any(line.startswith("Veeam,totals,pages,6") for line in lines)
+    assert any("top terms" in line and "backup" in line for line in lines)
+    xlsx = client.get("/summary/export.xlsx")
+    assert xlsx.content[:2] == b"PK"

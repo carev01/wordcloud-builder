@@ -1,0 +1,37 @@
+<div class="stage-head">
+  <p class="settings">{{ query.describe() }}.</p>
+  <p class="exports">
+    <a class="button" href="/summary/export.csv?{{ qs }}">Download CSV</a>
+    <a class="button quiet" href="/summary/export.xlsx?{{ qs }}">Download Excel</a>
+  </p>
+</div>
+<div class="summaries">
+  {% for s in summaries %}
+  <section class="summary" data-vendor="{{ s.slug }}">
+    <h2><span class="dot" style="background: {{ vendor_colours.get(s.slug, '#5c6b7e') }}"></span>{{ s.name }}</h2>
+    <dl class="facts">
+      <div><dt>Pages</dt><dd>{{ s.pages|thousands }}</dd></div>
+      <div><dt>Blog posts in the window</dt><dd>{{ s.blog_posts|thousands }}</dd></div>
+      <div><dt>Counted words</dt><dd>{{ s.words|thousands }}</dd></div>
+    </dl>
+    <h3>Pages by type</h3>
+    <table class="data compact"><tbody>
+      {% for name, count in s.pages_by_type.items() %}<tr><td>{{ name }}</td><td class="num">{{ count|thousands }}</td></tr>{% endfor %}
+    </tbody></table>
+    <h3>Top 20 terms</h3>
+    <table class="data compact">
+      <thead><tr><th>Term</th><th class="num">Per 10,000 words</th><th class="num">Pages</th></tr></thead>
+      <tbody>
+      {% for term, rate, pages in s.top_terms %}
+        <tr><td><button class="link" data-term="{{ term }}">{{ term }}</button></td><td class="num">{{ "%.1f"|format(rate) }}</td><td class="num">{{ pages|thousands }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <h3>Most distinctive</h3>
+    <p class="hint">Said much more by {{ s.name }} than by the other two.</p>
+    <ol class="distinctive">
+      {% for term, score in s.distinctive %}<li><button class="link" data-term="{{ term }}">{{ term }}</button></li>{% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

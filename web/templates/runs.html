@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Runs · Messaging clouds{% endblock %}
+{% block main %}
+<div class="workspace">
+  <aside class="rail">
+    <form class="filters" hx-post="/runs" hx-target="#runs" hx-on::after-request="if(event.detail.failed){document.getElementById('run-error').textContent=event.detail.xhr.responseText}else{document.getElementById('run-error').textContent=''}">
+      <h2>Start a run</h2>
+      <fieldset>
+        <legend>What</legend>
+        {% for kind, label in kind_labels.items() %}
+        <label><input type="radio" name="kind" value="{{ kind }}" {% if loop.first %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>Vendors</legend>
+        {% for slug in vendors %}
+        <label><input type="checkbox" name="vendor" value="{{ slug }}" checked> {{ slug|capitalize }}</label>
+        {% endfor %}
+      </fieldset>
+      <label class="inline">Pages per vendor, at most <input name="limit" inputmode="numeric" size="5" placeholder="all"></label>
+      <p class="hint">Scraping sends one request every 2 seconds per site. A full first collection takes about 2 hours; later runs only fetch new pages.</p>
+      <button>Request run</button>
+      <p id="run-error" class="error" role="alert"></p>
+    </form>
+  </aside>
+  <section id="runs" class="stage" hx-get="/runs/table" hx-trigger="every 3s" hx-swap="innerHTML">
+    {% include "_runs_table.html" %}
+  </section>
+</div>
+{% endblock %}

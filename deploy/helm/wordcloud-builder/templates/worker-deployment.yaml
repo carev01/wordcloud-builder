@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-worker
+  labels: {{- include "wcb.labels" . | nindent 4 }}
+spec:
+  replicas: 1                     # never more: one scraper, one pace per domain
+  strategy: { type: Recreate }    # the old worker stops before the new one starts
+  selector:
+    matchLabels: { app.kubernetes.io/instance: {{ .Release.Name }}, app.kubernetes.io/component: worker }
+  template:
+    metadata:
+      labels:
+        {{- include "wcb.labels" . | nindent 8 }}
+        app.kubernetes.io/component: worker
+    spec:
+      # time for requests in flight to finish after SIGTERM; the run is then marked interrupted and resumed
+      terminationGracePeriodSeconds: 150
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: worker
+          image: {{ include "wcb.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: ["worker"]          # migrates the database, then waits for runs
+          envFrom: [{ configMapRef: { name: {{ .Release.Name }}-config } }]
+          env: {{- include "wcb.env" . | nindent 12 }}
+          resources: {{- toYaml .Values.worker.resources | nindent 12 }}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Pages · Messaging clouds{% endblock %}
+{% block main %}
+<div class="workspace">
+  <aside class="rail">
+    <form class="filters" hx-get="/urls" hx-target="#urls" hx-trigger="change, keyup changed delay:400ms from:input[name=q]" hx-push-url="true">
+      <h2>Find pages</h2>
+      <label class="stacked">Address contains <input type="search" name="q" value="{{ filters.q }}" placeholder="for example /blog/"></label>
+      <label class="stacked">Vendor
+        <select name="vendor"><option value="">All</option>{% for slug in vendors %}<option value="{{ slug }}" {% if filters.vendor == slug %}selected{% endif %}>{{ slug|capitalize }}</option>{% endfor %}</select></label>
+      <label class="stacked">Page type
+        <select name="page_type"><option value="">All</option>{% for t in types %}<option {% if filters.page_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+      <label class="stacked">Decision
+        <select name="decision"><option value="">Included and excluded</option><option value="include" {% if filters.decision == "include" %}selected{% endif %}>Included</option><option value="exclude" {% if filters.decision == "exclude" %}selected{% endif %}>Excluded</option></select></label>
+      <label class="stacked">Reason for exclusion
+        <select name="reason"><option value="">Any</option>{% for r in reasons %}<option {% if filters.reason == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+      <label class="stacked">Stored page
+        <select name="has_document"><option value="">Either</option><option value="yes" {% if filters.has_document == "yes" %}selected{% endif %}>Has one</option><option value="no" {% if filters.has_document == "no" %}selected{% endif %}>Has none</option></select></label>
+    </form>
+  </aside>
+  <section id="urls" class="stage">{% include "_urls_table.html" %}</section>
+</div>
+{% endblock %}

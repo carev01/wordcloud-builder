@@ -16,7 +16,8 @@ COPY config ./config
 # Editable install (uv's default): `cwc init-db` finds alembic.ini and config/ next to cwc/.
 RUN uv sync --frozen --no-dev
 
-ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1
+# MPLCONFIGDIR: matplotlib needs a writable cache directory, and the container runs as nobody.
+ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 MPLCONFIGDIR=/tmp/matplotlib
 # DATABASE_URL and FIRECRAWL_URL come from the environment (Helm values in the cluster).
 USER nobody
 ENTRYPOINT ["cwc"]

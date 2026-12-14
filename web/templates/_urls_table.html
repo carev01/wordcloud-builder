@@ -1,0 +1,27 @@
+<div class="stage-head">
+  <p class="settings">{{ total|thousands }} pages match.</p>
+  <p class="pager">
+    {% if p > 1 %}<a class="button quiet" hx-get="/urls?{{ base }}&p={{ p - 1 }}" hx-target="#urls" href="/urls?{{ base }}&p={{ p - 1 }}">Previous</a>{% endif %}
+    Page {{ p }} of {{ pages|thousands }}
+    {% if p < pages %}<a class="button quiet" hx-get="/urls?{{ base }}&p={{ p + 1 }}" hx-target="#urls" href="/urls?{{ base }}&p={{ p + 1 }}">Next</a>{% endif %}
+  </p>
+</div>
+{% if not rows %}
+<p class="waiting">No page matches these filters. Clear one of them, or run a discovery on the Runs screen if the inventory is empty.</p>
+{% else %}
+<table class="data urls">
+  <thead><tr><th>Page</th><th>Vendor</th><th>Type</th><th>Decision</th><th>Published</th><th>Stored</th></tr></thead>
+  <tbody>
+  {% for url, slug, has_doc in rows %}
+    <tr>
+      <td class="address"><a href="/urls/{{ url.id }}">{{ url.url.split("://")[1].split("/", 1)[1] if "/" in url.url.split("://")[1] else "/" }}</a></td>
+      <td><span class="dot" style="background: {{ vendor_colours.get(slug, '#5c6b7e') }}"></span>{{ slug|capitalize }}</td>
+      <td>{{ url.page_type or "other" }}</td>
+      <td>{% if url.decision == "include" %}included{% else %}excluded: {{ url.exclude_reason or "unknown" }}{% endif %}{% if url.manual_override %} <span class="count">(by hand)</span>{% endif %}</td>
+      <td>{{ url.published_at.strftime("%-d %b %Y") if url.published_at else "" }}</td>
+      <td>{{ "yes" if has_doc else "" }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}

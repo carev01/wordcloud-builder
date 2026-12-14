@@ -1,0 +1,48 @@
+<p class="worker {% if not worker_alive %}down{% endif %}" role="status">
+  {% if worker_alive %}Worker is running{% if worker_run %}, on run {{ worker_run }}{% endif %} (seen {{ worker_seen|ago }}).
+  {% elif worker_seen %}The worker has not been seen since {{ worker_seen|ago }}. Requested runs wait until it is back.
+  {% else %}The worker has not been seen yet. Requested runs wait until it starts.{% endif %}
+</p>
+{% if not runs %}
+<p class="waiting">No runs yet. Request one on the left.</p>
+{% endif %}
+{% for item in runs %}
+{% set run = item.run %}
+<article class="run status-{{ run.status }}">
+  <header>
+    <h2>Run {{ run.id }} <span class="kind">{{ run.kind }}</span></h2>
+    <span class="badge {{ run.status }}">{{ run.status }}</span>
+    <span class="meta">{% if run.params_json.get("stage") and run.status in ("running", "paused", "interrupted", "queued") %}stage: {{ run.params_json.stage }}, {% endif %}requested {{ run.started_at|ago }}{% if run.finished_at %}, finished {{ run.finished_at|ago }}{% endif %}</span>
+    <span class="actions">
+      {% if run.status in ("queued", "running", "interrupted") %}<button hx-post="/runs/{{ run.id }}/pause" hx-target="#runs">Pause</button>{% endif %}
+      {% if run.status in ("paused", "interrupted", "failed") %}<button hx-post="/runs/{{ run.id }}/resume" hx-target="#runs">Resume</button>{% endif %}
+      {% if item.failed and run.status in ("done", "failed", "cancelled", "paused", "interrupted") %}<button class="quiet" hx-post="/runs/{{ run.id }}/retry-failed" hx-target="#runs">Retry {{ item.failed }} failed</button>{% endif %}
+      {% if run.status in ("queued", "running", "paused", "interrupted", "failed") %}<button class="quiet" hx-post="/runs/{{ run.id }}/cancel" hx-target="#runs" hx-confirm="Cancel run {{ run.id }}? Pages already stored are kept.">Cancel</button>{% endif %}
+    </span>
+  </header>
+  {% if item.progress %}
+  <table class="data compact progress">
+    <thead><tr><th>Vendor</th><th class="num">Stored</th><th class="num">Dropped</th><th class="num">Failed</th><th class="num">To do</th><th>Progress</th></tr></thead>
+    <tbody>
+    {% for slug, states in item.progress|dictsort %}
+      {% set total = states.values()|sum %}
+      {% set todo = states.get("pending", 0) + states.get("retry_wait", 0) + states.get("in_progress", 0) %}
+      <tr>
+        <td><span class="dot" style="background: {{ vendor_colours.get(slug, '#5c6b7e') }}"></span>{{ slug|capitalize }}</td>
+        <td class="num">{{ states.get("done", 0)|thousands }}</td>
+        <td class="num">{{ states.get("excluded", 0)|thousands }}</td>
+        <td class="num">{{ states.get("failed", 0)|thousands }}</td>
+        <td class="num">{{ todo|thousands }}</td>
+        <td><div class="meter" role="img" aria-label="{{ ((total - todo) * 100 // total) if total else 0 }}% handled"><span style="width: {{ ((total - todo) * 100 / total) if total else 0 }}%"></span></div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+  {% if item.events %}
+  <ul class="events">
+    {% for event in item.events %}<li><time>{{ event.at.strftime("%-d %b %H:%M") }} UTC</time> {{ event.message }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endfor %}

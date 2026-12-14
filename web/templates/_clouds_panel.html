@@ -1,0 +1,38 @@
+<div class="stage-head">
+  <p class="settings">{{ query.describe() }}.</p>
+  <p class="exports">
+    <a class="button" href="/clouds/export.pdf?{{ qs }}">Download PDF (all three)</a>
+  </p>
+</div>
+<div class="clouds">
+  {% for cloud in clouds %}
+  <figure class="cloud" data-vendor="{{ cloud.slug }}">
+    <figcaption>
+      <span class="vendor"><span class="dot" style="background: {{ vendor_colours.get(cloud.slug, '#5c6b7e') }}"></span>{{ cloud.name }}</span>
+      <span class="meta">{{ cloud.documents|thousands }} pages</span>
+      <span class="downloads">
+        <a href="/clouds/{{ cloud.slug }}.png?{{ qs }}&download=1">PNG</a>
+        <a href="/clouds/{{ cloud.slug }}.svg?{{ qs }}&download=1">SVG</a>
+      </span>
+    </figcaption>
+    <div class="paper">{{ svgs[cloud.slug]|safe }}</div>
+    <details>
+      <summary>As a table</summary>
+      <table class="data">
+        <thead><tr><th>Term</th><th class="num">Weight</th><th class="num">Pages</th><th class="num">Per 10,000</th></tr></thead>
+        <tbody>
+          {% for t in cloud.terms[:40] %}
+          <tr><td><button class="link" data-term="{{ t.term }}">{{ t.term }}</button></td><td class="num">{{ t.weight|thousands }}</td><td class="num">{{ t.pages|thousands }}</td><td class="num">{{ "%.1f"|format(t.rate) }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  </figure>
+  {% endfor %}
+</div>
+<div class="legend" aria-label="How to read the clouds">
+  <span>Size: how often a term occurs within that vendor (at most 5 occurrences counted per page).</span>
+  <span class="scale">Colour, same scale in all three: fewer
+    {% for step in ramp %}<i style="background: {{ step }}"></i>{% endfor %}
+    more, up to {{ "%.0f"|format(scale_top) }} per 10,000 words</span>
+</div>

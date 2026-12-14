@@ -53,6 +53,7 @@ def enqueue(
     vendor_ids: list[int] | None = None,
     limit_per_vendor: int | None = None,
     force: bool = False,
+    url_ids: list[int] | None = None,
 ) -> int:
     """Create a pending job for every included URL that has no current document (all of them with force)."""
     vendors = vendor_ids or list(session.scalars(select(Vendor.id).where(Vendor.enabled)))
@@ -60,6 +61,8 @@ def enqueue(
     for vendor_id in vendors:
         already = select(FetchJob.url_id).where(FetchJob.run_id == run.id)
         query = select(Url.id).where(Url.vendor_id == vendor_id, Url.decision == "include", Url.id.not_in(already))
+        if url_ids is not None:
+            query = query.where(Url.id.in_(url_ids))
         if not force:
             query = query.where(Url.id.not_in(select(Document.url_id).where(Document.is_current)))
         query = query.order_by(Url.id)

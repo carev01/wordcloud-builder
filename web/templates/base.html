@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Messaging clouds{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+<header class="masthead">
+  <a class="brand" href="/clouds">Messaging clouds</a>
+  <nav aria-label="Screens">
+    <a href="/clouds" {% if active == "clouds" %}aria-current="page"{% endif %}>Word clouds</a>
+    <a href="/summary" {% if active == "summary" %}aria-current="page"{% endif %}>Summary</a>
+    <a href="/urls" {% if active == "urls" %}aria-current="page"{% endif %}>Pages</a>
+    <a href="/runs" {% if active == "runs" %}aria-current="page"{% endif %}>Runs</a>
+  </nav>
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+<script>
+// Clicking a word in a cloud, or a term in a table, opens its details beside the filters.
+document.addEventListener('click', function (event) {
+  var word = event.target.closest('.cloud svg text, [data-term]');
+  if (!word) return;
+  var holder = word.closest('[data-vendor]');
+  var panel = document.getElementById('term-panel');
+  if (!holder || !panel) return;
+  var term = word.dataset.term || word.textContent.trim();
+  var form = document.getElementById('filters');
+  var qs = form ? new URLSearchParams(new FormData(form)).toString() : '';
+  htmx.ajax('GET', '/terms/panel?vendor=' + encodeURIComponent(holder.dataset.vendor) + '&term=' + encodeURIComponent(term) + '&' + qs, {target: '#term-panel', swap: 'innerHTML'});
+  panel.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+});
+</script>
+</body>
+</html>
