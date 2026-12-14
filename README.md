@@ -3,7 +3,7 @@
 One word cloud per vendor (Veeam, Cohesity, Rubrik) from their English marketing pages and the last
 six months of blog posts. The plan is in `PLAN.md`; progress reports are in `docs/`.
 
-Status: Phase 4 of 5 done (collection, analysis, web UI). Incremental refresh is Phase 5.
+Status: all five phases of PLAN.md are done. Follow-up work is listed in `docs/BACKLOG.md`.
 
 ![Word clouds screen](docs/img/word-clouds.png)
 

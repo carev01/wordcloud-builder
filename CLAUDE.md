@@ -1,8 +1,8 @@
 # Competitive word clouds (Veeam, Cohesity, Rubrik)
 
 Builds one word cloud per vendor from English marketing pages and blog posts of the last 6 months.
-`PLAN.md` is the spec. Work proceeds phase by phase; do not start a phase before the previous
-phase's report has been reviewed. Phase reports live in `docs/` (`docs/phase0.md` is the first).
+`PLAN.md` is the spec; its five phases are done and reported in `docs/phase0.md` to `docs/phase5.md`.
+Requested follow-up work, with the owner's answers, is in `docs/BACKLOG.md`.
 
 ## Stack
 
@@ -129,6 +129,10 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Stopword, brand, person and synonym lists live in `config/stopwords/` and `config/synonyms.yaml`.
   A word that should not rank gets added there with a test in `tests/test_analysis.py` if it is a rule.
 - Never `alembic downgrade` a database whose data matters: the Phase 3 downgrade drops `doc_tokens`.
+- What a run fetches is decided in one place, `queue.enqueue` (new, changed, aged, retry, forced).
+  Refresh ages per page type are in each site's YAML under `refresh:`.
+- URLs are never deleted: a page that leaves the sitemaps gets `removed_at`, and is neither fetched nor counted.
+- Column widths matter: SQLite ignores them, PostgreSQL does not. CI runs the database tests on PostgreSQL.
 - Queue transitions go through `cwc/queue.py`; nothing else writes `fetch_jobs.state`.
 - Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
 - The UI is server-rendered: Jinja2 templates in `web/templates` (fragments start with `_`), HTMX for

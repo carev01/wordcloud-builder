@@ -62,12 +62,11 @@ kubectl -n $NS create secret generic wordcloud-builder-secrets \
 ## To enable the weekly schedule
 
 Set `schedule.suspend: false` in `values-homelab.yaml` and upgrade. The default is Mondays 06:00
-UTC: a full run (discover, scrape, analyze). Until Phase 5 (incremental refresh) a run only fetches
-URLs that have no document yet, so it picks up new pages and posts but does not re-check changed ones.
+UTC: a full run (discover, scrape, analyze). A run only fetches pages that are new, changed on the
+site, or past their refresh age (see `docs/phase5.md`), so a weekly run is a few minutes on a quiet week.
 
 ## Known gaps
 
 - No backup of the PostgreSQL volume (vendorkb has a Kasten policy that could be copied).
 - `playwright-service` is unused; the plain HTTP engine needs no browser.
-- `wordcloud-builder.k3s.home.lan` needs a DNS record (an alias of `srv-k3s.home.lan`, like the sibling apps).
 - The UI has no login; it relies on the LAN.

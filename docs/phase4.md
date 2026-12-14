@@ -1,7 +1,6 @@
 # Phase 4 report: web UI
 
-Run on 2026-12-14. Deployed in the cluster at `http://wordcloud-builder.k3s.home.lan`
-(the name needs a DNS record first; see "To do on your side").
+Run on 2026-12-14. Deployed in the cluster at `http://wordcloud-builder.k3s.home.lan`.
 
 ## Outcome
 
@@ -82,12 +81,6 @@ This keeps the guarantee that matters: never two scrapers, so the pace of one re
 - **Two identical analyses can be stored** if the worker and the UI count the same settings at the
   same moment. Harmless (the newest is used), but it wastes about 135,000 rows each time.
 - **The Runs screen lists the last 25 runs.**
-
-## To do on your side
-
-- **DNS:** `wordcloud-builder.k3s.home.lan` does not resolve yet. The sibling hosts are aliases of
-  `srv-k3s.home.lan` (172.16.255.150); this one needs the same record. Until then the UI answers on
-  that address with the host header set.
 
 ## Reproduce
 
