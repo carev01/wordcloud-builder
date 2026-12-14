@@ -83,7 +83,8 @@ class SiteRules:
         if language := self._language(path, hreflang):
             return Decision("exclude", "language", lang_guess=language)
         for pattern, reason in self._exclude:
-            if pattern.search(target):
+            # the path alone as well, so "...\.html$" still matches when a query string follows
+            if pattern.search(target) or pattern.search(path):
                 return Decision("exclude", reason, lang_guess="en")
         if robots is not None and not robots.allows(url):
             return Decision("exclude", "robots", lang_guess="en")

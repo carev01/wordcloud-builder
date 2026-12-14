@@ -8,7 +8,9 @@ from urllib.parse import urlsplit
 
 import pytest
 
+from cwc.db import create_all, make_engine
 from cwc.firecrawl_client import ScrapeResult
+from cwc.models import Base
 
 FIX = Path(__file__).resolve().parent / "fixtures"
 
@@ -22,6 +24,20 @@ def load_response(site: str, name: str) -> dict:
 
 def load_urls(site: str, name: str) -> list[dict]:
     return json.loads((FIX / site / f"urls-{name}.json").read_text())
+
+
+def make_test_engine(tmp_path, name="test"):
+    """A fresh, empty database: SQLite in tmp_path, or TEST_DATABASE_URL (e.g. PostgreSQL) when set."""
+    import os
+
+    url = os.environ.get("TEST_DATABASE_URL")
+    if not url:
+        engine = make_engine(f"sqlite:///{tmp_path / (name + '.sqlite3')}")
+    else:
+        engine = make_engine(url)
+        Base.metadata.drop_all(engine)
+    create_all(engine)
+    return engine
 
 
 class ReplayFirecrawl:

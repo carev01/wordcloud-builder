@@ -140,3 +140,67 @@ class FirecrawlClient:
             if attempt < self.retries:
                 self._sleep(min(15.0 * attempt, 60.0))
         raise FirecrawlUnavailable(last_error)
+
+
+class RateLimited(Exception):
+    """HTTP 429. `retry_after` (seconds) is known only when Firecrawl itself sent a Retry-After header;
+    Firecrawl does not pass on the target site's response headers."""
+
+    def __init__(self, retry_after: float | None = None) -> None:
+        super().__init__(f"rate limited (retry after {retry_after})")
+        self.retry_after = retry_after
+
+
+def _retry_after_seconds(value: str | None) -> float | None:
+    if not value:
+        return None
+    try:
+        return max(float(value), 0.0)
+    except ValueError:
+        from datetime import datetime, timezone
+        from email.utils import parsedate_to_datetime
+
+        try:
+            return max((parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds(), 0.0)
+        except (TypeError, ValueError):
+            return None
+
+
+class AsyncFirecrawl:
+    """One request per call, no waiting and no retries: pacing and retries belong to the queue."""
+
+    def __init__(self, base_url: str, timeout: float = 120.0, transport: httpx.AsyncBaseTransport | None = None) -> None:
+        self.base_url = base_url.rstrip("/")
+        self._http = httpx.AsyncClient(timeout=httpx.Timeout(timeout, connect=10.0), transport=transport)
+
+    async def aclose(self) -> None:
+        await self._http.aclose()
+
+    async def healthy(self) -> bool:
+        try:
+            return (await self._http.get(self.base_url + "/")).status_code == 200
+        except httpx.HTTPError:
+            return False
+
+    async def scrape(self, url: str, formats: tuple[str, ...] = ("rawHtml",), **options: Any) -> ScrapeResult:
+        body = {"url": url, "formats": list(formats), **options}
+        try:
+            response = await self._http.post(self.base_url + "/v2/scrape", json=body)
+        except httpx.TimeoutException as exc:
+            return ScrapeResult(url=url, ok=False, error=f"timeout waiting for Firecrawl: {exc!r}")
+        except httpx.TransportError as exc:
+            raise FirecrawlUnavailable(repr(exc)) from exc
+        if response.status_code == 429:
+            raise RateLimited(_retry_after_seconds(response.headers.get("Retry-After")))
+        if response.status_code in (502, 503, 504):
+            raise FirecrawlUnavailable(f"HTTP {response.status_code}: {response.text[:200]}")
+        try:
+            payload = response.json()
+        except ValueError:
+            raise FirecrawlUnavailable(f"HTTP {response.status_code}: not JSON") from None
+        result = ScrapeResult.from_response(url, payload)
+        if result.blocked:
+            raise BlockedError(f"{urlsplit(url).netloc} refused {url}")
+        if result.status == 429:
+            raise RateLimited(None)
+        return result

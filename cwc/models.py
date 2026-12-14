@@ -55,7 +55,8 @@ class Run(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     kind: Mapped[str] = mapped_column(String(20))  # discover, scrape, analyze, full
-    status: Mapped[str] = mapped_column(String(20), default="running")  # running, paused, done, failed, cancelled
+    # running, paused (by the user or because Firecrawl is down), interrupted (process stopped), done, failed, cancelled
+    status: Mapped[str] = mapped_column(String(20), default="running")
     started_at: Mapped[datetime] = mapped_column(default=utcnow)
     finished_at: Mapped[datetime | None]
     window_start: Mapped[date] = mapped_column(Date)
@@ -83,6 +84,8 @@ class Url(Base):
     decision: Mapped[str] = mapped_column(String(10))  # include, exclude
     exclude_reason: Mapped[str | None] = mapped_column(String(40))
     manual_override: Mapped[bool] = mapped_column(Boolean, default=False)
+    # set when the page was dropped after scraping (too_short, language, redirect, date); discovery keeps it excluded
+    validation_reason: Mapped[str | None] = mapped_column(String(40))
     sitemap_lastmod: Mapped[datetime | None]
     published_at: Mapped[date | None] = mapped_column(Date)
     date_source: Mapped[str | None] = mapped_column(String(20))  # url_path, meta, visible, rss
@@ -90,6 +93,21 @@ class Url(Base):
     last_seen_run: Mapped[int] = mapped_column(ForeignKey("runs.id"))
 
     vendor: Mapped[Vendor] = relationship(back_populates="urls")
+
+
+class RunEvent(Base):
+    """Things worth showing on a run: circuit breaker opened, run paused, Firecrawl down."""
+
+    __tablename__ = "run_events"
+    __table_args__ = (Index("ix_run_events_run", "run_id", "at"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int] = mapped_column(ForeignKey("runs.id"))
+    vendor_id: Mapped[int | None] = mapped_column(ForeignKey("vendors.id"))
+    at: Mapped[datetime] = mapped_column(default=utcnow)
+    kind: Mapped[str] = mapped_column(String(30))  # breaker_open, firecrawl_down, paused, interrupted, started, finished
+    message: Mapped[str] = mapped_column(Text)
+    data_json: Mapped[dict[str, Any]] = mapped_column(default=dict)
 
 
 class FetchJob(Base):

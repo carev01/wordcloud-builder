@@ -3,7 +3,7 @@
 from datetime import date
 
 import pytest
-from conftest import ReplayFirecrawl
+from conftest import ReplayFirecrawl, make_test_engine
 from sqlalchemy import func, select
 
 from cwc.config import load_site
@@ -17,8 +17,7 @@ TODAY = date(2026, 12, 14)
 
 @pytest.fixture
 def session(tmp_path):
-    engine = make_engine(f"sqlite:///{tmp_path / 'test.sqlite3'}")
-    create_all(engine)
+    engine = make_test_engine(tmp_path)
     with session_factory(engine)() as s:
         yield s
 
@@ -43,6 +42,8 @@ def test_window_is_the_six_months_before_the_run_date(session):
 
 
 def test_sqlite_runs_in_wal_mode(session):
+    if session.bind.dialect.name != "sqlite":
+        pytest.skip("SQLite only")
     assert session.connection().exec_driver_sql("PRAGMA journal_mode").scalar() == "wal"
 
 

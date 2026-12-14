@@ -21,6 +21,9 @@ uv sync                                   # install
 uv run pytest                             # tests (no network: they read tests/fixtures/)
 uv run cwc discover [-v veeam]             # robots.txt + sitemaps into the URL inventory (needs FIRECRAWL_URL)
 uv run cwc inventory | uv run cwc sample   # read the inventory, no network
+uv run cwc scrape [--limit N]              # scrape included URLs; resumes an unfinished run
+uv run cwc status | pause | resume | cancel | retry-failed
+TEST_DATABASE_URL=postgresql+psycopg://... uv run pytest   # database tests on PostgreSQL (wipes that database)
 uv run alembic revision --autogenerate -m "..."   # after changing cwc/models.py; a test checks they agree
 FIRECRAWL_URL=... uv run python scripts/phase0_probe.py [robots|sitemaps|feeds|listings|pages] [--sites veeam]
 ```
@@ -46,6 +49,7 @@ cwc/
   cli.py                # typer: discover, scrape, analyze, run, status
 web/
   main.py  routes/  templates/  static/
+Dockerfile  alembic.ini
 scripts/                # one-off probes (phase0_probe.py)
 docs/                   # phase reports
 tests/
@@ -82,6 +86,19 @@ data/                   # SQLite database and exports (gitignored)
 - Python's `urllib.robotparser` ignores `*` and `$`; use the `Robots` matcher from the probe or an
   RFC 9309 library.
 
+## Deployment target: Kubernetes
+
+The app is meant to run in the k3s homelab like the sibling projects (`../release-watcher/deploy/helm`
+is the model): one image (`Dockerfile`, entrypoint `cwc`), PostgreSQL from the chart, CLI commands as
+Jobs or CronJobs, a web Deployment later. Keep it that way:
+
+- Configuration comes from environment variables only (`DATABASE_URL`, `FIRECRAWL_URL`).
+- Everything must work on PostgreSQL as well as SQLite; run the suite with `TEST_DATABASE_URL` after
+  touching queries or models.
+- Long work must survive a pod restart: write state to the database, handle `SIGTERM`, resume.
+- The scraper is a single replica: per-domain pacing lives in the process.
+- No files on local disk except the SQLite database in development.
+
 ## Code conventions
 
 - State lives in our database; Firecrawl only fetches. Storing a document and marking its job `done`
@@ -91,5 +108,7 @@ data/                   # SQLite database and exports (gitignored)
 - A rule gap found in real data gets a case in `tests/test_rules.py` first, then the YAML change.
 - Datetimes are timezone-aware UTC everywhere (`UTCDateTime` column type rejects naive values).
 - Fetch `urls.url`, never `urls.url_norm` (the dedup key is lowercased; Rubrik paths are case-sensitive).
+- Queue transitions go through `cwc/queue.py`; nothing else writes `fetch_jobs.state`.
+- Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
 - Tests never touch the network. A new parsing rule gets a fixture-backed test first.
 - Write code, comments and docs in English.

@@ -3,7 +3,7 @@
 One word cloud per vendor (Veeam, Cohesity, Rubrik) from their English marketing pages and the last
 six months of blog posts. The plan is in `PLAN.md`; progress reports are in `docs/`.
 
-Status: Phase 1 of 5 done (database, site rules, discovery). Scraping starts in Phase 2.
+Status: Phase 2 of 5 done (database, site rules, discovery, resilient scraping). Cleaning and analysis are Phase 3.
 
 ## Setup
 
@@ -20,6 +20,10 @@ uv run cwc discover            # read robots.txt and sitemaps; store a decision 
 uv run cwc discover -v veeam   # one vendor
 uv run cwc inventory           # included by page type, excluded by reason
 uv run cwc sample --n 30       # random included URLs, to check the rules by eye
+uv run cwc scrape              # scrape the included URLs; resumes an unfinished run
+uv run cwc scrape --limit 40   # trial run
+uv run cwc status              # progress per vendor and recent events
+uv run cwc pause | resume | cancel | retry-failed
 uv run pytest                  # offline tests
 ```
 

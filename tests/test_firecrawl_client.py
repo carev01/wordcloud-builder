@@ -105,3 +105,65 @@ def test_firecrawl_error_response_becomes_failed_result():
 
     result = make_client(handler).scrape("https://www.veeam.com/a")
     assert not result.ok and "engines failed" in result.error
+
+
+# ---- async client used by the scrape queue ---------------------------------------------------
+
+import asyncio  # noqa: E402
+
+from cwc.firecrawl_client import AsyncFirecrawl, RateLimited  # noqa: E402
+
+
+def ascrape(handler, url="https://www.veeam.com/a", **options):
+    async def go():
+        client = AsyncFirecrawl("http://firecrawl.test", transport=httpx.MockTransport(handler))
+        try:
+            return await client.scrape(url, formats=("markdown", "rawHtml"), **options)
+        finally:
+            await client.aclose()
+
+    return asyncio.run(go())
+
+
+def test_async_scrape_returns_result_and_sends_no_key():
+    seen = {}
+
+    def handler(request):
+        seen["auth"] = request.headers.get("authorization")
+        seen["body"] = json.loads(request.content)
+        return ok()(request)
+
+    result = ascrape(handler, fastMode=True)
+    assert result.ok and result.status == 200
+    assert seen["auth"] is None and seen["body"]["formats"] == ["markdown", "rawHtml"] and seen["body"]["fastMode"] is True
+
+
+def test_async_firecrawl_429_carries_retry_after_seconds():
+    def handler(request):
+        return httpx.Response(429, headers={"Retry-After": "120"}, json={"success": False, "error": "Rate limit exceeded"})
+
+    with pytest.raises(RateLimited) as caught:
+        ascrape(handler)
+    assert caught.value.retry_after == 120
+
+
+def test_async_site_429_is_rate_limited_without_a_known_delay():
+    with pytest.raises(RateLimited) as caught:
+        ascrape(ok(html="<html>Too many requests</html>", status=429))
+    assert caught.value.retry_after is None
+
+
+def test_async_block_page_and_outage_are_distinct_errors():
+    page = "<html><head>\n<title>Access Denied</title></head><body>errors.edgesuite.net</body></html>"
+    with pytest.raises(BlockedError):
+        ascrape(ok(html=page))
+    with pytest.raises(FirecrawlUnavailable):
+        ascrape(lambda request: httpx.Response(503, text="no available server"))
+
+
+def test_async_timeout_is_a_failed_result_not_an_outage():
+    def handler(request):
+        raise httpx.ReadTimeout("slow page", request=request)
+
+    result = ascrape(handler)
+    assert not result.ok and "timeout" in result.error.lower()

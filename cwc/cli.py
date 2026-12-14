@@ -1,16 +1,22 @@
-"""Command line: init-db, discover, inventory, sample. (scrape, analyze, run, status come in later phases.)"""
+"""Command line: init-db, discover, inventory, sample, scrape, status, pause, resume, cancel, retry-failed."""
 
 from __future__ import annotations
 
+import asyncio
+import signal
 from datetime import date
 from typing import Annotated, Optional
 
 import typer
+from sqlalchemy import select
 
 from cwc.config import Settings, load_site, site_slugs
 from cwc.db import make_engine, session_factory, upgrade_to_head
 from cwc.discovery.run import discover_site, finish_run, start_run
-from cwc.firecrawl_client import FirecrawlClient, FirecrawlUnavailable
+from cwc import queue
+from cwc.firecrawl_client import AsyncFirecrawl, FirecrawlClient, FirecrawlUnavailable
+from cwc.models import Run, RunEvent, Vendor
+from cwc.scraper import run_scrape
 from cwc.inventory import inventory as build_inventory
 from cwc.inventory import sample_included
 
@@ -121,6 +127,165 @@ def sample(
             typer.echo(f"\n{slug} (seed {seed})")
             for url in sample_included(session, slug, n=n, seed=seed):
                 typer.echo(f"  {url.page_type or 'other':<12} {url.url}")
+
+
+def _latest_scrape_run(session, run_id: int | None = None) -> Run | None:
+    if run_id is not None:
+        return session.get(Run, run_id)
+    return session.scalar(select(Run).where(Run.kind == "scrape").order_by(Run.id.desc()).limit(1))
+
+
+def _last_event_kind(session, run_id: int) -> str | None:
+    return session.scalar(select(RunEvent.kind).where(RunEvent.run_id == run_id).order_by(RunEvent.id.desc()).limit(1))
+
+
+def _print_progress(session, run: Run) -> None:
+    typer.echo(f"Run {run.id} ({run.kind}): {run.status}, window {run.window_start} to {run.window_end}")
+    for slug, states in sorted(queue.progress(session, run.id).items()):
+        total = sum(states.values())
+        parts = ", ".join(f"{name} {states[name]}" for name in ("done", "excluded", "failed", "pending", "retry_wait", "in_progress") if name in states)
+        typer.echo(f"  {slug:<10} {total:>5} jobs: {parts}")
+
+
+async def _scrape(sessions, run_id: int, slugs: list[str], firecrawl_url: str, report_every: float) -> str:
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        loop.add_signal_handler(sig, stop.set)  # finish the requests in flight, then leave the run resumable
+
+    async def report() -> None:
+        while True:
+            await asyncio.sleep(report_every)
+            with sessions() as session:
+                _print_progress(session, session.get(Run, run_id))
+
+    client = AsyncFirecrawl(firecrawl_url)
+    reporter = asyncio.create_task(report())
+    try:
+        return await run_scrape(sessions, run_id, [load_site(s) for s in slugs], client, stop=stop)
+    finally:
+        reporter.cancel()
+        await client.aclose()
+
+
+def _run_scrape_command(run_id: int, report_every: float) -> None:
+    settings = Settings.from_env()
+    if not settings.firecrawl_url:
+        typer.echo("FIRECRAWL_URL is not set", err=True)
+        raise typer.Exit(2)
+    sessions = session_factory(make_engine(settings.database_url))
+    with sessions() as session:
+        slugs = session.get(Run, run_id).params_json.get("vendors") or site_slugs()
+    status = asyncio.run(_scrape(sessions, run_id, slugs, settings.firecrawl_url, report_every))
+    with sessions() as session:
+        run = session.get(Run, run_id)
+        _print_progress(session, run)
+        for event in session.scalars(select(RunEvent).where(RunEvent.run_id == run_id).order_by(RunEvent.id.desc()).limit(5)):
+            typer.echo(f"  event {event.at:%Y-%m-%d %H:%M:%S} {event.kind}: {event.message}")
+    raise typer.Exit(0 if status == "done" else 1)
+
+
+@app.command()
+def scrape(
+    vendor: VendorOption = None,
+    limit: Annotated[Optional[int], typer.Option(help="At most this many URLs per vendor (for trial runs).")] = None,
+    new: Annotated[bool, typer.Option("--new", help="Start a new run even if an unfinished one exists.")] = False,
+    force: Annotated[bool, typer.Option("--force", help="Queue URLs that already have a document too.")] = False,
+    today: Annotated[Optional[str], typer.Option(help="Run date (YYYY-MM-DD) for the 6-month window. Default: today.")] = None,
+    report_every: Annotated[float, typer.Option(help="Seconds between progress lines.")] = 60.0,
+) -> None:
+    """Scrape the included URLs. Resumes the latest unfinished run if there is one."""
+    with _session() as session:
+        run = None if new else _latest_scrape_run(session)
+        resumable = run is not None and (
+            run.status in ("running", "interrupted")
+            or (run.status == "paused" and _last_event_kind(session, run.id) == "firecrawl_down")
+        )
+        if run is not None and run.status == "paused" and not resumable and not new:
+            typer.echo(f"Run {run.id} was paused by hand. Use `cwc resume {run.id}`, or `cwc scrape --new`.", err=True)
+            raise typer.Exit(1)
+        if resumable:
+            typer.echo(f"Resuming run {run.id} ({run.status})")
+        else:
+            slugs = _vendors(vendor)
+            vendor_ids = list(session.scalars(select(Vendor.id).where(Vendor.slug.in_(slugs))))
+            run = start_run(session, "scrape", date.fromisoformat(today) if today else None, {"vendors": slugs, "limit": limit, "force": force})
+            created = queue.enqueue(session, run, vendor_ids=vendor_ids, limit_per_vendor=limit, force=force)
+            queue.add_event(session, run.id, "started", f"{created} URLs queued for {', '.join(slugs)}")
+            session.commit()
+            typer.echo(f"Run {run.id}: {created} URLs queued")
+        run_id = run.id
+    _run_scrape_command(run_id, report_every)
+
+
+@app.command()
+def resume(
+    run_id: Annotated[Optional[int], typer.Argument(help="Run to resume. Default: the latest scrape run.")] = None,
+    report_every: Annotated[float, typer.Option(help="Seconds between progress lines.")] = 60.0,
+) -> None:
+    """Resume a paused or interrupted run."""
+    with _session() as session:
+        run = _latest_scrape_run(session, run_id)
+        if run is None or run.status in ("done", "cancelled"):
+            typer.echo("No run to resume.", err=True)
+            raise typer.Exit(1)
+        queue.add_event(session, run.id, "resumed", f"Resumed (was {run.status})")
+        run.status = "running"
+        session.commit()
+        run_id = run.id
+    _run_scrape_command(run_id, report_every)
+
+
+def _set_status(run_id: int | None, status: str, kind: str, message: str) -> None:
+    with _session() as session:
+        run = _latest_scrape_run(session, run_id)
+        if run is None or run.status in ("done", "cancelled"):
+            typer.echo("No unfinished run.", err=True)
+            raise typer.Exit(1)
+        run.status = status
+        queue.add_event(session, run.id, kind, message)
+        session.commit()
+        typer.echo(f"Run {run.id}: {status}. Workers stop after the request they are on.")
+
+
+@app.command()
+def pause(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
+    """Pause a run; a running scraper notices between URLs."""
+    _set_status(run_id, "paused", "paused", "Paused by hand")
+
+
+@app.command()
+def cancel(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
+    """Cancel a run for good. Finished documents are kept."""
+    _set_status(run_id, "cancelled", "cancelled", "Cancelled by hand")
+
+
+@app.command("retry-failed")
+def retry_failed(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
+    """Put a run's failed jobs back in the queue; then `cwc resume`."""
+    with _session() as session:
+        run = _latest_scrape_run(session, run_id)
+        if run is None:
+            typer.echo("No scrape run.", err=True)
+            raise typer.Exit(1)
+        count = queue.resubmit_failed(session, run.id)
+        if count and run.status == "done":
+            run.status, run.finished_at = "interrupted", None
+        session.commit()
+        typer.echo(f"Run {run.id}: {count} failed jobs back in the queue")
+
+
+@app.command()
+def status(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
+    """Progress of a scrape run per vendor, and its latest events."""
+    with _session() as session:
+        run = _latest_scrape_run(session, run_id)
+        if run is None:
+            typer.echo("No scrape run yet.")
+            return
+        _print_progress(session, run)
+        for event in session.scalars(select(RunEvent).where(RunEvent.run_id == run.id).order_by(RunEvent.id.desc()).limit(10)):
+            typer.echo(f"  event {event.at:%Y-%m-%d %H:%M:%S} {event.kind}: {event.message}")
 
 
 if __name__ == "__main__":

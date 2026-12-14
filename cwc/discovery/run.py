@@ -143,7 +143,11 @@ def discover_site(session: Session, site: SiteConfig, client, run: Run) -> Disco
             stats.urls_new += 1
         row.sitemap_lastmod = entry.lastmod
         row.last_seen_run = run.id
-        if not row.manual_override:
+        if row.validation_reason and not row.manual_override:
+            # dropped after scraping; the sitemap cannot know that, so the earlier verdict stands
+            row.decision, row.exclude_reason = "exclude", row.validation_reason
+            row.page_type = decision.page_type or row.page_type
+        elif not row.manual_override:
             row.decision, row.exclude_reason = decision.decision, decision.exclude_reason
             row.page_type, row.lang_guess = decision.page_type, decision.lang_guess
             if decision.published_at and row.date_source in (None, "url_path"):
