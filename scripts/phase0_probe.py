@@ -246,6 +246,9 @@ class Probe:
             # keep failures out of the reusable fixtures so a rerun tries again
             path = path.with_suffix(".error.json")
         payload = json.dumps(response, ensure_ascii=False, indent=1)
+        # Pages embed their owner's client-side keys (Rubrik: a Google Maps key in a <meta> tag).
+        # They are public on the site, but fixtures are committed, so they are masked.
+        payload = re.sub(r"AIza[0-9A-Za-z_\-]{35}", "REDACTED-THIRD-PARTY-API-KEY", payload)
         if path.suffix == ".gz":
             path.write_bytes(gzip.compress(payload.encode()))
         else:
