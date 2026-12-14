@@ -23,6 +23,7 @@ uv run cwc discover [-v veeam]             # robots.txt + sitemaps into the URL 
 uv run cwc inventory | uv run cwc sample   # read the inventory, no network
 uv run cwc scrape [--limit N]              # scrape included URLs; resumes an unfinished run
 uv run cwc status | pause | resume | cancel | retry-failed
+uv run cwc web | uv run cwc worker | uv run cwc enqueue full   # UI, run executor, request a run
 uv run cwc analyze                         # clean + tokenize changed documents, count terms (about 15 min the first time)
 uv run cwc terms [--types blog] [--view phrases] [--show brands] [--distinctive]
 TEST_DATABASE_URL=postgresql+psycopg://... uv run pytest   # database tests on PostgreSQL (wipes that database)
@@ -48,9 +49,12 @@ cwc/
   nlp.py                # normalization, spaCy, stopwords, n-grams
   analysis.py           # counts and distinctive terms
   render.py             # PNG, SVG, PDF
-  cli.py                # typer: discover, scrape, analyze, run, status
+  worker.py             # request_run, execute_run, run_worker: the single executor of runs
+  clean.py  pipeline.py # boilerplate removal; clean + tokenize stored documents
+  views.py              # what the screens and exports show, from stored analyses
+  cli.py                # typer: discover, scrape, analyze, terms, enqueue, worker, web, status ...
 web/
-  main.py  routes/  templates/  static/
+  main.py  templates/  static/   # FastAPI app factory, Jinja2 templates, CSS and htmx
 Dockerfile  alembic.ini  .github/workflows/ci.yml
 deploy/helm/wordcloud-builder/   # chart: PostgreSQL, config, collect CronJob
 scripts/                # one-off probes (phase0_probe.py)
@@ -100,6 +104,10 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
   Commands and behavior: `docs/deploy.md`. Deploying is a manual `helm upgrade`.
 - The repository is public: never commit credentials, and never print `DATABASE_URL` unmasked
   (use `safe_url`).
+- Three workloads from one image: `cwc web` (UI), `cwc worker` (the only process that executes
+  runs; exactly one replica), and a suspended schedule that calls `cwc enqueue full`.
+- Anything that starts work inserts a `queued` run (`cwc.worker.request_run`); never scrape from the
+  web process or from a second process.
 - Configuration comes from environment variables only (`DATABASE_URL`, `FIRECRAWL_URL`).
 - Everything must work on PostgreSQL as well as SQLite; run the suite with `TEST_DATABASE_URL` after
   touching queries or models.
@@ -123,5 +131,11 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Never `alembic downgrade` a database whose data matters: the Phase 3 downgrade drops `doc_tokens`.
 - Queue transitions go through `cwc/queue.py`; nothing else writes `fetch_jobs.state`.
 - Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
+- The UI is server-rendered: Jinja2 templates in `web/templates` (fragments start with `_`), HTMX for
+  partial updates, one stylesheet `web/static/app.css` with colour tokens for light and dark. No build step.
+- Cloud colours: one-hue ramp in `cwc/render.py`; vendor colours are identity dots only, always with the name.
+- SQL that groups or orders by an expression must reuse one expression object (`views.PAGE_TYPE`):
+  PostgreSQL rejects what SQLite lets through. Web and worker tests run on PostgreSQL in CI.
+- Tests close their sessions: an open session blocks the next test's schema reset on PostgreSQL.
 - Tests never touch the network. A new parsing rule gets a fixture-backed test first.
 - Write code, comments and docs in English.

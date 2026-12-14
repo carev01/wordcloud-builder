@@ -23,6 +23,11 @@ def run_migrations_offline() -> None:
 def run_migrations_online() -> None:
     engine = make_engine(database_url())
     with engine.connect() as connection:
+        if connection.dialect.name == "postgresql":
+            # The web pod and the worker both migrate at start-up. One waits for the other here;
+            # the lock is released when this connection closes.
+            connection.exec_driver_sql("SELECT pg_advisory_lock(7272741)")
+            connection.commit()
         # render_as_batch lets later migrations alter tables on SQLite
         context.configure(connection=connection, target_metadata=target_metadata, render_as_batch=True)
         with context.begin_transaction():
