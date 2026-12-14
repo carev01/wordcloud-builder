@@ -52,7 +52,7 @@ turn.
 | Documents stored | 44 | 48 | 45 |
 | Dropped at validation | 4 | 0 | 1 |
 | Failed (404) | 0 | 0 | 1 (same URL in both runs) |
-| Average words per page | 985 | 928 | 215 |
+| Average words per page (first run) | 985 | 928 | 215 |
 
 Pace held at 5 pages per 10 seconds per site, which is the 1 request per 2 seconds limit. No block,
 no 429 and no retry occurred other than the six caused by the kill.
