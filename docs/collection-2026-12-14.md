@@ -51,7 +51,7 @@ Blog posts inside the window, with a publish date read from every one:
 | `blog_outside_window` | 86 | 34 | – | The publish date on the page is before 14 Jun; the sitemap only showed a later edit. |
 | `redirected_to_other_domain` | 3 | – | 163 | **Rubrik webinars redirect to `rubrik.ondemand.goldcast.io`**, a webinar platform. |
 | `redirected_to_listing` and others | 2 | 1 | 12 | Redirects to an index, a file or a login. |
-| Failed: HTTP 404 | 2 | – | 18 | In the sitemap but gone. Nine of Rubrik's were index pages my rules took for posts or events; fixed. |
+| Failed: HTTP 404 | 2 | – | 18 | In the sitemap but gone. Five of Rubrik's were index pages my rules took for posts or events (others of the same kind redirected to a listing); fixed. |
 | Failed: Firecrawl got no content | 21 | – | 11 | See below. |
 | Failed: refused (403 or block page) | – | – | 6 | Five event pages and one landing page, refused on all five attempts while other Rubrik pages succeeded. |
 
