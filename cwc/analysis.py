@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Iterable
 
 import yaml
-from sqlalchemy import delete, insert, select
+from sqlalchemy import delete, func, insert, select, true
 from sqlalchemy.orm import Session
 
 from cwc.config import ROOT
@@ -35,13 +35,16 @@ class AnalysisConfig:
     min_df_ngram: int = MIN_DF_NGRAM
     page_cap: int = PAGE_CAP
     strong_share: float = 0.2  # a phrase is "strong" when it is at least this share of its rarest word
+    # Page types counted only when published inside the run's window (pages without a readable date
+    # are left out too). Empty = the whole history. Blog posts are always limited to the window.
+    recent_only: frozenset[str] = frozenset({"press"})
 
     def as_json(self) -> dict:
         return {
             "layers": sorted(self.layers),
             "page_types": sorted(self.page_types) if self.page_types is not None else None,
             "max_n": self.max_n, "min_df_ngram": self.min_df_ngram, "page_cap": self.page_cap,
-            "strong_share": self.strong_share,
+            "strong_share": self.strong_share, "recent_only": sorted(self.recent_only),
         }
 
 
@@ -118,7 +121,7 @@ class Term:
 
 
 def _display(token: str) -> str:
-    return token.lstrip("~").replace("_", " ")
+    return token.lstrip("~^").replace("_", " ")
 
 
 def _keep(tokens: tuple[str, ...], vendor: str, stop: Stoplists, config: AnalysisConfig) -> bool:
@@ -128,6 +131,8 @@ def _keep(tokens: tuple[str, ...], vendor: str, stop: Stoplists, config: Analysi
     if "persons" in config.layers and (any(t.startswith("~") for t in tokens) or any(w in stop.persons for w in words)):
         return False
     if "brands" in config.layers:
+        if any(t.startswith("^") for t in tokens):  # a product or company name, tokenized as one unit
+            return False
         own = stop.brands.get(vendor, set())
         phrase = " " + " ".join(words) + " "
         if any((" " + brand + " ") in phrase for brand in own):
@@ -324,7 +329,9 @@ def distinctive(rows: Iterable, vendor: str, top: int = 10, page_types: set[str]
 # ---- database -----------------------------------------------------------------
 
 
-def _corpus_query(run: Run, *columns):
+def _corpus_query(run: Run, config: "AnalysisConfig | None", *columns):
+    recent = sorted((config or AnalysisConfig()).recent_only)
+    in_window = Url.published_at.between(run.window_start, run.window_end)
     return (
         select(*columns)
         .join(Document, Document.id == DocTokens.document_id)
@@ -335,41 +342,43 @@ def _corpus_query(run: Run, *columns):
             Url.decision == "include",
             Document.lang_detected.in_(("en",)) | Document.lang_detected.is_(None),
             # blog posts whose publish date is outside the window stay in the database but are not counted
-            (Url.page_type != "blog") | Url.published_at.is_(None) | Url.published_at.between(run.window_start, run.window_end),
+            (func.coalesce(Url.page_type, "other") != "blog") | Url.published_at.is_(None) | in_window,
+            # page types limited to the window (press by default): undated pages are left out as well
+            func.coalesce(Url.page_type, "other").not_in(recent) | in_window if recent else true(),
         )
         .order_by(DocTokens.document_id)
     )
 
 
-def corpus_fingerprint(session: Session, run: Run) -> tuple[str, int]:
+def corpus_fingerprint(session: Session, run: Run, config: "AnalysisConfig | None" = None) -> tuple[str, int]:
     """Identity of the set of documents an analysis would read, without loading their tokens."""
     digest, count = hashlib.sha256(), 0
-    for doc_id, clean_hash in session.execute(_corpus_query(run, DocTokens.document_id, DocTokens.clean_hash)):
+    for doc_id, clean_hash in session.execute(_corpus_query(run, config, DocTokens.document_id, DocTokens.clean_hash)):
         digest.update(f"{doc_id}:{clean_hash};".encode())
         count += 1
     return digest.hexdigest(), count
 
 
-def load_docs(session: Session, run: Run) -> tuple[list[Doc], str]:
+def load_docs(session: Session, run: Run, config: "AnalysisConfig | None" = None) -> tuple[list[Doc], str]:
     """Tokens of every current English document of an included URL, and the corpus fingerprint."""
-    rows = session.execute(_corpus_query(run, DocTokens.document_id, DocTokens.segments, Vendor.slug, Url.page_type))
+    rows = session.execute(_corpus_query(run, config, DocTokens.document_id, DocTokens.segments, Vendor.slug, Url.page_type))
     docs = [
         Doc(doc_id, slug, page_type or "other", [line.split(" ") for line in segments.split("\n") if line])
         for doc_id, segments, slug, page_type in rows
     ]
-    return docs, corpus_fingerprint(session, run)[0]
+    return docs, corpus_fingerprint(session, run, config)[0]
 
 
 def run_analysis(session: Session, run: Run, stop: Stoplists, config: AnalysisConfig) -> Analysis:
     """Count and store, or return the stored analysis when corpus, lists and settings are unchanged."""
-    corpus, documents = corpus_fingerprint(session, run)
+    corpus, documents = corpus_fingerprint(session, run, config)
     settings = {**config.as_json(), "stoplists": stop.fingerprint(), "corpus": corpus,
                 "window": [run.window_start.isoformat(), run.window_end.isoformat()]}
     config_hash = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     existing = session.scalar(select(Analysis).where(Analysis.config_hash == config_hash).order_by(Analysis.id.desc()).limit(1))
     if existing is not None:
         return existing
-    docs, _ = load_docs(session, run)
+    docs, _ = load_docs(session, run, config)
     analysis = Analysis(run_id=run.id, config_hash=config_hash, config_json={**settings, "documents": documents})
     session.add(analysis)
     session.flush()

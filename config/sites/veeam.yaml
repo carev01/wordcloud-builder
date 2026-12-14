@@ -63,6 +63,11 @@ page_types:
   - {type: partner, pattern: '^/partners(/|\.html|$)'}
   - {type: company, pattern: '^/(company|cxo)(/|\.html|$)'}
 
+# Page types whose publish date is read from the page, and from where. Press releases: only the
+# date printed in the text; their meta tag holds a site-migration date.
+dates:
+  press: visible
+
 blog:
   page_type: blog
   date_source: meta   # article:published_time, read after scraping

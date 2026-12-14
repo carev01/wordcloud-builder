@@ -83,3 +83,20 @@ def test_non_english_document_is_marked_and_keeps_no_tokens_in_the_analysis(sess
     run = start_run(session, "analyze")
     docs, _ = load_docs(session, run)
     assert doc.id not in {d.doc_id for d in docs} and len(docs) == 5
+
+
+def test_press_release_gets_its_date_from_the_stored_text(session, nlp):
+    """Backfill: press pages were collected before dates were read for them."""
+    from datetime import date
+
+    from cwc.config import load_site
+
+    doc = session.scalar(select(Document).join(Url, Url.id == Document.url_id).where(Url.url == "https://www.cohesity.com/4"))
+    url = session.get(Url, doc.url_id)
+    url.page_type = "press"
+    doc.markdown = "Loading\n\nAugust 10 2021\n\nPress Release\n\n" + "Cohesity announced a new capability for cyber resilience. " * 30
+    doc.meta_json = {"publishedTime": "2025-07-27T18:37:20+00:00"}
+    session.commit()
+    process_documents(session, nlp, SYN, sites={"cohesity": load_site("cohesity")})
+    session.refresh(url)
+    assert (url.published_at, url.date_source) == (date(2021, 8, 10), "visible")

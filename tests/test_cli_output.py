@@ -14,3 +14,13 @@ def test_init_db_output_hides_the_password(tmp_path, monkeypatch):
     result = CliRunner().invoke(app, ["init-db"])
     assert result.exit_code == 0 and "Database ready" in result.output
     assert safe_url("sqlite:///relative.db") == "sqlite:///relative.db"
+
+
+def test_product_catalog_loads_for_every_vendor():
+    from cwc.cli import _load_products
+    from cwc.config import site_slugs
+
+    products = _load_products()
+    assert set(products) == set(site_slugs())
+    assert "Veeam Backup & Replication" in products["veeam"].names
+    assert products["veeam"].names[0] == max(products["veeam"].names, key=len)  # longest first

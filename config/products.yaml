@@ -1,0 +1,166 @@
+# Product and company names per vendor. Each occurrence becomes ONE brand term before counting,
+# so "replication" in "Veeam Backup & Replication" is not counted as an ordinary word.
+# Matching ignores case, accepts "and" for "&", and needs whole words; longer names win.
+# Drafted on 2026-12-14 from the collected text (capitalised phrases starting with the vendor's
+# name, by frequency). Left out on purpose: taglines that are positioning rather than products
+# (Rubrik "Zero Trust Data Security"), partner pairs ("Veeam and HPE"), people and events.
+veeam:
+  - Veeam Software
+  - Veeam Backup & Replication
+  - Veeam Backup
+  - Veeam Backup Essentials
+  - Veeam Backup Free Edition
+  - Veeam Backup Community Edition
+  - Veeam Backup Management Suite
+  - Veeam Backup for Microsoft 365
+  - Veeam Backup for Microsoft Office 365
+  - Veeam Backup for Microsoft Azure
+  - Veeam Backup for AWS
+  - Veeam Backup for Google Cloud
+  - Veeam Backup for Salesforce
+  - Veeam Endpoint Backup
+  - Veeam Data Platform
+  - Veeam Data Platform Foundation
+  - Veeam Data Platform Advanced
+  - Veeam Data Platform Premium
+  - Veeam Data Platform Essentials
+  - Veeam Data Cloud
+  - Veeam Data Cloud Vault
+  - Veeam Data Cloud for Microsoft 365
+  - Veeam Data Cloud for Microsoft Entra ID
+  - Veeam Data Cloud for Microsoft Azure
+  - Veeam DataAI Command Platform
+  - Veeam Availability Suite
+  - Veeam Availability Platform
+  - Veeam Availability Orchestrator
+  - Veeam Hyper-Availability Platform
+  - Veeam Cloud Data Management
+  - Veeam Management Suite
+  - Veeam Management Pack
+  - Veeam MP
+  - Veeam ONE
+  - Veeam Monitor
+  - Veeam Reporter
+  - Veeam Reporter Enterprise
+  - Veeam Business View
+  - Veeam Configurator
+  - Veeam Kasten
+  - Veeam Kasten for Kubernetes
+  - Kasten K10
+  - Kasten by Veeam
+  - Coveware by Veeam
+  - Veeam Vault
+  - Veeam Vault Archive
+  - Veeam Cloud Connect
+  - Veeam Cloud & Service Provider
+  - Veeam Cloud & Service Providers
+  - Veeam Cloud Provider
+  - Veeam Cloud Provider Program
+  - Veeam Service Provider Console
+  - Veeam Software Appliance
+  - Veeam Universal License
+  - Veeam Agent
+  - Veeam Agent for Linux
+  - Veeam Agent for Microsoft Windows
+  - Veeam Intelligent ResOps
+  - Veeam Intelligent ResOps for Microsoft 365
+  - Veeam Intelligence
+  - Veeam Recovery Orchestrator
+  - Veeam DataLabs
+  - Veeam SureBackup
+  - Veeam Explorer
+  - Veeam Explorers
+  - Veeam Cyber Secure
+  - Veeam Threat Hunter
+  - Veeam ProPartner
+  - Veeam ProPartner Network
+  - Veeam University
+  - Veeam Ready
+cohesity:
+  - Cohesity Data Cloud
+  - Cohesity DataProtect
+  - Cohesity DataPlatform
+  - Cohesity DataPlatform Cloud Edition
+  - Cohesity Data Platform
+  - Cohesity Cloud Edition
+  - Cohesity Cloud Services
+  - Cohesity Gaia
+  - Cohesity FortKnox
+  - Cohesity Helios
+  - Cohesity SmartFiles
+  - Cohesity DataHawk
+  - Cohesity REDLab
+  - Cohesity DSPM
+  - Cohesity CERT
+  - Cohesity Identity Resilience
+  - Cohesity Agent Resilience
+  - Cohesity Maestro
+  - Cohesity Marketplace
+  - Cohesity Catalyst
+  - Cohesity RecoveryAgent
+  - Cohesity Turing
+  - Cohesity Photon
+  - Cohesity Runbook
+  - Cohesity SiteContinuity
+  - Cohesity Academy
+  - Cohesity Essentials
+  - Cohesity Clean Room
+  - Cohesity CyberScan
+  - Cohesity SpanFS
+  - Cohesity Copilot
+  - Cohesity CloudSpin
+  - Cohesity CloudArchive
+  - Cohesity Threat Defense
+  - Cohesity Data Security Alliance
+  - Cohesity NetBackup
+  - Cohesity Alta
+  - Veritas Technologies
+  - Veritas NetBackup
+  - Veritas Alta
+  - Veritas Alta Recovery Vault
+  - Veritas 360 Defense
+  - NetBackup Flex
+  - NetBackup Flex Scale
+  - NetBackup Flex Appliances
+  - NetBackup Appliance
+rubrik:
+  - Rubrik Security Cloud
+  - Rubrik Security Cloud Sovereign
+  - Rubrik Agent Cloud
+  - Rubrik Agent Rewind
+  - Rubrik Agent Identity
+  - Rubrik Zero Labs
+  - Rubrik Cloud Vault
+  - Rubrik Secure Vault
+  - Rubrik Cloud Data Management
+  - Rubrik Converged Data Management
+  - Rubrik CDM
+  - Rubrik Identity Resilience
+  - Rubrik Identity Recovery
+  - Rubrik Okta Recovery
+  - Rubrik Cyber Recovery
+  - Rubrik DSPM
+  - Rubrik Code Guardian
+  - Rubrik DevOps Protection
+  - Rubrik NAS Cloud Direct
+  - Rubrik Data Threat Analytics
+  - Rubrik Threat Hunting
+  - Rubrik Threat Monitoring
+  - Rubrik Preemptive Recovery Engine
+  - Rubrik Enterprise Edition
+  - Rubrik Annapurna
+  - Rubrik Andes
+  - Rubrik Alta
+  - Rubrik Edge
+  - Rubrik Go
+  - Rubrik Polaris
+  - Rubrik Polaris GPS
+  - Rubrik Polaris Sonar
+  - Rubrik Polaris Radar
+  - Rubrik Mosaic
+  - Rubrik Datos IO
+  - Rubrik Live Mount
+  - Rubrik CloudOn
+  - Rubrik Envision
+  - Rubrik Firefly
+  - Rubrik Forward

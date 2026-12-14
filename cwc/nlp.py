@@ -10,7 +10,7 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-NLP_VERSION = "sm-3.8/2"  # bump when tokenization rules change: every page is then re-tokenized
+NLP_VERSION = "sm-3.8/3"  # bump when tokenization rules change: every page is then re-tokenized
 CONTENT_POS = frozenset({"NOUN", "PROPN", "ADJ"})
 WORD_SHAPE = re.compile(r"[A-Za-z][A-Za-z'’&]*")
 ACRONYM = re.compile(r"[A-Z][A-Z&]{1,5}")
@@ -49,6 +49,39 @@ class Synonyms:
         return self._pattern.sub(lambda m: self._targets[m.group(1).lower()], text)
 
 
+class ProductNames:
+    """A vendor's product and company names, each turned into one brand term before tokenization.
+
+    "Veeam Backup & Replication" becomes the single token "^Veeam_Backup_&_Replication", so its
+    words are not counted as ordinary words, and the brands layer hides or shows it as a unit.
+    Matching ignores case, accepts "and" for "&", and needs whole words.
+    """
+
+    def __init__(self, names: list[str]) -> None:
+        self.names = sorted({" ".join(n.split()) for n in names if n and n.strip()}, key=lambda n: (-len(n), n))
+        self._rules: list[tuple[re.Pattern, str]] = []
+        self.tokens: dict[str, str] = {}
+        for index, name in enumerate(self.names):
+            placeholder = "Qzq" + self._letters(index) + "qzq"
+            words = [r"(?:&|and)" if w == "&" else re.escape(w) for w in name.split(" ")]
+            self._rules.append((re.compile(r"(?<![\w-])" + r"\s+".join(words) + r"(?![\w-])", re.I), placeholder))
+            self.tokens[placeholder] = "^" + name.replace(" ", "_")
+
+    @staticmethod
+    def _letters(index: int) -> str:
+        out = ""
+        while True:
+            out = chr(ord("a") + index % 26) + out
+            index = index // 26 - 1
+            if index < 0:
+                return out
+
+    def apply(self, text: str) -> str:
+        for pattern, placeholder in self._rules:  # longest names first
+            text = pattern.sub(placeholder, text)
+        return text
+
+
 def load_nlp():
     import spacy
 
@@ -65,8 +98,10 @@ def _joined(token, doc) -> bool:
     return before or after
 
 
-def _term(token, doc, synonyms: Synonyms) -> str | None:
+def _term(token, doc, synonyms: Synonyms, products: ProductNames | None = None) -> str | None:
     text = token.text
+    if products is not None and text in products.tokens:
+        return products.tokens[text]
     if "_" in text and text in synonyms.keep_case:
         return text
     if not WORD_SHAPE.fullmatch(text) or len(text) < 2 or token.like_url or token.like_email:
@@ -92,13 +127,15 @@ def _term(token, doc, synonyms: Synonyms) -> str | None:
     return None
 
 
-def tokenize(nlp, text: str, synonyms: Synonyms) -> list[list[str]]:
+def tokenize(nlp, text: str, synonyms: Synonyms, products: ProductNames | None = None) -> list[list[str]]:
     """Segments of content words for one page. Each line of the text is processed on its own."""
     lines = []
-    for line in text.split("\n"):
+    for line in text.replace("®", "").replace("™", "").split("\n"):
         line = line.strip()
         if not line:
             continue
+        if products is not None:
+            line = products.apply(line)
         if line.isupper():  # ALL-CAPS headings would otherwise read as acronyms
             line = line.capitalize()
         lines.append(synonyms.apply(line))
@@ -108,7 +145,7 @@ def tokenize(nlp, text: str, synonyms: Synonyms) -> list[list[str]]:
         for token in doc:
             if token.text == "-" and token.i > 0 and not doc[token.i - 1].whitespace_ and not token.whitespace_:
                 continue  # hyphen inside a compound: not a break
-            term = _term(token, doc, synonyms)
+            term = _term(token, doc, synonyms, products)
             if term is None:
                 if current:
                     segments.append(current)

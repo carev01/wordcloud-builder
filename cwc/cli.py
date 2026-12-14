@@ -345,6 +345,17 @@ def _load_synonyms():
     return Synonyms(mapping), synonyms_fingerprint(mapping)
 
 
+def _load_products():
+    import yaml
+
+    from cwc.config import ROOT
+    from cwc.nlp import ProductNames
+
+    path = ROOT / "config" / "products.yaml"
+    catalog = (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+    return {slug: ProductNames([str(n) for n in names or []]) for slug, names in catalog.items()}
+
+
 def _analysis_run(session) -> Run:
     """Analyses hang off a run that carries the blog window: the latest scrape run's, else today's."""
     scrape_run = _latest_scrape_run(session)
@@ -388,8 +399,10 @@ def analyze(
             stats = process_documents(
                 session, load_nlp(), synonyms, version,
                 progress=lambda done, total: typer.echo(f"  {done}/{total}") if done % 500 == 0 else None,
+                sites={slug: load_site(slug) for slug in site_slugs()},
+                products=_load_products(),
             )
-            typer.echo(f"Documents: {stats.seen} current, {stats.processed} (re)processed, {stats.non_english} not English")
+            typer.echo(f"Documents: {stats.seen} current, {stats.processed} (re)processed, {stats.non_english} not English, {stats.dated} newly dated")
         analysis = run_analysis(session, _analysis_run(session), load_stoplists(session), AnalysisConfig())
         rows = stored_rows(session, analysis)
         typer.echo(f"Analysis {analysis.id}: {analysis.config_json.get('documents')} documents, {len(rows)} term rows")
@@ -405,6 +418,7 @@ def terms(
     types: Annotated[Optional[str], typer.Option(help="Comma-separated page types to include, e.g. product,solution,blog. Default: all.")] = None,
     show: Annotated[Optional[str], typer.Option(help="Comma-separated layers to switch OFF (show their words): web, marketing, brands, persons.")] = None,
     distinctive_terms: Annotated[bool, typer.Option("--distinctive", help="Terms that set each vendor apart from the other two.")] = False,
+    press_history: Annotated[bool, typer.Option("--press-history", help="Count press releases of every year, not only the last 6 months.")] = False,
 ) -> None:
     """Top terms per vendor from the stored tokens. Changing layers recounts; nothing is scraped or re-tokenized."""
     from cwc.analysis import LAYERS, AnalysisConfig, distinctive, load_stoplists, run_analysis, stored_rows
@@ -415,7 +429,7 @@ def terms(
         raise typer.BadParameter(f"unknown layer or view; layers: {', '.join(LAYERS)}; views: mixed, words, phrases")
     page_types = {x.strip() for x in types.split(",")} if types else None
     with _session() as session:
-        config = AnalysisConfig(layers=frozenset(set(LAYERS) - off))
+        config = AnalysisConfig(layers=frozenset(set(LAYERS) - off), **({"recent_only": frozenset()} if press_history else {}))
         analysis = run_analysis(session, _analysis_run(session), load_stoplists(session), config)
         rows = stored_rows(session, analysis)
         for slug in _vendors(vendor):

@@ -18,6 +18,7 @@ MIN_WORDS = 80
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
 # No word boundary before the month: Rubrik prints "TechnologyNov 13, 202612 min read".
 VISIBLE_DATE = re.compile(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),?\s+(20\d{2})")
+DAY_FIRST_DATE = re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?\s+(20\d{2})")
 CANONICAL = re.compile(r"<link\b[^>]*\brel=[\"']canonical[\"'][^>]*>", re.I)
 HREF = re.compile(r"\bhref=[\"']([^\"']+)[\"']", re.I)
 HTML_LANG = re.compile(r"<html\b[^>]*\blang=[\"']?([A-Za-z_-]+)", re.I)
@@ -35,24 +36,32 @@ class Outcome:
     word_count: int = 0
 
 
-def publish_date(result: ScrapeResult) -> tuple[date, str] | None:
-    """Publish date of a post: the meta tag when the site has one, else the date shown at the top.
+def publish_date(result: ScrapeResult, prefer: str = "meta") -> tuple[date, str] | None:
+    """Publish date of a page: the meta tag when the site has a reliable one, else the date printed
+    at the top. With prefer="visible" the meta tag is ignored: on press releases it holds the date of
+    a site migration (every Veeam release says 2026-10-30, every Cohesity one 2025-07-27).
 
     Modification dates (article:modified_time, "Last updated") are never used.
     """
-    for key in ("article:published_time", "publishedTime"):
-        value = result.metadata.get(key)
-        if isinstance(value, str) and value:
-            try:
-                return datetime.fromisoformat(value.replace("Z", "+00:00")).date(), "meta"
-            except ValueError:
-                pass
-    match = VISIBLE_DATE.search(result.markdown[:1500])
-    if match:
+    if prefer != "visible":
+        for key in ("article:published_time", "publishedTime"):
+            value = result.metadata.get(key)
+            if isinstance(value, str) and value:
+                try:
+                    return datetime.fromisoformat(value.replace("Z", "+00:00")).date(), "meta"
+                except ValueError:
+                    pass
+    head = result.markdown[:1500]
+    found = []
+    if m := VISIBLE_DATE.search(head):
+        found.append((m.start(), m.group(3), m.group(1), m.group(2)))
+    if m := DAY_FIRST_DATE.search(head):
+        found.append((m.start(), m.group(3), m.group(2), m.group(1)))
+    for _, year, month, day in sorted(found):
         try:
-            return date(int(match.group(3)), MONTHS[match.group(1).lower()], int(match.group(2))), "visible"
+            return date(int(year), MONTHS[month.lower()], int(day)), "visible"
         except ValueError:
-            return None
+            continue
     return None
 
 
@@ -106,9 +115,12 @@ def validate(
     words = len(result.markdown.split())
     title = result.metadata.get("title") if isinstance(result.metadata.get("title"), str) else None
     published, source = None, None
-    if url_row.page_type == site.rules.blog_type:
-        if found := publish_date(result):
-            published, source = found
+    prefer = site.rules.date_preference(url_row.page_type)
+    if prefer and (found := publish_date(result, prefer)):
+        published, source = found
+        # Only blog posts are dropped for their age. Other dated pages (press releases) are kept
+        # with their date, and the analysis decides whether to count the old ones.
+        if url_row.page_type == site.rules.blog_type:
             if not (window[0] <= published <= window[1]):
                 return Outcome(False, "blog_outside_window", title, canonical, lang, published, source, words)
     if words < MIN_WORDS:

@@ -94,6 +94,16 @@ def test_person_names_are_hidden_by_their_layer():
     assert ("veeam", "press", "anand eswaran") in shown
 
 
+def test_product_name_is_hidden_as_a_unit_and_shown_as_a_unit():
+    docs = [d("veeam", "product", "^Veeam_Backup_&_Replication job", "data replication") for _ in range(3)]
+    rows = table(docs)
+    assert not any("Backup & Replication" in term for (_, _, term) in rows)
+    assert ("veeam", "product", "replication") in rows and rows[("veeam", "product", "replication")].tf == 3
+    shown = table(docs, AnalysisConfig(layers=frozenset({"web", "marketing", "persons"})))
+    name = shown[("veeam", "product", "Veeam Backup & Replication")]
+    assert (name.n, name.tf) == (1, 3)
+
+
 def test_listed_names_are_hidden_even_when_the_tagger_missed_them():
     docs = [d("rubrik", "press", "bipul sinha co-founder", "identity") for _ in range(3)]
     rows = table(docs)
@@ -201,3 +211,53 @@ def test_run_analysis_stores_counts_and_reuses_them_for_the_same_settings(tmp_pa
         assert (row.n, row.tf, row.df, row.tf_capped, row.tf_mixed) == (2, 3, 3, 3, 3)
         other = run_analysis(s, run, STOP, AnalysisConfig(layers=frozenset({"web"})))
         assert other.id != first.id
+
+
+# ---- press window ---------------------------------------------------------------------------
+
+
+def corpus(tmp_path, entries):
+    """entries: (page_type, published_at or None). Returns (session, run)."""
+    from datetime import date
+
+    from cwc.discovery.run import start_run
+    from cwc.models import DocTokens, Document, Url, Vendor
+
+    s = session_factory(make_test_engine(tmp_path))()
+    run = start_run(s, "analyze", today=date(2026, 12, 14))
+    vendor = Vendor(slug="veeam", name="Veeam", base_url="https://www.veeam.com", rules_file="x")
+    s.add(vendor)
+    s.flush()
+    for i, (page_type, published) in enumerate(entries):
+        url = Url(vendor_id=vendor.id, url=f"https://www.veeam.com/{i}", url_norm=f"https://www.veeam.com/{i}", source="sitemap",
+                  decision="include", page_type=page_type, published_at=published, first_seen_run=run.id, last_seen_run=run.id)
+        s.add(url)
+        s.flush()
+        doc = Document(url_id=url.id, content_hash=str(i), markdown="x", lang_detected="en", is_current=True)
+        s.add(doc)
+        s.flush()
+        s.add(DocTokens(document_id=doc.id, segments=f"term{i}", n_tokens=1, clean_hash=str(i), nlp_version="t"))
+    s.commit()
+    return s, run
+
+
+def counted_terms(session, run, config):
+    from cwc.analysis import load_docs
+
+    return sorted(seg[0] for doc in load_docs(session, run, config)[0] for seg in doc.segments)
+
+
+def test_press_releases_older_than_the_window_are_left_out_by_default(tmp_path):
+    from datetime import date
+
+    session, run = corpus(tmp_path, [("press", date(2026, 11, 1)), ("press", date(2021, 8, 10)), ("press", None), ("product", None)])
+    assert counted_terms(session, run, AnalysisConfig()) == ["term0", "term3"]  # recent press + product
+
+
+def test_press_history_can_be_switched_back_on(tmp_path):
+    from datetime import date
+
+    session, run = corpus(tmp_path, [("press", date(2026, 11, 1)), ("press", date(2021, 8, 10)), ("press", None)])
+    everything = AnalysisConfig(recent_only=frozenset())
+    assert counted_terms(session, run, everything) == ["term0", "term1", "term2"]
+    assert AnalysisConfig().as_json() != everything.as_json()  # a different analysis, cached separately

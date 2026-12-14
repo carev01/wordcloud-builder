@@ -106,3 +106,40 @@ def test_page_with_fewer_than_80_words_is_excluded():
     result.markdown = "Just a few words here."
     outcome = validate(result, row(result, "product"), load_site("rubrik"), WINDOW, lambda n: False)
     assert (outcome.keep, outcome.reason) == (False, "too_short")
+
+
+# ---- press releases: the printed date is the only one to trust ---------------------------------
+
+
+def press_page(markdown, published_meta="2025-07-27T18:37:20+00:00"):
+    return ScrapeResult(
+        url="https://www.cohesity.com/newsroom/press/some-release/", ok=True, status=200,
+        final_url="https://www.cohesity.com/newsroom/press/some-release/",
+        raw_html='<html lang="en"><body>x</body></html>', markdown=markdown,
+        metadata={"title": "Some release", "publishedTime": published_meta, "article:published_time": published_meta},
+    )
+
+
+BODY = "Cohesity today announced a new capability for cyber resilience. " * 30
+
+
+def test_press_date_is_read_from_the_text_not_from_the_cms_meta_tag():
+    result = press_page("Loading\n\nAugust 10 2021\n\nPress Release\n\n" + BODY)
+    assert publish_date(result, prefer="visible") == (date(2021, 8, 10), "visible")
+    assert publish_date(result) == (date(2025, 7, 27), "meta")  # the default order, right for Veeam's blog
+
+
+def test_day_first_dates_are_understood():
+    result = press_page("**South Africa; 03 June 2019** - " + BODY, published_meta=None)
+    assert publish_date(result, prefer="visible") == (date(2019, 6, 3), "visible")
+
+
+def test_press_without_a_printed_date_has_no_date():
+    assert publish_date(press_page(BODY), prefer="visible") is None
+
+
+def test_old_press_release_is_kept_with_its_date_so_history_stays_available():
+    result = press_page("August 10 2021\n\n" + BODY)
+    outcome = validate(result, row(result, "press"), load_site("cohesity"), WINDOW, lambda n: False)
+    assert outcome.keep
+    assert (outcome.published_at, outcome.date_source) == (date(2021, 8, 10), "visible")

@@ -2,7 +2,7 @@
 
 import pytest
 
-from cwc.nlp import Synonyms, detect_language, load_nlp, tokenize
+from cwc.nlp import ProductNames, Synonyms, detect_language, load_nlp, tokenize
 
 SYN = Synonyms(
     {
@@ -83,3 +83,30 @@ def test_superlatives_and_comparatives_keep_their_form(nlp):
     tokens = flat(tokenize(nlp, "Follow best practices with the latest immutable backups for faster recovery.", SYN))
     assert "best" in tokens and "practice" in tokens and "latest" in tokens
     assert "good" not in tokens and "late" not in tokens
+
+
+PRODUCTS = ProductNames(["Veeam Backup & Replication", "Veeam Data Platform", "Veeam Data Platform Premium", "Veeam Software"])
+
+
+def test_a_product_name_is_one_brand_term_and_its_words_are_not_counted(nlp):
+    text = "Veeam Backup & Replication v13 and Veeam® Backup and Replication™ speed up data replication jobs."
+    tokens = flat(tokenize(nlp, text, SYN, PRODUCTS))
+    assert tokens.count("^Veeam_Backup_&_Replication") == 2
+    assert tokens.count("replication") == 1  # only the generic "data replication"
+    assert "backup" not in tokens and "veeam" not in tokens
+
+
+def test_the_longest_product_name_wins(nlp):
+    tokens = flat(tokenize(nlp, "Veeam Data Platform Premium adds security to Veeam Data Platform.", SYN, PRODUCTS))
+    assert tokens.count("^Veeam_Data_Platform_Premium") == 1 and tokens.count("^Veeam_Data_Platform") == 1
+    assert "platform" not in tokens and "premium" not in tokens
+
+
+def test_company_name_does_not_leave_its_second_word_behind(nlp):
+    tokens = flat(tokenize(nlp, "VEEAM SOFTWARE, the leader in backup software, announced growth.", SYN, PRODUCTS))
+    assert "^Veeam_Software" in tokens and tokens.count("software") == 1
+
+
+def test_product_names_match_whole_words_only(nlp):
+    tokens = flat(tokenize(nlp, "Veeam Software-defined storage", SYN, PRODUCTS))
+    assert "^Veeam_Software" not in tokens

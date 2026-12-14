@@ -52,6 +52,13 @@ class SiteRules:
         self.blog_type = blog.get("page_type", "blog")
         self.blog_date_source = blog.get("date_source")
         self._path_date = re.compile(blog["path_date"]) if blog.get("path_date") else None
+        self._dates = dict(spec.get("dates") or {})
+
+    def date_preference(self, page_type: str | None) -> str | None:
+        """How the publish date of this page type is read ("meta" or "visible"); None when it has none."""
+        if page_type in self._dates:
+            return self._dates[page_type]
+        return "meta" if page_type == self.blog_type else None
 
     def _language(self, path: str, hreflang: tuple[str, ...]) -> str | None:
         """Return the non-English language of the URL, or None when it looks English."""
