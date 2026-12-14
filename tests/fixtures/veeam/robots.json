@@ -1,0 +1,28 @@
+{
+ "success": true,
+ "data": {
+  "rawHtml": "<html><head><meta name=\"color-scheme\" content=\"light dark\"></head><body><pre style=\"word-wrap: break-word; white-space: pre-wrap;\">User-agent: *\nDisallow: /*.doc\nDisallow: /*_wpp.pdf\nDisallow: /*_rn.pdf\nDisallow: /*_wn.pdf\nDisallow: /*_pg.pdf\nDisallow: /*_ds.pdf\nDisallow: /*_ss.pdf\nDisallow: /*_local.pdf\nDisallow: /files/release_notes/*.pdf\nDisallow: /files/guide/*.pdf\nDisallow: /files/report/\nDisallow: /pdf/\nDisallow: /inc/\nDisallow: /message.html\nDisallow: /*/message.html\nDisallow: /*_prod/\nDisallow: /*-free-key\nDisallow: /*-form-\nDisallow: /*-form/\nDisallow: /*-form$\nDisallow: /*-form.html\nDisallow: /university-archive/\nDisallow: /*signin.html\nDisallow: /signout\nDisallow: /*/download.html\nDisallow: */prm_download_x64.html\nDisallow: */alt_download.html\nDisallow: */alt_download_x64.html\nDisallow: */prm_download.html\nDisallow: /blog/*tag/\nDisallow: /blog/*?s=\nDisallow: /blog/*.php\nDisallow: /*wp_validate/\nDisallow: /wp_list/\nDisallow: /*/plugins/\nDisallow: /source/\nDisallow: /beta/*\nDisallow: */test/\nDisallow: */tests/\nDisallow: */resource-registration/\nDisallow: */veeam-search-distributors.html\nSitemap: https://www.veeam.com/sitemap.xml\nSitemap: https://www.veeam.com/de/sitemap.xml\nSitemap: https://www.veeam.com/jp/sitemap.xml\nSitemap: https://www.veeam.com/cn/sitemap.xml\nSitemap: https://www.veeam.com/es-lat/sitemap.xml\nSitemap: https://www.veeam.com/br/sitemap.xml\nSitemap: https://www.veeam.com/tr/sitemap.xml\nSitemap: https://www.veeam.com/cz/sitemap.xml\nSitemap: https://www.veeam.com/pl/sitemap.xml\nSitemap: https://www.veeam.com/nl/sitemap.xml\nSitemap: https://www.veeam.com/es/sitemap.xml\nSitemap: https://www.veeam.com/ru/sitemap.xml\nSitemap: https://www.veeam.com/it/sitemap.xml\nSitemap: https://www.veeam.com/fr/sitemap.xml\nSitemap: https://www.veeam.com/blog/post-sitemap1.xml\nSitemap: https://www.veeam.com/blog/post-sitemap2.xml\nSitemap: https://www.veeam.com/blog/post-sitemap3.xml</pre></body></html>\n",
+  "metadata": {
+   "color-scheme": "light dark",
+   "scrapeId": "01a2750e-ac51-70ee-94f8-026f30ea6c15",
+   "sourceURL": "https://www.veeam.com/robots.txt",
+   "url": "https://www.veeam.com/robots.txt",
+   "statusCode": 200,
+   "contentType": "text/html",
+   "proxyUsed": "basic",
+   "concurrencyLimited": false
+  }
+ },
+ "_probe": {
+  "requested_url": "https://www.veeam.com/robots.txt",
+  "request_body": {
+   "url": "https://www.veeam.com/robots.txt",
+   "formats": [
+    "rawHtml"
+   ]
+  },
+  "http_status_from_firecrawl": 200,
+  "seconds": 1.54,
+  "attempt": 1
+ }
+}

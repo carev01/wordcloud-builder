@@ -1,0 +1,28 @@
+{
+ "success": true,
+ "data": {
+  "rawHtml": "User-agent: *\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n# Allow all CXO pages\nAllow: /cxo/\nAllow: /customers/\n\n# Blocked files\nDisallow: /wp-content/uploads/2018/05/Data-Processing-Agreement-5.24.18.pdf\nDisallow: /content/dam/rubrik/en/resources/internal\nDisallow: /content/dam/rubrik/gated\nDisallow: /content/rubrik/language-masters\nDisallow: /_next/\nDisallow: /api/\nDisallow: /search-results?searchTerm=\n\n\nSitemap: https://www.rubrik.com/sitemap.xml\nSitemap: https://www.rubrik.com/de.sitemap.xml\nSitemap: https://www.rubrik.com/fr.sitemap.xml\nSitemap: https://www.rubrik.com/ja.sitemap.xml\nSitemap: https://www.rubrik.com/tr_tr.sitemap.xml\nSitemap: https://www.rubrik.com/id.sitemap.xml\nSitemap: https://www.rubrik.com/it.sitemap.xml\nSitemap: https://www.rubrik.com/nl.sitemap.xml\nSitemap: https://training.rubrik.com/sitemap.xml\nSitemap: https://rubrik.com/cxo/sitemap.xml\nSitemap: https://www.rubrik.com/sitemap-eds.xml",
+  "metadata": {
+   "scrapeId": "01a27517-41c6-754d-af1a-b2b822300656",
+   "sourceURL": "https://www.rubrik.com/robots.txt",
+   "url": "https://www.rubrik.com/robots.txt",
+   "statusCode": 200,
+   "contentType": "text/plain; charset=ISO-8859-1",
+   "proxyUsed": "basic",
+   "concurrencyLimited": false
+  }
+ },
+ "_probe": {
+  "requested_url": "https://www.rubrik.com/robots.txt",
+  "request_body": {
+   "url": "https://www.rubrik.com/robots.txt",
+   "formats": [
+    "rawHtml"
+   ],
+   "fastMode": true
+  },
+  "http_status_from_firecrawl": 200,
+  "seconds": 0.1,
+  "attempt": 1
+ }
+}

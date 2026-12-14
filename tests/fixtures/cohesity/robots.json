@@ -1,0 +1,28 @@
+{
+ "success": true,
+ "data": {
+  "rawHtml": "User-agent: *\nDisallow: /wp-login.php\nDisallow: /wp-admin/\nDisallow: /*6158141945001$\nDisallow: /*6158144712001$\nDisallow: /*6277746865001$\nDisallow: /*6158141945001$\nDisallow: /*6296949918001$\nDisallow: /*6239120440001$\nDisallow: /*6239121576001$\nDisallow: /resource-assets/reference-guide/dmaas-free-trial-deployment-guide-en.pdf\nDisallow: /resource-assets/ebook/esg-ransomware-preparedness-ebook-en.pdf\nDisallow: /resource-assets/legal/joining-cohesity-upholding-obligations-to-former-employers-en.pdf\nDisallow: /resource-assets/guides/ransomware-readiness-guide-cisco.pdf\nDisallow: /resource-assets/solution-brief/grow-your-revenue-with-microsoft-365-backup-powered-by-cohesity-solution-brief-en.pdf\nDisallow: /resource-assets/solution-brief/give-customers-peace-of-mind-offering-data-protection-microsoft-365-solution-brief-en.pdf\nDisallow: /resource-assets/guides/ransomware-readiness-guide-hpe.pdf\n\nAllow: /wp-admin/admin-ajax.php\n\nSitemap: https://www.cohesity.com/sitemap.xml\nSitemap: https://www.cohesity.com/sitemap.us.xml\nSitemap: https://www.cohesity.com/sitemap.de.xml\nSitemap: https://www.cohesity.com/sitemap.fr.xml\nSitemap: https://www.cohesity.com/sitemap.jp.xml\nSitemap: https://www.cohesity.com/sitemap.es.xml\nSitemap: https://www.cohesity.com/sitemap.br.xml\nSitemap: https://www.cohesity.com/sitemap.kr.xml\n",
+  "metadata": {
+   "scrapeId": "01a27517-4185-762e-abef-a44103021e13",
+   "sourceURL": "https://www.cohesity.com/robots.txt",
+   "url": "https://www.cohesity.com/robots.txt",
+   "statusCode": 200,
+   "contentType": "text/plain",
+   "proxyUsed": "basic",
+   "concurrencyLimited": false
+  }
+ },
+ "_probe": {
+  "requested_url": "https://www.cohesity.com/robots.txt",
+  "request_body": {
+   "url": "https://www.cohesity.com/robots.txt",
+   "formats": [
+    "rawHtml"
+   ],
+   "fastMode": true
+  },
+  "http_status_from_firecrawl": 200,
+  "seconds": 0.07,
+  "attempt": 1
+ }
+}

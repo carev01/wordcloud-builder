@@ -1,0 +1,1535 @@
+{
+ "veeam": {
+  "robots": {
+   "status": 200,
+   "sitemaps": [
+    "https://www.veeam.com/sitemap.xml",
+    "https://www.veeam.com/de/sitemap.xml",
+    "https://www.veeam.com/jp/sitemap.xml",
+    "https://www.veeam.com/cn/sitemap.xml",
+    "https://www.veeam.com/es-lat/sitemap.xml",
+    "https://www.veeam.com/br/sitemap.xml",
+    "https://www.veeam.com/tr/sitemap.xml",
+    "https://www.veeam.com/cz/sitemap.xml",
+    "https://www.veeam.com/pl/sitemap.xml",
+    "https://www.veeam.com/nl/sitemap.xml",
+    "https://www.veeam.com/es/sitemap.xml",
+    "https://www.veeam.com/ru/sitemap.xml",
+    "https://www.veeam.com/it/sitemap.xml",
+    "https://www.veeam.com/fr/sitemap.xml",
+    "https://www.veeam.com/blog/post-sitemap1.xml",
+    "https://www.veeam.com/blog/post-sitemap2.xml",
+    "https://www.veeam.com/blog/post-sitemap3.xml"
+   ],
+   "crawl_delay": [],
+   "user_agents": [
+    "*"
+   ],
+   "disallow_count": 41
+  },
+  "sitemaps": {
+   "https://www.veeam.com/sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/sitemap.xml",
+    "kind": "urlset",
+    "count": 4255,
+    "with_lastmod": 4255,
+    "with_hreflang": 0,
+    "first_segments": {
+     "company": 760,
+     "resources": 751,
+     "veeam-data-cloud": 171,
+     "products": 117,
+     "glossary": 63,
+     "solutions": 56,
+     "environments": 32,
+     "partners": 30,
+     "veeam-data-platform": 27,
+     "legal": 14,
+     "engage": 13,
+     "fr": 8,
+     "de": 8,
+     "es": 8,
+     "support": 8,
+     "veeam-intelligence-prompts": 7,
+     "workloads": 7,
+     "cxo": 6,
+     "pt": 6,
+     "compare": 6,
+     "comparison": 5,
+     "it": 5,
+     "jp": 4,
+     "pricing": 3,
+     "platform": 3,
+     "cn": 2,
+     "campaigns": 2,
+     "contact-us": 2,
+     "state-and-local-salesinc.html": 1,
+     "product-lifecycle.html": 1,
+     "support.html": 1,
+     "vulnerability-disclosure.html": 1,
+     "faq.html": 1,
+     "legal.html": 1,
+     "veeamreadysecurity.html": 1,
+     "updatedguides.html": 1,
+     "sys327": 1,
+     "sys909": 1,
+     "sys1257": 1,
+     "sys617": 1
+    },
+    "blog_urls": 0
+   },
+   "https://www.veeam.com/de/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/jp/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/cn/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/es-lat/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/br/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/tr/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/cz/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/pl/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/nl/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/es/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/ru/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/it/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/fr/sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.veeam.com/blog/post-sitemap1.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/post-sitemap1.xml",
+    "kind": "urlset",
+    "count": 984,
+    "with_lastmod": 984,
+    "with_hreflang": 984,
+    "first_segments": {
+     "blog": 984
+    },
+    "blog_urls": 984
+   },
+   "https://www.veeam.com/blog/post-sitemap2.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/post-sitemap2.xml",
+    "kind": "urlset",
+    "count": 971,
+    "with_lastmod": 971,
+    "with_hreflang": 971,
+    "first_segments": {
+     "blog": 971
+    },
+    "blog_urls": 971
+   },
+   "https://www.veeam.com/blog/post-sitemap3.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/post-sitemap3.xml",
+    "kind": "urlset",
+    "count": 653,
+    "with_lastmod": 653,
+    "with_hreflang": 653,
+    "first_segments": {
+     "blog": 653
+    },
+    "blog_urls": 653
+   },
+   "https://www.veeam.com/blog/sitemap_index.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/sitemap_index.xml",
+    "kind": "sitemapindex",
+    "count": 5,
+    "with_lastmod": 5,
+    "with_hreflang": 0,
+    "children": [
+     "https://www.veeam.com/blog/post-sitemap.xml",
+     "https://www.veeam.com/blog/post-sitemap2.xml",
+     "https://www.veeam.com/blog/post-sitemap3.xml",
+     "https://www.veeam.com/blog/html5-blank-sitemap.xml",
+     "https://www.veeam.com/blog/author-sitemap.xml"
+    ]
+   },
+   "https://www.veeam.com/blog/post-sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/post-sitemap.xml",
+    "kind": "urlset",
+    "count": 984,
+    "with_lastmod": 984,
+    "with_hreflang": 984,
+    "first_segments": {
+     "blog": 984
+    },
+    "blog_urls": 984
+   },
+   "https://www.veeam.com/blog/html5-blank-sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/html5-blank-sitemap.xml",
+    "kind": "sitemapindex",
+    "count": 5,
+    "with_lastmod": 5,
+    "with_hreflang": 0,
+    "children": [
+     "https://www.veeam.com/blog/post-sitemap.xml",
+     "https://www.veeam.com/blog/post-sitemap2.xml",
+     "https://www.veeam.com/blog/post-sitemap3.xml",
+     "https://www.veeam.com/blog/html5-blank-sitemap.xml",
+     "https://www.veeam.com/blog/author-sitemap.xml"
+    ]
+   },
+   "https://www.veeam.com/blog/author-sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.veeam.com/blog/author-sitemap.xml",
+    "kind": "urlset",
+    "count": 312,
+    "with_lastmod": 312,
+    "with_hreflang": 312,
+    "first_segments": {
+     "blog": 312
+    },
+    "blog_urls": 312
+   }
+  },
+  "listings": {
+   "https://www.veeam.com/blog/": {
+    "status": 200,
+    "raw_bytes": 461218,
+    "hrefs": 179,
+    "blog_hrefs": [
+     "/blog",
+     "/blog//page/138",
+     "/blog//page/2",
+     "/blog/cn/",
+     "/blog/de/",
+     "/blog/es/",
+     "/blog/fr/",
+     "/blog/it/",
+     "/blog/jp/",
+     "/blog/pt/",
+     "https://css.veeam.com/blog/styles/blog_7b654e166a1401d7701411f7bbdc1bab.css",
+     "https://img.veeam.com/blog/wp-content/uploads/2023/12/14182530/favicon-228x228-1-120x120.png",
+     "https://img.veeam.com/blog/wp-content/uploads/2023/12/14182530/favicon-228x228-1.png",
+     "https://www.veeam.com/blog/",
+     "https://www.veeam.com/blog/author/ana-talukder",
+     "https://www.veeam.com/blog/author/brad-linch",
+     "https://www.veeam.com/blog/author/daphne-dwiputriane",
+     "https://www.veeam.com/blog/author/francisca-segovia-garcia",
+     "https://www.veeam.com/blog/author/kelli-hartwick",
+     "https://www.veeam.com/blog/author/matt-crape",
+     "https://www.veeam.com/blog/author/nikola-pejkova",
+     "https://www.veeam.com/blog/author/ozair-malik",
+     "https://www.veeam.com/blog/author/rick-vanover",
+     "https://www.veeam.com/blog/compromise-must-be-assumed-lessons-from-the-latest-wave-of-cyber-incidents-in-asia-pacific.html",
+     "https://www.veeam.com/blog/data-ai-trust-resolutions-2027.html",
+     "https://www.veeam.com/blog/feed",
+     "https://www.veeam.com/blog/feed/atom",
+     "https://www.veeam.com/blog/invisible-work-it-security-teams.html",
+     "https://www.veeam.com/blog/microsoft-365-data-readiness.html",
+     "https://www.veeam.com/blog/microsoft-veeam-microsoft-365-resilience.html",
+     "https://www.veeam.com/blog/nsa-post-quantum-advisory-backups.html",
+     "https://www.veeam.com/blog/page/2",
+     "https://www.veeam.com/blog/q4-2026-innovation-pulse-resilience-security-stack.html",
+     "https://www.veeam.com/blog/recon-veeam-infrastructure-whats-new.html",
+     "https://www.veeam.com/blog/veeam-explorers-microsoft-recovery.html",
+     "https://www.veeam.com/blog/veeam-vanguard-2027-applications.html"
+    ],
+    "hreflang": []
+   }
+  },
+  "pages": {
+   "https://www.veeam.com/products/veeam-data-platform": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "bannerlinktarget",
+     "breadcrumbmode",
+     "breadcrumbtitle",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "cq-tags",
+     "description",
+     "enablebanner",
+     "favicon",
+     "footer",
+     "glossarycat1",
+     "glossarycat2",
+     "glossarytitle",
+     "keywords",
+     "lang",
+     "modified-time",
+     "msapplication-square150x150logo",
+     "msapplication-square310x310logo",
+     "msapplication-square70x70logo",
+     "msapplication-wide310x150logo",
+     "nav",
+     "og:description",
+     "og:image",
+     "og:image:alt",
+     "og:image:secure_url",
+     "og:title",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogTitle",
+     "ogUrl",
+     "pagetype",
+     "products",
+     "proxyUsed",
+     "published-time",
+     "qualified",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 2480,
+    "html_lang": null,
+    "canonical": "https://www.veeam.com/products/veeam-data-platform",
+    "hreflang": []
+   },
+   "https://www.veeam.com/products/saas/backup-microsoft-office-365.html": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "breadcrumbmode",
+     "breadcrumbtitle",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "footer",
+     "glossarycat1",
+     "glossarycat2",
+     "glossarytitle",
+     "keywords",
+     "lang",
+     "modified-time",
+     "msapplication-square150x150logo",
+     "msapplication-square310x310logo",
+     "msapplication-square70x70logo",
+     "msapplication-wide310x150logo",
+     "nav",
+     "og:description",
+     "og:image",
+     "og:image:alt",
+     "og:image:secure_url",
+     "og:title",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogTitle",
+     "ogUrl",
+     "pagetype",
+     "products",
+     "proxyUsed",
+     "published-time",
+     "qualified",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 3873,
+    "html_lang": null,
+    "canonical": "https://www.veeam.com/environments/productivity/microsoft-office-365-backup",
+    "hreflang": []
+   },
+   "https://www.veeam.com/blog/microsoft-365-data-readiness.html": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:published_time",
+     "article:publisher",
+     "author",
+     "concurrencyLimited",
+     "contentType",
+     "description",
+     "favicon",
+     "language",
+     "modifiedTime",
+     "msapplication-TileImage",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "publishedTime",
+     "robots",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "title",
+     "twitter:card",
+     "twitter:creator",
+     "twitter:data1",
+     "twitter:data2",
+     "twitter:label1",
+     "twitter:label2",
+     "twitter:site",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 2632,
+    "html_lang": "en",
+    "canonical": "https://www.veeam.com/blog/microsoft-365-data-readiness.html",
+    "hreflang": []
+   },
+   "https://www.veeam.com/blog/data-ai-trust-resolutions-2027.html": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:published_time",
+     "article:publisher",
+     "author",
+     "concurrencyLimited",
+     "contentType",
+     "description",
+     "favicon",
+     "language",
+     "modifiedTime",
+     "msapplication-TileImage",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "publishedTime",
+     "robots",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "title",
+     "twitter:card",
+     "twitter:creator",
+     "twitter:data1",
+     "twitter:data2",
+     "twitter:label1",
+     "twitter:label2",
+     "twitter:site",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1437,
+    "html_lang": "en",
+    "canonical": "https://www.veeam.com/blog/data-ai-trust-resolutions-2027.html",
+    "hreflang": []
+   },
+   "https://www.veeam.com/blog/q4-2026-innovation-pulse-resilience-security-stack.html": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:published_time",
+     "article:publisher",
+     "author",
+     "concurrencyLimited",
+     "contentType",
+     "description",
+     "favicon",
+     "language",
+     "modifiedTime",
+     "msapplication-TileImage",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "publishedTime",
+     "robots",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "title",
+     "twitter:card",
+     "twitter:creator",
+     "twitter:data1",
+     "twitter:data2",
+     "twitter:label1",
+     "twitter:label2",
+     "twitter:site",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1345,
+    "html_lang": "en",
+    "canonical": "https://www.veeam.com/blog/q4-2026-innovation-pulse-resilience-security-stack.html",
+    "hreflang": []
+   }
+  }
+ },
+ "cohesity": {
+  "robots": {
+   "status": 200,
+   "sitemaps": [
+    "https://www.cohesity.com/sitemap.xml",
+    "https://www.cohesity.com/sitemap.us.xml",
+    "https://www.cohesity.com/sitemap.de.xml",
+    "https://www.cohesity.com/sitemap.fr.xml",
+    "https://www.cohesity.com/sitemap.jp.xml",
+    "https://www.cohesity.com/sitemap.es.xml",
+    "https://www.cohesity.com/sitemap.br.xml",
+    "https://www.cohesity.com/sitemap.kr.xml"
+   ],
+   "crawl_delay": [],
+   "user_agents": [
+    "*"
+   ],
+   "disallow_count": 16
+  },
+  "sitemaps": {
+   "https://www.cohesity.com/sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.cohesity.com/sitemap.xml",
+    "kind": "sitemapindex",
+    "count": 7,
+    "with_lastmod": 1,
+    "with_hreflang": 0,
+    "children": [
+     "https://www.cohesity.com/sitemap.us.xml",
+     "https://www.cohesity.com/sitemap.de.xml",
+     "https://www.cohesity.com/sitemap.fr.xml",
+     "https://www.cohesity.com/sitemap.jp.xml",
+     "https://www.cohesity.com/sitemap.br.xml",
+     "https://www.cohesity.com/sitemap.kr.xml",
+     "https://www.cohesity.com/sitemap.es.xml"
+    ]
+   },
+   "https://www.cohesity.com/sitemap.us.xml": {
+    "status": 200,
+    "final_url": "https://www.cohesity.com/sitemap.us.xml",
+    "kind": "urlset",
+    "count": 2272,
+    "with_lastmod": 2272,
+    "with_hreflang": 0,
+    "first_segments": {
+     "blogs": 944,
+     "newsroom": 419,
+     "forms": 162,
+     "resources": 147,
+     "customers": 125,
+     "glossary": 121,
+     "solutions": 67,
+     "platform": 64,
+     "deep-dives": 57,
+     "dm": 35,
+     "partners": 33,
+     "careers": 22,
+     "academy": 14,
+     "company": 7,
+     "demos": 7,
+     "agreements": 6,
+     "events": 6,
+     "errors": 3,
+     "support": 3,
+     "podcast": 3,
+     "contact": 2,
+     "trust": 2,
+     "buy": 2,
+     "": 1,
+     "why-cohesity": 1,
+     "cohesity-vs-commvault": 1,
+     "cohesity-vs-rubrik": 1,
+     "search": 1,
+     "blog-tags": 1,
+     "sitemap": 1,
+     "ResilienceEverywhere": 1,
+     "marketplace": 1,
+     "incident-response-simulator": 1,
+     "professional-services": 1,
+     "community": 1,
+     "tech-insights": 1,
+     "export-compliance": 1,
+     "customer-success-services": 1,
+     "catalyst": 1,
+     "catalyst-on-tour": 1
+    },
+    "blog_urls": 945
+   },
+   "https://www.cohesity.com/sitemap.de.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.cohesity.com/sitemap.fr.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.cohesity.com/sitemap.jp.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.cohesity.com/sitemap.es.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.cohesity.com/sitemap.br.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.cohesity.com/sitemap.kr.xml": {
+    "status": "not fetched (per-language sitemap)"
+   }
+  },
+  "feeds": {
+   "https://www.cohesity.com/feed/?rss": {
+    "status": 200,
+    "is_rss": true,
+    "items": 10,
+    "first": {
+     "link": "https://www.cohesity.com/blogs/introducing-cohesity-photon/",
+     "pubDate": "Tue, 08 Dec 2026 19:06:00 +0000"
+    },
+    "last": {
+     "link": "https://www.cohesity.com/blogs/building-cyber-resilience-with-cohesity-and-aws/",
+     "pubDate": "Wed, 28 Oct 2026 11:15:00 +0000"
+    },
+    "all_items": [
+     {
+      "link": "https://www.cohesity.com/blogs/introducing-cohesity-photon/",
+      "pubDate": "Tue, 08 Dec 2026 19:06:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-supports-federal-guidance-on-post-quantum-cryptography/",
+      "pubDate": "Fri, 04 Dec 2026 23:24:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-gitex-global-2026/",
+      "pubDate": "Fri, 04 Dec 2026 06:23:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/3-entra-id-recovery-moves-to-rehearse-before-you-need-them/",
+      "pubDate": "Wed, 25 Nov 2026 18:07:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/attackers-now-move-at-machine-speed-make-sure-your-defenses-are-already-on/",
+      "pubDate": "Tue, 24 Nov 2026 07:10:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/artex-is-evidence-ai-is-compressing-the-cyberattack-timeline/",
+      "pubDate": "Thu, 19 Nov 2026 18:14:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-aws-re-invent/",
+      "pubDate": "Wed, 18 Nov 2026 07:15:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-microsoft-ignite/",
+      "pubDate": "Thu, 12 Nov 2026 05:35:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-identity-resilience-expands-to-protect-and-secure-pingone/",
+      "pubDate": "Tue, 10 Nov 2026 21:19:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/building-cyber-resilience-with-cohesity-and-aws/",
+      "pubDate": "Wed, 28 Oct 2026 11:15:00 +0000"
+     }
+    ]
+   },
+   "https://www.cohesity.com/feed/?paged=2": {
+    "status": 200,
+    "is_rss": true,
+    "items": 10,
+    "first": {
+     "link": "https://www.cohesity.com/blogs/introducing-cohesity-photon/",
+     "pubDate": "Tue, 08 Dec 2026 19:06:00 +0000"
+    },
+    "last": {
+     "link": "https://www.cohesity.com/blogs/building-cyber-resilience-with-cohesity-and-aws/",
+     "pubDate": "Wed, 28 Oct 2026 11:15:00 +0000"
+    },
+    "all_items": [
+     {
+      "link": "https://www.cohesity.com/blogs/introducing-cohesity-photon/",
+      "pubDate": "Tue, 08 Dec 2026 19:06:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-supports-federal-guidance-on-post-quantum-cryptography/",
+      "pubDate": "Fri, 04 Dec 2026 23:24:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-gitex-global-2026/",
+      "pubDate": "Fri, 04 Dec 2026 06:23:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/3-entra-id-recovery-moves-to-rehearse-before-you-need-them/",
+      "pubDate": "Wed, 25 Nov 2026 18:07:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/attackers-now-move-at-machine-speed-make-sure-your-defenses-are-already-on/",
+      "pubDate": "Tue, 24 Nov 2026 07:10:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/artex-is-evidence-ai-is-compressing-the-cyberattack-timeline/",
+      "pubDate": "Thu, 19 Nov 2026 18:14:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-aws-re-invent/",
+      "pubDate": "Wed, 18 Nov 2026 07:15:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-at-microsoft-ignite/",
+      "pubDate": "Thu, 12 Nov 2026 05:35:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/cohesity-identity-resilience-expands-to-protect-and-secure-pingone/",
+      "pubDate": "Tue, 10 Nov 2026 21:19:00 +0000"
+     },
+     {
+      "link": "https://www.cohesity.com/blogs/building-cyber-resilience-with-cohesity-and-aws/",
+      "pubDate": "Wed, 28 Oct 2026 11:15:00 +0000"
+     }
+    ]
+   }
+  },
+  "listings": {
+   "https://www.cohesity.com/blogs/": {
+    "status": 200,
+    "raw_bytes": 184419,
+    "hrefs": 161,
+    "blog_hrefs": [
+     "https://www.cohesity.com/blogs/",
+     "https://www.cohesity.com/blogs/artex-is-evidence-ai-is-compressing-the-cyberattack-timeline/",
+     "https://www.cohesity.com/blogs/cohesity-supports-federal-guidance-on-post-quantum-cryptography/",
+     "https://www.cohesity.com/blogs/introducing-cohesity-photon/"
+    ],
+    "hreflang": [
+     "en-us",
+     "x-default"
+    ]
+   }
+  },
+  "pages": {
+   "https://www.cohesity.com/platform/dataprotect/": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:published_time",
+     "article:publisher",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "language",
+     "modifiedTime",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "position",
+     "proxyUsed",
+     "publishedTime",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:site",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 2293,
+    "html_lang": "en",
+    "canonical": "https://www.cohesity.com/platform/dataprotect/",
+    "hreflang": [
+     "de-de",
+     "en",
+     "en-us",
+     "es-es",
+     "fr-fr",
+     "ja-jp",
+     "ko-kr",
+     "pt-br",
+     "x-default"
+    ]
+   },
+   "https://www.cohesity.com/platform/fortknox/": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:published_time",
+     "article:publisher",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "language",
+     "modifiedTime",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "position",
+     "proxyUsed",
+     "publishedTime",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:site",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1414,
+    "html_lang": "en",
+    "canonical": "https://www.cohesity.com/platform/fortknox/",
+    "hreflang": [
+     "de-de",
+     "en",
+     "en-us",
+     "es-es",
+     "fr-fr",
+     "ja-jp",
+     "ko-kr",
+     "pt-br",
+     "x-default"
+    ]
+   },
+   "https://www.cohesity.com/blogs/introducing-cohesity-photon/": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:publisher",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "keywords",
+     "language",
+     "modifiedTime",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:site",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1306,
+    "html_lang": "en",
+    "canonical": "https://www.cohesity.com/blogs/introducing-cohesity-photon/",
+    "hreflang": [
+     "en-us",
+     "x-default"
+    ]
+   },
+   "https://www.cohesity.com/blogs/cohesity-supports-federal-guidance-on-post-quantum-cryptography/": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:publisher",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "keywords",
+     "language",
+     "modifiedTime",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:site",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 802,
+    "html_lang": "en",
+    "canonical": "https://www.cohesity.com/blogs/cohesity-supports-federal-guidance-on-post-quantum-cryptography/",
+    "hreflang": [
+     "en-us",
+     "x-default"
+    ]
+   },
+   "https://www.cohesity.com/blogs/3-entra-id-recovery-moves-to-rehearse-before-you-need-them/": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "article:modified_time",
+     "article:publisher",
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "keywords",
+     "language",
+     "modifiedTime",
+     "og:description",
+     "og:image",
+     "og:image:height",
+     "og:image:type",
+     "og:image:width",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:site",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1067,
+    "html_lang": "en",
+    "canonical": "https://www.cohesity.com/blogs/3-entra-id-recovery-moves-to-rehearse-before-you-need-them/",
+    "hreflang": [
+     "en-us",
+     "x-default"
+    ]
+   }
+  }
+ },
+ "rubrik": {
+  "robots": {
+   "status": 200,
+   "sitemaps": [
+    "https://www.rubrik.com/sitemap.xml",
+    "https://www.rubrik.com/de.sitemap.xml",
+    "https://www.rubrik.com/fr.sitemap.xml",
+    "https://www.rubrik.com/ja.sitemap.xml",
+    "https://www.rubrik.com/tr_tr.sitemap.xml",
+    "https://www.rubrik.com/id.sitemap.xml",
+    "https://www.rubrik.com/it.sitemap.xml",
+    "https://www.rubrik.com/nl.sitemap.xml",
+    "https://training.rubrik.com/sitemap.xml",
+    "https://rubrik.com/cxo/sitemap.xml",
+    "https://www.rubrik.com/sitemap-eds.xml"
+   ],
+   "crawl_delay": [],
+   "user_agents": [
+    "*"
+   ],
+   "disallow_count": 8
+  },
+  "sitemaps": {
+   "https://www.rubrik.com/sitemap.xml": {
+    "status": 200,
+    "final_url": "https://www.rubrik.com/sitemap.xml",
+    "kind": "urlset",
+    "count": 2753,
+    "with_lastmod": 2734,
+    "with_hreflang": 0,
+    "first_segments": {
+     "blog": 1112,
+     "resources": 446,
+     "company": 382,
+     "insights": 191,
+     "lp": 172,
+     "customers": 85,
+     "podcasts": 61,
+     "collections": 54,
+     "solutions": 54,
+     "products": 29,
+     "zero-labs": 29,
+     "partners": 21,
+     "legal": 20,
+     "explore": 20,
+     "cxo": 16,
+     "industries": 16,
+     "assessment": 14,
+     "identity-cyber-resilience-assessment": 4,
+     "state-and-local": 3,
+     "test-tab": 3,
+     "advisories": 2,
+     "trust": 2,
+     "warranty": 2,
+     "": 1,
+     "predibase": 1,
+     "suppliers": 1,
+     "request-a-demo": 1,
+     "why-rubrik": 1,
+     "contact-sales": 1,
+     "contact-us": 1,
+     "compliance-program": 1,
+     "brand": 1,
+     "ransomware-assessment": 1,
+     "forward": 1,
+     "explore-labs": 1,
+     "cloud-demo-days": 1,
+     "careers": 1,
+     "customer-carousel": 1
+    },
+    "blog_urls": 1112
+   },
+   "https://www.rubrik.com/de.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/fr.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/ja.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/tr_tr.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/id.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/it.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/nl.sitemap.xml": {
+    "status": "not fetched (per-language sitemap)"
+   },
+   "https://www.rubrik.com/sitemap-eds.xml": {
+    "status": 200,
+    "final_url": "https://www.rubrik.com/sitemap-eds.xml",
+    "kind": "urlset",
+    "count": 122,
+    "with_lastmod": 122,
+    "with_hreflang": 0,
+    "first_segments": {
+     "company": 66,
+     "products": 20,
+     "partners": 17,
+     "solutions": 5,
+     "industries": 5,
+     "use-cases": 2,
+     "lp": 2,
+     "footer": 1,
+     "": 1,
+     "search-results": 1,
+     "nav": 1,
+     "why-rubrik": 1
+    },
+    "blog_urls": 0
+   }
+  },
+  "feeds": {},
+  "listings": {
+   "https://www.rubrik.com/blog": {
+    "status": 200,
+    "raw_bytes": 86477,
+    "hrefs": 146,
+    "blog_hrefs": [
+     "/blog/company/26/10/the-defenders-window-is-the-new-perimeter",
+     "/blog/technology/26/11/rubrik-autonomous-business-recovery-restores-the-whole-aws-application",
+     "/blog/technology/26/11/when-microsoft-365-is-disrupted-what-keeps-your-business-running",
+     "/de/blog",
+     "/fr/blog",
+     "/ja/blog",
+     "https://www.rubrik.com/blog",
+     "https://www.rubrik.com/de/blog",
+     "https://www.rubrik.com/fr/blog",
+     "https://www.rubrik.com/ja/blog"
+    ],
+    "hreflang": [
+     "de",
+     "en",
+     "en-us",
+     "fr",
+     "ja",
+     "x-default"
+    ]
+   }
+  },
+  "pages": {
+   "https://www.rubrik.com/products/data-protection": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "google-map-api-key",
+     "google-site-verification",
+     "keywords",
+     "language",
+     "msapplication-TileColor",
+     "og:description",
+     "og:image",
+     "og:image:secure_url",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "page-category",
+     "proxyUsed",
+     "robots",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "theme-color",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 701,
+    "html_lang": "en-US",
+    "canonical": "https://www.rubrik.com/products/data-protection",
+    "hreflang": [
+     "de",
+     "en",
+     "en-us",
+     "fr",
+     "it",
+     "ja",
+     "x-default"
+    ]
+   },
+   "https://www.rubrik.com/products/identity-recovery": {
+    "kind": "product",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "google-site-verification",
+     "modified-time",
+     "msapplication-TileColor",
+     "og:description",
+     "og:image",
+     "og:image:alt",
+     "og:image:secure_url",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "proxyUsed",
+     "published-time",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "theme-color",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1790,
+    "html_lang": null,
+    "canonical": "https://www.rubrik.com/products/hybrid-identity-recovery",
+    "hreflang": []
+   },
+   "https://www.rubrik.com/blog/technology/26/11/when-microsoft-365-is-disrupted-what-keeps-your-business-running": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "google-map-api-key",
+     "google-site-verification",
+     "keywords",
+     "language",
+     "msapplication-TileColor",
+     "og:description",
+     "og:image",
+     "og:image:secure_url",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "page-category",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "theme-color",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 1286,
+    "html_lang": "en-US",
+    "canonical": "https://www.rubrik.com/blog/technology/26/11/when-microsoft-365-is-disrupted-what-keeps-your-business-running",
+    "hreflang": [
+     "de",
+     "en",
+     "en-us",
+     "fr",
+     "ja",
+     "x-default"
+    ]
+   },
+   "https://www.rubrik.com/blog/company/26/12/rubrik-aligns-with-federal-guidance-on-post-quantum-cryptography-and-our-work-is-accelerating": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "google-map-api-key",
+     "google-site-verification",
+     "keywords",
+     "language",
+     "msapplication-TileColor",
+     "og:description",
+     "og:image",
+     "og:image:secure_url",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "page-category",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "theme-color",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 804,
+    "html_lang": "en-US",
+    "canonical": "https://www.rubrik.com/blog/company/26/12/rubrik-aligns-with-federal-guidance-on-post-quantum-cryptography-and-our-work-is-accelerating",
+    "hreflang": [
+     "en",
+     "en-us",
+     "x-default"
+    ]
+   },
+   "https://www.rubrik.com/blog/technology/26/11/detect-investigate-and-recover-introducing-cyber-recovery-for-github-and-azure-devops": {
+    "kind": "blog",
+    "status": 200,
+    "data_keys": [
+     "markdown",
+     "metadata",
+     "rawHtml"
+    ],
+    "metadata_keys": [
+     "concurrencyLimited",
+     "content-page-ref",
+     "contentType",
+     "description",
+     "favicon",
+     "google-map-api-key",
+     "google-site-verification",
+     "keywords",
+     "language",
+     "msapplication-TileColor",
+     "og:description",
+     "og:image",
+     "og:image:secure_url",
+     "og:locale",
+     "og:site_name",
+     "og:title",
+     "og:type",
+     "og:url",
+     "ogDescription",
+     "ogImage",
+     "ogLocale",
+     "ogSiteName",
+     "ogTitle",
+     "ogUrl",
+     "page-category",
+     "proxyUsed",
+     "scrapeId",
+     "sourceURL",
+     "statusCode",
+     "template",
+     "theme-color",
+     "title",
+     "twitter:card",
+     "twitter:description",
+     "twitter:image",
+     "twitter:title",
+     "url",
+     "viewport"
+    ],
+    "markdown_words": 784,
+    "html_lang": "en-US",
+    "canonical": "https://www.rubrik.com/blog/technology/26/11/detect-investigate-and-recover-introducing-cyber-recovery-for-github-and-azure-devops",
+    "hreflang": [
+     "en",
+     "en-us",
+     "x-default"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,612 @@
+[
+{
+"loc": "https://www.rubrik.com/company",
+"lastmod": "2026-11-12",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/footer",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/",
+"lastmod": "2026-12-11",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/search-results",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/solutions",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/nav",
+"lastmod": "2026-12-11",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/solutions/microsoft-365",
+"lastmod": "2026-11-25",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/why-rubrik",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/about/leadership",
+"lastmod": "2026-11-20",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/agentic-cyber-resilience-platform",
+"lastmod": "2026-11-17",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/annapurna",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/preemptive-recovery-engine",
+"lastmod": "2026-11-17",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/azure-devops",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/identity-resilience",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/rubrik-agent-cloud",
+"lastmod": "2026-11-25",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/rubrik-cloud-vault",
+"lastmod": "2026-12-11",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/rubrik-secure-vault",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/saas-data-protection",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/zero-trust-data-management",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/solutions/nas",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/solutions/cloud-solutions",
+"lastmod": "2026-12-03",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/okta-resilience",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/solutions/azure-devops",
+"lastmod": "2026-11-25",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/about",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/ad-entra-id-resilience",
+"lastmod": "2026-11-23",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/ai-agents-are-breaking-things-and-organisations-know-it",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/cloud-security-alliance-launches-ai-resilience-center-of-excellence",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/as-agentic-ai-adoption-accelerates-rubrik-warns-of-growing-security-gaps",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/global-systems-integrators-partner-with-rubrik-to-deliver-rubrik-agent-cloud-for-anthropics-claude-code",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/mclaren-racing-announces-a-multi-year-partnership-with-rubrik",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/microsoft-and-rubrik-integration-delivers-complete-identity-attack-response",
+"lastmod": "2026-11-24",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-adds-new-mcp-support-to-expand-access-to-agentic-cyber-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-and-crowdstrike-bring-agentic-automation-to-identity-attack-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-advances-identity-resilience-through-strata-acquisition-and-identity-roll-forward-innovation",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-and-rackspace-technology-launch-uk-sovereign-cyber-recovery-cloud",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-announces-375-million-uk-investment-and-names-london-as-emea-headquarters",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-announces-cyber-resilience-for-google-cloud-sql",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-announces-rubrik-security-cloud-sovereign",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-announces-upcoming-integration-with-amazon-bedrock-agentcore-to-secure-ai-agents",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-anthropic-project-glasswing",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-appoints-amit-nehru-to-lead-global-system-integrators-and-managed-service-provider-business",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-deepens-commitment-to-msp-operated-cyber-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-appoints-rakefet-russak-aminoach-to-its-board-of-directors",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-data-protection-for-google-workspace-helps-enterprise-customers-achieve-end-to-end-cyber-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-introduces-autonomous-business-recovery-for-cloud-applications",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-expands-project-hourglass-with-rubrik-code-guardian-powered-by-claude",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-introduces-cxo-visionaries",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-joins-coalition-for-healt-ai-chai-to-advance-responsible-ai-in-health",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-joins-internet2-to-advance-cyber-resilience-and-ai-operations-in-higher-education",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-launches-community-for-the-cyber-resilience-front-line",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-launches-lakehouse-protection-with-apache-iceberg-data-on-aws",
+"lastmod": "2026-11-20",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-launches-rubrik-agent-cloud-for-anthropics-claude-code",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-named-gartner-mq-leader-seven-years-running",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-now-available-as-ai-agent",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-offers-unified-cloud-and-on-premises-cyber-resilience-solution-for-meditech-healthcare-customers",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-promotes-jesse-green-to-chief-revenue-officer",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-fourth-quarter-fiscal-year-2026-financial-results",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-second-quarter-fiscal-year-2027-financial-results",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-first-quarter-fiscal-year-2027-financial-results",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-rolls-out-industrys-first-semantic-ai-governance-engine",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-secures-and-accelerates-ai-agents-on-google-cloud",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-selected-as-an-aha-preferred-provider-for-cybersecurity-resiliency",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-security-cloud-launches-on-the-aws-european-sovereign-cloud",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-stages-all-star-lineup-at-forward-2026-las-vegas",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-unlocks-unstructured-data",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-unveils-agent-identity-to-secure-agentic-actions-in-real-time",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubriks-to-catch-a-thief-by-nicole-perlroth-wins-a-tribeca-x-award-for-best-audio-podcast",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/sophos-and-rubrik-make-microsoft-365-backup-and-recovery-powered-by-rubrik-cyber-resilience-available-to-sophos-customers-worldwide",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-unveils-code-guardian",
+"lastmod": "2026-12-02",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/tech-mahindra-and-rubrik-announce-partnership-to-deliver-advanced-cyber-recovery-and-resilience-solutions-for-global-enterprises",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/to-catch-a-thief-by-nicole-perlroth-podcast-documentary-details-current-threats-from-north-korea",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/wipro-and-rubrik-launch-enterprise-resilience-as-a-service-to-deliver-continuous-cyber-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/rubrik-ai",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/use-cases/clean-room-ire",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/use-cases/devops-resilience",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/ai-powered-cyber-recovery",
+"lastmod": "2026-11-23",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-extends-cyber-resilience-across-enterprise-unstructured-data",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/f1",
+"lastmod": "2026-11-12",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-extends-protection-to-google-bigquery-and-google-cloud-storage",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-accelerates-cyberd-recovery-for-applications-running-on-amazon-web-services",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-introduces-devops-protection-with-cyber-recovery-for-microsoft-azure-devops-and-github",
+"lastmod": "2026-11-10",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/whats-new",
+"lastmod": "2026-12-07",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-announces-protection-for-microsoft-azure-cosmos-db",
+"lastmod": "2026-11-18",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-launches-configuration-resilience-for-microsoft-365",
+"lastmod": "2026-11-18",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/lp/take-that-rewind-it-back",
+"lastmod": "2026-11-21",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/trace3-introduces-rubrik-powered-managed-resilience-to-help-organizations-build-confidence-in-recovery",
+"lastmod": "2026-11-19",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/hybrid-identity-recovery",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/clean-current-recovery",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/entra-id-resilience",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/products/active-directory-resilience",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/mindtree",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/cognizant",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/tcs",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/wipro",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/ntt-data",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/kyndryl",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners/hcl-technologies",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/industries/healthcare",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/industries/state-local-government",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/resellers",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/industries/education",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/managed-service-providers",
+"lastmod": "2026-12-07",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners/amazon-web-services",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/service-delivery-partners",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners/crowdstrike",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners/everpure",
+"lastmod": "2026-12-11",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners",
+"lastmod": "2026-12-11",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners/microsoft",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/partners/technology-partners/google-cloud-platform",
+"lastmod": "2026-11-30",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/industries/financial-services",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/industries/federal-government",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-reports-third-quarter-fiscal-year-2027-financial-results",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-honored-with-two-2026-aws-partner-awards",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/blast-radius-investigation",
+"lastmod": "2026-12-01",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/rubrik-virtual-vault-expands-immutable-cyber-recovery-across-software-defined-environments-on-infrastructure-of-choice",
+"lastmod": "2026-12-08",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/company/newsroom/press-releases/26/inspira-enterprise-partners-with-rubrik-to-scale-and-speed-organizations-cyber-resilience",
+"lastmod": "2026-12-09",
+"hreflang": []
+},
+{
+"loc": "https://www.rubrik.com/lp/mclaren",
+"lastmod": "2026-12-09",
+"hreflang": []
+}
+]

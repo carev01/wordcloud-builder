@@ -1,0 +1,5949 @@
+[
+{
+"loc": "https://www.veeam.com/blog/what-is-business-continuity-2.html",
+"lastmod": "2025-09-24T17:47:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/40-office-365-recovery-options.html",
+"lastmod": "2025-09-24T17:47:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/dell-emc-powerstore-plugin.html",
+"lastmod": "2025-09-24T17:47:33+00:00",
+"hreflang": [
+"en",
+"es",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-disaster-recovery-orchestrator-v5.html",
+"lastmod": "2025-09-24T17:47:34+00:00",
+"hreflang": [
+"en",
+"es",
+"fr",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/azure-sql-backup-recovery.html",
+"lastmod": "2025-09-24T17:47:36+00:00",
+"hreflang": [
+"en",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/eu-digital-operational-resilience-act.html",
+"lastmod": "2025-09-24T18:57:47+00:00",
+"hreflang": [
+"en",
+"fr",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/disaster-recovery-as-a-service-guide.html",
+"lastmod": "2025-09-24T18:57:48+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vault-v2.html",
+"lastmod": "2025-09-24T18:57:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-backup-as-a-service.html",
+"lastmod": "2025-09-24T18:58:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-portability-vdp-12-2.html",
+"lastmod": "2025-09-24T18:58:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-app-for-splunk.html",
+"lastmod": "2025-09-24T18:58:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-ml-enhanced-backup-recovery.html",
+"lastmod": "2025-09-24T18:58:26+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/portable-backup-smb.html",
+"lastmod": "2025-09-24T18:58:37+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-backup-recovery-strategies.html",
+"lastmod": "2025-09-24T18:58:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-microsoft-365-unified-multi-workload-experience.html",
+"lastmod": "2025-09-24T18:58:46+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cpt24-choosing-service-provider.html",
+"lastmod": "2025-09-24T18:58:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/entra-id-shared-responsibility.html",
+"lastmod": "2025-09-24T18:58:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-security-compliance.html",
+"lastmod": "2025-09-24T18:59:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-microsoft-entra.html",
+"lastmod": "2025-09-24T18:59:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-baas-savings-calculator.html",
+"lastmod": "2025-09-24T18:59:25+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-backup-microsoft-365-v8.html",
+"lastmod": "2025-09-24T18:59:32+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-m365-backup-copy.html",
+"lastmod": "2025-09-24T18:59:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-microsoft-backup-storage.html",
+"lastmod": "2025-09-24T18:59:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-365-modern-authentication.html",
+"lastmod": "2025-09-24T18:59:35+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-email-notifications-microsoft-365.html",
+"lastmod": "2025-09-24T18:59:36+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/benefits-backup-service-microsoft-365.html",
+"lastmod": "2025-09-24T18:59:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cricket-business-resilience-seattle-orcas.html",
+"lastmod": "2025-09-24T19:01:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-university-empowering-digital-learning.html",
+"lastmod": "2025-09-24T19:01:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/5-reasons-backup-entra-id.html",
+"lastmod": "2025-09-24T19:01:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/building-data-operational-resilience-cities.html",
+"lastmod": "2025-09-24T19:01:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-immutability-everything-you-need-to-know.html",
+"lastmod": "2025-09-24T19:01:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-12-3-release.html",
+"lastmod": "2025-09-24T19:02:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/threat-hunting.html",
+"lastmod": "2025-09-24T19:03:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recovery-orchestrator-v7-features.html",
+"lastmod": "2025-09-24T19:03:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/key-management-system-kms.html",
+"lastmod": "2025-09-24T19:03:32+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-cybersecurity-essential-eight-strategies.html",
+"lastmod": "2025-09-24T19:03:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/essential-eight-cyber-security-strategy.html",
+"lastmod": "2025-09-24T19:03:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/identity-access-management-guide.html",
+"lastmod": "2025-09-24T19:03:56+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-attack-tactical-guide.html",
+"lastmod": "2025-09-24T19:04:09+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/storm-0558-cyberthreat-veeam-backup-security.html",
+"lastmod": "2025-09-24T19:04:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-protection-best-practices.html",
+"lastmod": "2025-09-24T19:04:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/guide-to-ransomware-protection.html",
+"lastmod": "2025-09-24T19:04:30+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-in-new-orleans-it-recovery.html",
+"lastmod": "2025-09-24T19:04:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/leveraging-nist-cybersecurity-framework.html",
+"lastmod": "2025-09-24T19:04:36+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/one-more-reason-you-need-to-backup-microsoft-365.html",
+"lastmod": "2025-09-24T19:04:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recovery-anywhere-clean-restores.html",
+"lastmod": "2025-09-24T19:04:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligent-diagnostics-signatures-analysis.html",
+"lastmod": "2025-09-24T19:15:42+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protect-cisco-flashstack-from-ransomware.html",
+"lastmod": "2025-09-24T19:15:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/3-reasons-every-service-provider-should-use-veeam-one.html",
+"lastmod": "2025-09-24T19:16:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/next-gen-office-365-backup-security-auditing-and-reporting.html",
+"lastmod": "2025-09-24T19:16:06+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-and-monitoring-reports-v11.html",
+"lastmod": "2025-09-24T19:16:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/preventive-maintenance.html",
+"lastmod": "2025-09-24T19:16:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/provider-console-license-usage-report.html",
+"lastmod": "2025-09-24T19:16:16+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/aws-cost-optimization-tips.html",
+"lastmod": "2025-09-24T19:16:18+00:00",
+"hreflang": [
+"en",
+"fr",
+"it",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/next-gen-nutanix-ahv-backup.html",
+"lastmod": "2025-09-24T19:16:23+00:00",
+"hreflang": [
+"en",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/one-alarms-notifications-teams-slack.html",
+"lastmod": "2025-09-24T19:16:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/application-level-monitoring.html",
+"lastmod": "2025-09-24T19:16:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/azure-data-protection-solutions-explained.html",
+"lastmod": "2025-09-29T19:38:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/sap-hana-tenant-database-disaster-recovery.html",
+"lastmod": "2025-09-29T19:38:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/proxmox-veeam-partner-benefitsservice-providers-html.html",
+"lastmod": "2025-09-29T19:40:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/v12-3-service-provider-updates.html",
+"lastmod": "2025-09-29T19:40:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-vcsp-program.html",
+"lastmod": "2025-09-29T19:40:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/trends-for-service-providers.html",
+"lastmod": "2025-09-29T19:40:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-service-provider-console-v8-1.html",
+"lastmod": "2025-09-29T19:40:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-partner-training.html",
+"lastmod": "2025-09-29T19:40:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-service-provider-console-v8-cloud-managed-services.html",
+"lastmod": "2025-09-29T19:40:49+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/achieve-data-resilience-with-veeam-security-integration.html",
+"lastmod": "2025-09-30T13:10:29+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-v8-kubernetes-data-resilience.html",
+"lastmod": "2025-10-07T17:13:15+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/why-veeam-kasten-kubernetes-leader.html",
+"lastmod": "2025-10-07T17:18:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-kubernetes.html",
+"lastmod": "2025-10-07T17:20:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/k8s-data-protection-gigaom.html",
+"lastmod": "2025-10-07T17:21:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-k10-evolution-to-veeam-kasten.html",
+"lastmod": "2025-10-07T17:23:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-resilience-veeam-kasten.html",
+"lastmod": "2025-10-07T17:25:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kyverno-kasten-data-resilience.html",
+"lastmod": "2025-10-07T19:51:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/new-era-kubecampus.html",
+"lastmod": "2025-10-07T19:53:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/suse-virtualization-support-kasten.html",
+"lastmod": "2025-10-07T19:54:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/virtualization-vs-containerization.html",
+"lastmod": "2025-10-07T19:57:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-v7-fips-140-3-compliance.html",
+"lastmod": "2025-10-07T19:58:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-compliance-nist-framework-guide.html",
+"lastmod": "2025-10-07T20:05:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-migration-portability.html",
+"lastmod": "2025-10-07T20:06:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/resiliency-mobility-red-hat-openshift.html",
+"lastmod": "2025-10-07T20:08:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-adoption-kasten-openshift.html",
+"lastmod": "2025-10-07T20:09:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/openshift-data-recovery-kubernetes.html",
+"lastmod": "2025-10-07T20:10:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-veeam-7-0.html",
+"lastmod": "2025-10-07T20:12:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/free-veeam-kasten-kubernetes-protection.html",
+"lastmod": "2025-10-07T20:13:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/red-hat-summit-insights.html",
+"lastmod": "2025-10-07T20:14:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-dashboard.html",
+"lastmod": "2025-10-07T20:17:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubecon-cloudnativecon.html",
+"lastmod": "2025-10-07T20:23:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/getting-started-kubernetes-security.html",
+"lastmod": "2025-10-07T20:28:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/application-mobility-in-kubernetes.html",
+"lastmod": "2025-10-07T20:28:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/rancher-fleet-kasten-k10.html",
+"lastmod": "2025-10-07T21:21:25+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/advanced-kubernetes.html",
+"lastmod": "2025-10-07T21:28:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-innovation-agile-development.html",
+"lastmod": "2025-10-07T21:30:43+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/install-openshift-kubernetes.html",
+"lastmod": "2025-10-07T21:34:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/azure-linux-kubernetes-security.html",
+"lastmod": "2025-10-07T21:37:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/how-kasten-k10-v6-0-simplifies-kubernetes-data-protection.html",
+"lastmod": "2025-10-07T21:38:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-scalability.html",
+"lastmod": "2025-10-07T21:40:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-k10-v6-expanding-cloud-capabilities.html",
+"lastmod": "2025-10-07T21:42:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/forrester-insights-kubernetes-innovation.html",
+"lastmod": "2025-10-07T21:44:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-developer-benefits.html",
+"lastmod": "2025-10-07T21:45:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-native-backup-solution.html",
+"lastmod": "2025-10-07T21:46:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/service-providers-protect-kubernetes-data.html",
+"lastmod": "2025-10-07T21:47:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-kubernetes-data-resilience.html",
+"lastmod": "2025-10-07T21:48:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-streamlines-kubernetes-data-protection-html.html",
+"lastmod": "2025-10-07T21:50:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-k10-backup-encryption-guide-html.html",
+"lastmod": "2025-10-07T21:53:04+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protect-kasten-k10-snapshots-using-aws-kms.html",
+"lastmod": "2025-10-07T21:53:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/zero-rpo-kubernetes.html",
+"lastmod": "2025-10-07T21:55:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-k10-alerts-setup-guide.html",
+"lastmod": "2025-10-07T21:58:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-acquisition-announcement.html",
+"lastmod": "2025-10-07T22:00:06+00:00",
+"hreflang": [
+"en",
+"es",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/multi-cloud-strategy.html",
+"lastmod": "2025-10-10T18:04:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/from-vulnerable-to-secure-how-recon-scanner-empowers-your-it-team.html",
+"lastmod": "2025-10-14T12:51:58+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/the-hypervisor-hunger-games.html",
+"lastmod": "2025-10-14T12:55:39+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-10-15T14:50:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-to-acquire-securiti-ai.html",
+"lastmod": "2025-10-21T15:00:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/difference-backup-and-recovery.html",
+"lastmod": "2025-10-31T16:10:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/msp-backup.html",
+"lastmod": "2025-11-03T22:14:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-vault-effortless-backup-migration.html",
+"lastmod": "2025-11-04T14:29:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-incident-response.html",
+"lastmod": "2025-11-04T15:39:47+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-security-threats.html",
+"lastmod": "2025-11-05T10:18:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-05T14:27:27+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-05T14:30:31+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-05T15:25:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-05T15:27:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-05T15:39:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/veeam-data-cloud-msp-saas-resiliency.html",
+"lastmod": "2025-11-06T08:52:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-resilience-maturity-model-industry-standard.html",
+"lastmod": "2025-11-10T19:08:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/siem-guide-security-information-event-management.html",
+"lastmod": "2025-11-11T22:56:07+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-at-microsoft-ignite-2025.html",
+"lastmod": "2025-11-17T07:40:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/sharepoint-backup.html",
+"lastmod": "2025-11-17T15:28:10+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-aws-reinvent-2025-data-resilience.html",
+"lastmod": "2025-11-18T19:23:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-for-partners.html",
+"lastmod": "2025-11-26T13:31:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/drs-saas-breach-you-never-saw-coming.html",
+"lastmod": "2025-12-03T13:29:50+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/the-saas-breach-you-never-saw-coming.html",
+"lastmod": "2025-12-03T13:39:18+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-servicenow-itsm-backup-app.html",
+"lastmod": "2025-12-09T14:00:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vanguard-2026-applications.html",
+"lastmod": "2025-12-11T13:40:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T13:47:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T13:49:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T13:59:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T14:09:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T14:35:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2025-12-11T14:57:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cn/321-backup-rule.html",
+"lastmod": "2025-12-12T13:07:58+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/321-backup-rule.html",
+"lastmod": "2025-12-12T13:15:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/321-backup-rule.html",
+"lastmod": "2025-12-12T13:22:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/321-backup-rule.html",
+"lastmod": "2025-12-12T13:26:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/guide-to-ransomware-protection.html",
+"lastmod": "2025-12-12T18:52:49+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/guide-to-ransomware-protection.html",
+"lastmod": "2025-12-12T19:07:43+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/321-backup-rule.html",
+"lastmod": "2025-12-15T15:52:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/immutable-backup.html",
+"lastmod": "2025-12-15T20:47:59+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/immutable-backup.html",
+"lastmod": "2025-12-15T21:08:11+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/disaster-recovery-as-a-service-guide.html",
+"lastmod": "2025-12-16T19:00:39+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/disaster-recovery-as-a-service-guide.html",
+"lastmod": "2025-12-16T19:06:55+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cn/hair-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:32:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:33:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:35:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:37:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:38:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2025-12-19T15:39:15+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-backup-6-best-practices.html",
+"lastmod": "2025-12-22T21:26:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/enterprise-cybersecurity.html",
+"lastmod": "2025-12-29T15:36:40+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hybrid-multi-cloud-2024.html",
+"lastmod": "2025-12-29T15:38:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/yara-rules-malware-detection-analysis.html",
+"lastmod": "2025-12-30T21:26:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cn/yara-%e8%a7%84%e5%88%99%e6%8c%87%e5%8d%97%ef%bc%9a%e4%bb%80%e4%b9%88%e6%98%af-yara-%e8%a7%84%e5%88%99%e5%8f%8a%e5%85%b6%e7%bc%96%e5%86%99%e6%96%b9%e6%b3%95.html",
+"lastmod": "2025-12-30T21:27:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/yara-rules-malware-detection-analysis.html",
+"lastmod": "2025-12-30T21:36:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/yara-rules-malware-detection-analysis.html",
+"lastmod": "2025-12-30T21:37:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/yara-rules-malware-detection-analysis.html",
+"lastmod": "2025-12-30T21:39:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/yara-rules-malware-detection-analysis.html",
+"lastmod": "2025-12-31T05:02:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/critical-infrastructure-cybersecurity.html",
+"lastmod": "2026-01-05T17:48:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-security-compliance-observability.html",
+"lastmod": "2026-01-08T19:56:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/bare-metal-recovery-for-microsoft-windows.html",
+"lastmod": "2026-01-09T16:10:43+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/bare-metal-recovery-for-microsoft-windows.html",
+"lastmod": "2026-01-09T16:11:45+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/set-up-veeam-one-server.html",
+"lastmod": "2026-01-09T18:10:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/install-veeam-backup-replication.html",
+"lastmod": "2026-01-09T18:15:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/how-medical-institutions-can-comply-with-mandatory-cybersecurity-measures-and-enhance-safety.html",
+"lastmod": "2026-01-13T07:56:07+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/cybersecurity-checklist-for-medical-institutions-practical-steps-for-data-protection.html",
+"lastmod": "2026-01-13T07:59:39+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T14:51:36+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T14:55:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T14:59:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T15:26:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T15:29:55+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-01-13T15:32:57+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/unifying-it-and-security-teams.html",
+"lastmod": "2026-01-13T19:46:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/7-microsoft-365-recovery-best-practices.html",
+"lastmod": "2026-01-13T19:58:11+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-ransomware-detection.html",
+"lastmod": "2026-01-13T20:17:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/ransomware-trends-2024.html",
+"lastmod": "2026-01-13T20:31:59+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/innovative-enterprise-data-protection.html",
+"lastmod": "2026-01-13T20:34:18+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/veeam-healthcare-cybersecurity-services.html",
+"lastmod": "2026-01-19T17:25:50+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/dpr23-business-continuity-disaster-recovery-2023.html",
+"lastmod": "2026-01-19T17:31:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/draas-cyber-resiliency-5-best-practices.html",
+"lastmod": "2026-01-19T17:32:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-innovation-awards-2024.html",
+"lastmod": "2026-01-19T17:39:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-live-hybrid-resiliency-event.html",
+"lastmod": "2026-01-19T17:43:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/blog-jp-broadcom-vmware-impact.html",
+"lastmod": "2026-01-19T17:46:18+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/latest-information-on-veeam-data-cloud-vault-that-realizes-secure-and-simple-cloud-backup.html",
+"lastmod": "2026-01-19T17:52:21+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recovery-time-objective-strategies.html",
+"lastmod": "2026-01-19T19:14:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/new-research-brief-cyber-resiliency-for-the-hybrid-cloud.html",
+"lastmod": "2026-01-19T19:29:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-protection-budget-interest-trends.html",
+"lastmod": "2026-01-19T19:36:09+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/secure-by-design-pledge.html",
+"lastmod": "2026-01-19T19:42:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-resellers-ransomware-guide.html",
+"lastmod": "2026-01-19T19:59:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-backup-storage-explained.html",
+"lastmod": "2026-01-19T20:27:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-v7-5-kubernetes.html",
+"lastmod": "2026-01-19T20:32:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-cyber-secure-proactive-protection.html",
+"lastmod": "2026-01-19T20:34:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ghost-ransomware-attacks-understanding-the-threat-and-strengthening-defenses.html",
+"lastmod": "2026-01-19T20:41:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/modern-data-protection.html",
+"lastmod": "2026-01-19T20:46:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/dealing-with-the-unknown-vdl-group.html",
+"lastmod": "2026-01-19T20:53:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/modern-data-protection-higher-education.html",
+"lastmod": "2026-01-19T21:00:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-data-management.html",
+"lastmod": "2026-01-19T21:14:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protect-kubernetes-cluster-against-disaster.html",
+"lastmod": "2026-01-19T21:16:16+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vbr12-2-empovering-service-providers.html",
+"lastmod": "2026-01-19T21:20:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/building-cyber-resilience-education.html",
+"lastmod": "2026-01-19T21:25:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/trends-predictions-draas-market.html",
+"lastmod": "2026-01-19T21:28:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-resilience-compliance-enterprise-organizations.html",
+"lastmod": "2026-01-19T21:34:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cisa-fbi-backup-strategy.html",
+"lastmod": "2026-01-19T21:39:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vs-backup-exec-small-business.html",
+"lastmod": "2026-01-19T21:41:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/resilient-by-design-safeguarding-your-hybrid-and-modern-workloads.html",
+"lastmod": "2026-01-19T21:43:58+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/new-features-of-veeam-data-cloud.html",
+"lastmod": "2026-01-19T21:46:33+00:00",
+"hreflang": [
+"ja"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hybrid-cloud-kubernetes-use-cases-challenges.html",
+"lastmod": "2026-01-19T21:49:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/rethinking-post-ransomware-recovery-ghts.html",
+"lastmod": "2026-01-21T14:27:08+00:00",
+"hreflang": [
+"fr"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-s-comprehensive-malware-detection-before-during-and-after-a-backup.html",
+"lastmod": "2026-02-02T17:57:56+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/compliance-requirements-for-it-and-security.html",
+"lastmod": "2026-02-09T08:12:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/controlling-cloud-backup-costs.html",
+"lastmod": "2026-02-09T08:20:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-19T12:56:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-19T12:58:37+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-19T12:59:36+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-19T13:00:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-19T13:02:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-02-25T08:41:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/nis2-hds-transforming-backup-recovery.html",
+"lastmod": "2026-02-25T09:50:13+00:00",
+"hreflang": [
+"fr"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hardened-linux-repository-best-practices.html",
+"lastmod": "2026-02-25T18:31:56+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/saas-data-sovereignty-microsoft-365.html",
+"lastmod": "2026-03-02T16:55:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/top-security-awareness-training-topics.html",
+"lastmod": "2026-03-04T16:55:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-data-protection.html",
+"lastmod": "2026-03-04T18:29:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/office-365-backup-auxiliary-accounts-cloud-options.html",
+"lastmod": "2026-03-06T20:15:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-agentless-backup-hpe-morpheus-vm-essentials.html",
+"lastmod": "2026-03-09T18:05:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pure1-veeam-anomaly-detection-workflow.html",
+"lastmod": "2026-03-10T14:48:18+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/business-continuity-disaster-recovery-planning.html",
+"lastmod": "2026-03-10T21:45:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-backup-recovery.html",
+"lastmod": "2026-03-11T08:05:30+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nist-ai-risk-management-framework-veeam-securiti-ai.html",
+"lastmod": "2026-03-11T19:08:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/remote-access-security-risks-resilient-organization.html",
+"lastmod": "2026-03-11T20:31:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/akira-ransomware-vpn-credential-gaps.html",
+"lastmod": "2026-03-11T20:31:42+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/yara-rules-malware-detection-analysis.html",
+"lastmod": "2026-03-11T20:31:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/evolution-ransomware-threats-2025.html",
+"lastmod": "2026-03-11T20:31:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeamon-2025-recap-key-innovations-announcements.html",
+"lastmod": "2026-03-11T20:32:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/akira-ransomware.html",
+"lastmod": "2026-03-11T20:32:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/will-law-enforcement-success-against-ransomware-continue-in-2025.html",
+"lastmod": "2026-03-11T20:32:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recon.html",
+"lastmod": "2026-03-11T20:42:41+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-replication.html",
+"lastmod": "2026-03-11T20:42:49+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/baas-draas-features-service-providers.html",
+"lastmod": "2026-03-11T20:42:51+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/10-alarms-to-stop-ransomware-and-protect-business-continuity.html",
+"lastmod": "2026-03-11T20:42:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-recon-scanner-case-study.html",
+"lastmod": "2026-03-11T20:42:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-introduces-agent-commander-detect-protect-undo-ai-data-risks.html",
+"lastmod": "2026-03-11T20:47:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/proxmox-high-availability.html",
+"lastmod": "2026-03-11T20:47:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-cyber-secure-data-resilience.html",
+"lastmod": "2026-03-11T20:47:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/agent-commander-ai-trust-data-resilience.html",
+"lastmod": "2026-03-11T21:36:47+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-esxi-nutanix-ahv-migration.html",
+"lastmod": "2026-03-11T21:40:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-accounting-for-costs.html",
+"lastmod": "2026-03-11T21:40:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/broadcom-vmware-acquisition.html",
+"lastmod": "2026-03-11T21:40:04+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-alternatives-business-guide.html",
+"lastmod": "2026-03-11T21:40:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/migrating-vmware-to-azure-guide.html",
+"lastmod": "2026-03-11T21:40:24+00:00",
+"hreflang": [
+"en",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/whats-new-v12-vmware.html",
+"lastmod": "2026-03-11T21:40:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-protection-guide-vsphere.html",
+"lastmod": "2026-03-11T21:40:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/best-way-backup-vmware.html",
+"lastmod": "2026-03-11T21:40:42+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protection-vmware-cloud-solutions-aws-azure-google.html",
+"lastmod": "2026-03-11T21:40:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-nutanix-nc2-google-cloud-support.html",
+"lastmod": "2026-03-11T21:45:06+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hypervisor-migration-costs-small-business.html",
+"lastmod": "2026-03-11T21:48:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/virtualization-migration.html",
+"lastmod": "2026-03-11T21:48:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-to-hyper-v-migration.html",
+"lastmod": "2026-03-11T21:48:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/v11-licensing-whats-new.html",
+"lastmod": "2026-03-11T21:48:28+00:00",
+"hreflang": [
+"en",
+"fr",
+"it",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/multicloud-vs-hybrid-cloud.html",
+"lastmod": "2026-03-12T12:58:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-is-more-plus.html",
+"lastmod": "2026-03-12T15:29:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/destination-data-portability.html",
+"lastmod": "2026-03-12T15:29:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/rocky-linux-veeam.html",
+"lastmod": "2026-03-12T15:29:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/install-disa-stig-red-hat-veeam-repository.html",
+"lastmod": "2026-03-12T15:29:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nas-data-protection-best-practices.html",
+"lastmod": "2026-03-12T15:29:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ubuntu-linux-defense-secure-boot-single-user.html",
+"lastmod": "2026-03-12T15:30:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/secure-mac-os-workloads-veeam-agent-2.html",
+"lastmod": "2026-03-12T15:30:04+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/installing-ubuntu-linux-veeam-hardened-repository.html",
+"lastmod": "2026-03-12T15:30:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protecting-your-critical-enterprise-applications.html",
+"lastmod": "2026-03-12T15:30:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/latest-and-greatest-v11.html",
+"lastmod": "2026-03-12T15:30:23+00:00",
+"hreflang": [
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nutanix-files-object-support.html",
+"lastmod": "2026-03-12T15:30:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/configure-agent-for-mac-via-intune.html",
+"lastmod": "2026-03-12T15:30:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/mac-agent-microsoft-intune-installation.html",
+"lastmod": "2026-03-12T15:30:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/v11-netapp-integration.html",
+"lastmod": "2026-03-12T15:30:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/challenges-of-cloud-storage-for-backups.html",
+"lastmod": "2026-03-16T14:08:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/lenovo-ai-factory-veeam-kasten.html",
+"lastmod": "2026-03-16T20:35:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-nutanix-next-2026-data-resilience.html",
+"lastmod": "2026-03-17T20:47:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-data-protection-checklist.html",
+"lastmod": "2026-03-17T23:01:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-rsac-2026-data-protection-data-security.html",
+"lastmod": "2026-03-23T14:59:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-backup-for-microsoft-365-best-practices.html",
+"lastmod": "2026-03-24T13:57:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kubernetes-resilience-gigaom-leader.html",
+"lastmod": "2026-03-24T14:15:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-2025-enterprise-trends.html",
+"lastmod": "2026-03-24T14:19:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-protection-vendor-security-questions.html",
+"lastmod": "2026-03-24T14:23:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/compliant-secure-resilient-veeam-v13-data-protection.html",
+"lastmod": "2026-03-24T14:30:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-ai-data-protection-resilience.html",
+"lastmod": "2026-03-24T14:40:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-g2-trustradius-awards-data-protection.html",
+"lastmod": "2026-03-24T14:49:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/modern-virtualization-benefits.html",
+"lastmod": "2026-03-24T14:50:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it-transformation-ai-automation-resilience.html",
+"lastmod": "2026-03-24T14:54:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/expanding-veeam-data-platform-hpe-morpheus-vm-essentials.html",
+"lastmod": "2026-03-24T14:57:38+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/europe-digital-sovereignty-resilience.html",
+"lastmod": "2026-03-24T15:01:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/board-data-resilience-governance-drmm.html",
+"lastmod": "2026-03-24T15:19:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/intune-policy-backup-microsoft-entra-id.html",
+"lastmod": "2026-03-24T15:25:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-enterprise-backup-security-ai.html",
+"lastmod": "2026-03-24T15:31:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/obscura-ransomware-data-loss-validation.html",
+"lastmod": "2026-03-24T15:34:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/proactive-cybersecurity-posture-cyberattack-defense.html",
+"lastmod": "2026-03-24T15:36:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-v85-kubernetes-enterprise-protection.html",
+"lastmod": "2026-03-24T15:39:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-nutanix-vmware-alternative-modernization.html",
+"lastmod": "2026-03-24T15:43:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/securing-ai-kubernetes-llms-rags-protection.html",
+"lastmod": "2026-03-24T15:46:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-backup-3-2-1-veeam-data-cloud.html",
+"lastmod": "2026-03-24T15:49:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/next-gen-data-resilience-microsoft-365-entra-id.html",
+"lastmod": "2026-03-24T15:52:16+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-to-openshift-migration-guide.html",
+"lastmod": "2026-03-24T18:10:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/25-million-microsoft-365-backup-users.html",
+"lastmod": "2026-03-24T18:22:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-resilience-maturity-model-veeam.html",
+"lastmod": "2026-03-24T18:31:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/securing-genai-beyond-the-model-10-llm-attacks-governance-recovery.html",
+"lastmod": "2026-03-24T18:33:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-security-solutions.html",
+"lastmod": "2026-03-24T19:11:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/securing-kubernetes-compliance.html",
+"lastmod": "2026-03-24T19:13:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/entra-id-compare-restore-fields-wizard-recovery.html",
+"lastmod": "2026-03-24T19:20:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/mass-data-exfiltration-campaigns-q4-2025.html",
+"lastmod": "2026-03-24T19:22:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nitrogen-ransomware-bug.html",
+"lastmod": "2026-03-24T19:26:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-security-llm-firewalls.html",
+"lastmod": "2026-03-24T19:42:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-data-resilience.html",
+"lastmod": "2026-03-24T19:50:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-microsoft-azure-saas-backup.html",
+"lastmod": "2026-03-24T19:54:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/identity-first-resilience-2025.html",
+"lastmod": "2026-03-24T19:58:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-incident-response-retainer.html",
+"lastmod": "2026-03-24T20:08:04+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/must-have-reports-for-iaas-service-providers.html",
+"lastmod": "2026-03-24T20:10:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/why-you-still-need-entra-id-backups-in-hybrid-setups.html",
+"lastmod": "2026-03-24T20:24:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/saas-backup-solutions.html",
+"lastmod": "2026-03-24T20:25:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/unstructured-data-protection-blind-spot.html",
+"lastmod": "2026-03-24T20:36:49+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/30-percent-off-veeam-data-cloud-microsoft-365-premium.html",
+"lastmod": "2026-03-24T20:38:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/enterprise-resilience-veeam-vro72.html",
+"lastmod": "2026-03-24T20:41:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-resilience-maturity-model-questions.html",
+"lastmod": "2026-03-24T21:09:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-dod-marketplace-kubernetes-resilience.html",
+"lastmod": "2026-03-24T21:15:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hpe-veeam-private-cloud-protection.html",
+"lastmod": "2026-03-24T21:20:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-awards-trustradius-g2-data-resilience-2025.html",
+"lastmod": "2026-03-24T21:40:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vendor-fatigue-cybersecurity-veeam.html",
+"lastmod": "2026-03-25T09:50:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-backup-ai-risks-veeam-data-cloud.html",
+"lastmod": "2026-03-25T09:55:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-vdc-vault-kubernetes-storage.html",
+"lastmod": "2026-03-25T10:19:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/learn-devops-comprehensive-beginner-guide.html",
+"lastmod": "2026-03-25T10:32:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-cybersecurity-awareness-month-data-protection.html",
+"lastmod": "2026-03-25T10:36:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/resilient-hybrid-cloud-protection-veeam-kasten-red-hat-openshift.html",
+"lastmod": "2026-03-25T12:53:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/empowering-resellers-navigating-market-shifts.html",
+"lastmod": "2026-03-25T13:08:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-resilience-maturity-success-stories.html",
+"lastmod": "2026-03-25T13:11:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/msp-resellers.html",
+"lastmod": "2026-03-25T13:16:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-data-resilience-crowdstrike-integrat.html",
+"lastmod": "2026-03-25T13:21:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/evolution-of-data-resilience-enterprise.html",
+"lastmod": "2026-03-25T13:24:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/quantum-computing-security-veeam-kasten.html",
+"lastmod": "2026-03-25T14:19:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/multi-hybrid-cloud-architecture-guide.html",
+"lastmod": "2026-03-25T14:21:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-service-provider-console-v9-launch.html",
+"lastmod": "2026-03-25T14:24:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-rightsizing-veeam-pure1-cost-optimization.html",
+"lastmod": "2026-03-25T14:38:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nutanix-ahv-vs-vmware-esxi.html",
+"lastmod": "2026-03-25T14:41:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vault-oneui-secure-cloud-storage.html",
+"lastmod": "2026-03-25T14:45:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vanhelsing-ransomware-leak-lessons-resilience.html",
+"lastmod": "2026-03-25T14:47:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/minimum-viable-business-and-company-cyber-resilience.html",
+"lastmod": "2026-03-25T14:50:51+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-torq-amp-partnership.html",
+"lastmod": "2026-03-25T14:53:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-tx-ramp-level-2-security-certification.html",
+"lastmod": "2026-03-25T14:56:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-identity-risk-entra-id-backup-protection.html",
+"lastmod": "2026-03-25T14:58:38+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/2025-compliance-regulations-dora-nis2-cra.html",
+"lastmod": "2026-03-25T15:12:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vendor-lock-in-vs-lock-out-data-portability-insights.html",
+"lastmod": "2026-03-25T15:14:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/clean-recovery-business-continuity.html",
+"lastmod": "2026-03-25T15:17:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-social-engineering-trends-q2-2025.html",
+"lastmod": "2026-03-25T15:19:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-partner-opportunities-vmware-migration.html",
+"lastmod": "2026-03-25T15:29:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/multi-agent-ai-sql-databases-business-insights.html",
+"lastmod": "2026-03-26T21:19:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-365-best-practice.html",
+"lastmod": "2026-03-27T08:46:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/access-plane-security-entra-id-identity-protection.html",
+"lastmod": "2026-03-30T20:08:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligence-mcp-server.html",
+"lastmod": "2026-03-31T11:26:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/why-protect-saas-data.html",
+"lastmod": "2026-03-31T20:38:16+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/stop-ransomware-veeam-detection-service.html",
+"lastmod": "2026-04-01T16:28:58+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-gartner-peer-insights-customers-choice-backup-data-protection.html",
+"lastmod": "2026-04-03T18:38:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/move-to-veeam-data-cloud-microsoft-365.html",
+"lastmod": "2026-04-06T13:24:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/command-the-expand-customer-growth-2026.html",
+"lastmod": "2026-04-07T13:47:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-payments-trends-q3-2025.html",
+"lastmod": "2026-04-08T13:01:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-trust-resilience-report.html",
+"lastmod": "2026-04-14T17:06:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/command-the-expand-veeam-data-cloud-cross-sell-2026.html",
+"lastmod": "2026-04-15T13:22:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-service-microsoft-365-azure.html",
+"lastmod": "2026-04-15T16:35:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/identity-led-extortion-scattered-spider-cyber-threats.html",
+"lastmod": "2026-04-22T14:10:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/quantum-readiness-pqc.html",
+"lastmod": "2026-04-24T15:11:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/resilience-lessons-it-teams-under-pressure.html",
+"lastmod": "2026-04-24T21:56:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/command-the-expand-edition-upsell-veeam-vault-2026.html",
+"lastmod": "2026-04-28T20:13:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-resilience-nutanix-everpure-vdp.html",
+"lastmod": "2026-04-28T20:21:53+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-third-party-reviews-recognition.html",
+"lastmod": "2026-04-28T21:15:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/patch-management-agentic-ai.html",
+"lastmod": "2026-04-30T17:14:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-05-11T13:02:57+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/managed-offsite-backup.html",
+"lastmod": "2026-05-11T21:19:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-1-whats-new.html",
+"lastmod": "2026-05-13T15:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-1-announcements-veeamon-2026.html",
+"lastmod": "2026-05-15T12:19:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-extortion-trends-2025.html",
+"lastmod": "2026-05-15T20:26:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-everpure-storage-cyber-resilience-as-a-service.html",
+"lastmod": "2026-05-21T19:25:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/entra-id-identity-attack-recovery.html",
+"lastmod": "2026-05-23T06:02:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/privacy-operations-agents-agentic-ai-scale.html",
+"lastmod": "2026-06-04T13:20:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-pure-accelerate-2026.html",
+"lastmod": "2026-06-04T21:57:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-hpe-discover-2026.html",
+"lastmod": "2026-06-09T20:52:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/emea-partner-advisory-council-2026.html",
+"lastmod": "2026-06-10T12:13:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vault-vs-wasabi.html",
+"lastmod": "2026-06-10T15:00:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/entra-id-backup-solutions.html",
+"lastmod": "2026-06-12T08:04:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/securing-kubernetes-networking.html",
+"lastmod": "2026-06-12T08:11:37+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/nas-small-business.html",
+"lastmod": "2026-06-12T08:24:02+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-einstein-copilot.html",
+"lastmod": "2026-06-12T08:32:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/microsoft-365-disaster-recovery.html",
+"lastmod": "2026-06-12T09:01:26+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/instant-data-backup-recovery.html",
+"lastmod": "2026-06-12T09:08:52+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/how-to-backup-and-restore-salesforce.html",
+"lastmod": "2026-06-12T09:17:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-worm-storage.html",
+"lastmod": "2026-06-12T09:23:31+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/small-business-backup-strategy.html",
+"lastmod": "2026-06-12T09:42:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-workload-protection.html",
+"lastmod": "2026-06-12T11:13:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/what-is-worm-storage.html",
+"lastmod": "2026-06-12T11:19:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-disaster-recovery.html",
+"lastmod": "2026-06-12T11:26:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/321-backup-rule.html",
+"lastmod": "2026-06-12T11:31:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/m365-retention-policy.html",
+"lastmod": "2026-06-12T11:36:15+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-response-plan.html",
+"lastmod": "2026-06-12T11:40:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/is-kubernetes-too-complicated.html",
+"lastmod": "2026-06-12T11:46:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/msp-cyber-security.html",
+"lastmod": "2026-06-12T11:50:35+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/why-cloud-backup-is-critical.html",
+"lastmod": "2026-06-12T11:53:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-disaster-recovery.html",
+"lastmod": "2026-06-12T11:55:36+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/zero-trust-data-resilience.html",
+"lastmod": "2026-06-12T11:56:59+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/managed-kubernetes-aks-eks-gke.html",
+"lastmod": "2026-06-12T12:17:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/what-is-worm-storage.html",
+"lastmod": "2026-06-12T12:27:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-ai-cyber-resilience-data-protection.html",
+"lastmod": "2026-06-12T13:05:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-data-protection.html",
+"lastmod": "2026-06-12T14:13:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ultimate-faq-for-scale-out-backup-repository.html",
+"lastmod": "2026-06-12T14:36:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/separation-of-duties-cybersecurity.html",
+"lastmod": "2026-06-12T14:39:59+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-backup-and-restore-cost-considerations.html",
+"lastmod": "2026-06-12T14:46:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/proxmox-vs-esxi.html",
+"lastmod": "2026-06-12T14:51:31+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/zero-trust-ai-agents-data-ai-trust.html",
+"lastmod": "2026-06-12T19:48:25+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/instant-data-backup-recovery.html",
+"lastmod": "2026-06-15T08:20:19+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-recovery-media.html",
+"lastmod": "2026-06-15T08:42:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/what-is-worm-storage.html",
+"lastmod": "2026-06-15T08:47:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/proxmox-vs-esxi.html",
+"lastmod": "2026-06-15T08:51:30+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/disaster-recovery-virtualization-strategy.html",
+"lastmod": "2026-06-15T08:57:27+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/yara-rules-malware-detection-analysis.html",
+"lastmod": "2026-06-15T09:03:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/identity-management-common-vulnerabilities-and-attacks.html",
+"lastmod": "2026-06-15T09:06:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-migration.html",
+"lastmod": "2026-06-15T09:11:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-immutability.html",
+"lastmod": "2026-06-15T09:19:48+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-sure-backup.html",
+"lastmod": "2026-06-15T09:24:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/what-is-worm-storage.html",
+"lastmod": "2026-06-15T21:48:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/instant-data-backup-recovery.html",
+"lastmod": "2026-06-16T19:07:17+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/incident-response-plan-guide.html",
+"lastmod": "2026-06-16T19:17:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/generative-ai-security-improve-security-posture.html",
+"lastmod": "2026-06-16T20:52:18+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/how-to-backup-oracle-database-best-practices.html",
+"lastmod": "2026-06-16T22:19:07+00:00",
+"hreflang": [
+"de",
+"en",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hyper-v-manager.html",
+"lastmod": "2026-06-17T04:13:17+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/financial-services-salesforce-backup.html",
+"lastmod": "2026-06-17T04:17:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-malware-detection.html",
+"lastmod": "2026-06-17T04:29:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nas-small-business.html",
+"lastmod": "2026-06-17T04:38:32+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/sharepoint-backup.html",
+"lastmod": "2026-06-17T05:04:46+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-microsoft-sentinel-backup-security-integration.html",
+"lastmod": "2026-06-17T05:10:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/hyper-v-manager.html",
+"lastmod": "2026-06-17T05:21:10+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/hyper-v-manager.html",
+"lastmod": "2026-06-17T05:36:10+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/microsoft-365-immutability.html",
+"lastmod": "2026-06-17T05:44:26+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-attacks-supply-chain-2025.html",
+"lastmod": "2026-06-17T05:57:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/guide-to-cloud-compliance.html",
+"lastmod": "2026-06-17T06:10:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/proxmox-vs-esxi.html",
+"lastmod": "2026-06-17T06:19:14+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cybersecurity-cia-triad-explained.html",
+"lastmod": "2026-06-17T08:12:27+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/saas-backup-guide-empowering-resellers.html",
+"lastmod": "2026-06-17T13:05:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/m365-retention-policy.html",
+"lastmod": "2026-06-17T13:39:37+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/m365-retention-policy.html",
+"lastmod": "2026-06-17T13:51:21+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-data-management-veeam.html",
+"lastmod": "2026-06-17T13:55:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-a-cloud-service-provider.html",
+"lastmod": "2026-06-17T15:01:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/everpure-veeam-cyber-resilience-alliance.html",
+"lastmod": "2026-06-18T15:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/costly-backup-mistakes.html",
+"lastmod": "2026-06-17T17:01:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2026-06-17T17:15:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/disaster-recovery-virtualization-strategy.html",
+"lastmod": "2026-06-17T18:14:43+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/sharepoint-backup.html",
+"lastmod": "2026-06-17T18:25:58+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-backup-enterprise-manager.html",
+"lastmod": "2026-06-17T18:34:38+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-microsoft-365-saas-backup-top-reasons.html",
+"lastmod": "2026-06-17T18:48:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/nas-small-business.html",
+"lastmod": "2026-06-17T20:33:19+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-native-security.html",
+"lastmod": "2026-06-17T21:03:09+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/microsoft-365-immutability.html",
+"lastmod": "2026-06-17T21:30:37+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-best-practices.html",
+"lastmod": "2026-06-17T21:44:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-conditional-access-policies-entra-id-2.html",
+"lastmod": "2026-06-17T22:01:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/microsoft-365-disaster-recovery.html",
+"lastmod": "2026-06-17T22:10:25+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-recovery-what-you-need-to-know.html",
+"lastmod": "2026-06-26T13:10:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-attack-encryption-in-real-time.html",
+"lastmod": "2026-06-26T13:15:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/top-ransomware-attack-vectors-and-how-to-prevent-them.html",
+"lastmod": "2026-06-26T14:22:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/immutable-backup.html",
+"lastmod": "2026-06-26T14:29:46+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-defense.html",
+"lastmod": "2026-06-26T14:35:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/secure-azure-backup-best-practices.html",
+"lastmod": "2026-06-26T18:10:18+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T13:38:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T18:29:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T18:35:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T18:36:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T18:38:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/veeam-kasten-v9-enterprise-kubernetes-resilience.html",
+"lastmod": "2026-06-30T18:38:27+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/leader-gartner-magic-quadrant.html",
+"lastmod": "2026-07-02T16:15:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/from-leak-to-lockdown-recommendations-for-cyber-resilience.html",
+"lastmod": "2026-07-03T11:32:51+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/321-backup-rule.html",
+"lastmod": "2026-07-03T11:36:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hypervisor-migration-strategy.html",
+"lastmod": "2026-07-07T12:39:46+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/modern-apps-ai-data-protection.html",
+"lastmod": "2026-07-07T12:46:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/arms-cyber-backup-protection.html",
+"lastmod": "2026-07-09T16:51:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/maximo-openshift-backup-recovery.html",
+"lastmod": "2026-07-21T17:25:06+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-extortion-payment-trends-q2-2026.html",
+"lastmod": "2026-07-30T00:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-1-identity-cyber-ai.html",
+"lastmod": "2026-07-30T01:02:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/aussie-broadband-kubernetes-resilience.html",
+"lastmod": "2026-07-31T19:14:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-service-provider-hypervisors-sovereign-cloud.html",
+"lastmod": "2026-08-05T17:01:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/zero-trust-security.html",
+"lastmod": "2026-08-05T17:59:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/clean-room-data-recovery.html",
+"lastmod": "2026-08-05T18:01:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/air-gap-vs-immutable-backups-key-differences.html",
+"lastmod": "2026-08-05T18:08:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-ransomware-guide.html",
+"lastmod": "2026-08-05T18:10:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recovery-time-recovery-point-objectives.html",
+"lastmod": "2026-08-05T18:12:17+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-cyber-resilience.html",
+"lastmod": "2026-08-05T18:14:46+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/model-context-protocol-security-risks.html",
+"lastmod": "2026-08-05T18:19:23+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-metadata-backup-guide.html",
+"lastmod": "2026-08-06T20:16:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/small-business-virtualization-guide.html",
+"lastmod": "2026-08-06T20:18:58+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hybrid-cloud-data-protection.html",
+"lastmod": "2026-08-06T20:25:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/compliant-cloud-backup-data-residency-privacy.html",
+"lastmod": "2026-08-06T20:30:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/managed-hybrid-multi-cloud-backup.html",
+"lastmod": "2026-08-06T20:31:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/enterprise-ransomware-protection.html",
+"lastmod": "2026-08-06T21:45:37+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/immutable-backup-solutions-linux-hardened-repository.html",
+"lastmod": "2026-08-06T21:54:36+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/multi-cloud-backup.html",
+"lastmod": "2026-08-06T22:05:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-extortion-protection-rapid-recovery-guide.html",
+"lastmod": "2026-08-06T22:23:22+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-disaster-recovery-6-best-practices.html",
+"lastmod": "2026-08-06T22:41:38+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ransomware-trends.html",
+"lastmod": "2026-08-11T18:51:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-threat-detection.html",
+"lastmod": "2026-08-13T17:52:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vault-aws-backup.html",
+"lastmod": "2026-08-18T10:24:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vault-archive.html",
+"lastmod": "2026-08-18T15:32:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-backup-gaps.html",
+"lastmod": "2026-08-19T18:06:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vault-storage-for-azure.html",
+"lastmod": "2026-08-19T19:57:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-ai-trust-gap-report.html",
+"lastmod": "2026-08-20T15:38:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vmware-to-proxmox-migration.html",
+"lastmod": "2026-08-20T21:40:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/q3-2026-innovation-pulse-resilience-blind-spots.html",
+"lastmod": "2026-08-21T09:51:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/vault-storage-for-aws.html",
+"lastmod": "2026-08-21T15:29:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-cloud-microsoft-365-architecture.html",
+"lastmod": "2026-08-21T20:37:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-crn-best-of-channel-finalist.html",
+"lastmod": "2026-08-26T18:00:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/disaster-recovery-plan-small-business-guide.html",
+"lastmod": "2026-08-27T14:41:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/orchestrated-cloud-recovery.html",
+"lastmod": "2026-09-10T12:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/disaster-recovery-plan.html",
+"lastmod": "2026-09-01T20:10:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/differences-between-sync-vs-backup.html",
+"lastmod": "2026-09-02T20:36:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/openshift-backup-at-scale.html",
+"lastmod": "2026-09-03T17:59:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/smb-backup-priorities.html",
+"lastmod": "2026-09-03T19:01:45+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-cortex-xsoar-investigation-response.html",
+"lastmod": "2026-09-10T15:16:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/small-business-cyber-security-guide.html",
+"lastmod": "2026-09-10T20:29:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-agent-error-recovery.html",
+"lastmod": "2026-09-16T16:19:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-features-small-businesses-should-demand.html",
+"lastmod": "2026-09-17T14:57:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/silent-ransom-group-luna-moth.html",
+"lastmod": "2026-09-17T21:59:50+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nist-ai-risk-management-framework.html",
+"lastmod": "2026-09-22T14:11:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/agentic-ai-data-protection.html",
+"lastmod": "2026-09-22T14:18:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/effortless-data-protection-smb.html",
+"lastmod": "2026-09-22T14:32:06+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/affordable-cloud-backup-small-business.html",
+"lastmod": "2026-09-22T14:37:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/automated-vs-manual-disaster-recovery.html",
+"lastmod": "2026-09-22T14:42:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/what-is-dspm.html",
+"lastmod": "2026-09-22T14:49:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/small-business-backup-software.html",
+"lastmod": "2026-09-23T06:31:06+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-resilience-national-resilience-cyber-strategy.html",
+"lastmod": "2026-09-23T09:02:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/whats-new-in-veeam-recovery-orchestrator-13-1.html",
+"lastmod": "2026-10-08T12:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/oadp-openshift-compliance.html",
+"lastmod": "2026-09-28T19:30:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/national-resilience-strategy-metrics.html",
+"lastmod": "2026-10-01T12:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-features-smb-it-teams.html",
+"lastmod": "2026-09-29T22:15:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/apl-to-stig-backup-compliance.html",
+"lastmod": "2026-09-30T18:05:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-copy-attack-resistant.html",
+"lastmod": "2026-09-30T19:33:13+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/file-nas-backup-s3-glacier.html",
+"lastmod": "2026-10-05T13:00:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/salesforce-data-archiving-strategy.html",
+"lastmod": "2026-10-06T17:56:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-compliance-evidence.html",
+"lastmod": "2026-10-06T18:01:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-for-small-it-teams.html",
+"lastmod": "2026-10-09T21:21:43+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/portable-data-protection.html",
+"lastmod": "2026-10-13T08:21:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-supported-hypervisors.html",
+"lastmod": "2026-10-13T08:23:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-13T08:28:29+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-13T08:56:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubevirt-integrate-veeam-kubernetes.html",
+"lastmod": "2026-10-13T09:06:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/openshift-vm-protection.html",
+"lastmod": "2026-10-14T07:47:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-openshift-virtualization-enterprise.html",
+"lastmod": "2026-10-14T07:56:11+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/intelligent-resops-microsoft-365-partners.html",
+"lastmod": "2026-10-15T14:17:18+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-software-comparison-for-hybrid-smb-environments.html",
+"lastmod": "2026-10-15T21:17:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/lenovo-ai-express-reversible-autonomy.html",
+"lastmod": "2026-10-16T23:27:49+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-advanced-for-proxmox.html",
+"lastmod": "2026-10-19T14:21:55+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/idc-data-protection-market-share-tracker.html",
+"lastmod": "2026-10-21T15:53:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/nouveautes-de-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:15:59+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:21:03+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:24:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:27:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:31:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/whats-new-in-veeam-recovery-orchestrator-7-2.html",
+"lastmod": "2026-10-22T08:35:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/fr/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:42:55+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/de/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:45:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:47:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/jp/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:50:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/pt/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:52:57+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/es/modern-virtualization-red-hat-kasten.html",
+"lastmod": "2026-10-22T08:55:06+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-software-hidden-costs.html",
+"lastmod": "2026-10-22T14:54:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/rot-data-minimization.html",
+"lastmod": "2026-10-22T17:10:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/small-business-ransomware.html",
+"lastmod": "2026-10-26T10:11:53+00:00",
+"hreflang": [
+"en",
+"fr",
+"ja",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/unified-multicloud-protection.html",
+"lastmod": "2026-10-28T07:55:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-backup-and-recovery.html",
+"lastmod": "2026-10-28T14:16:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/hipaa-security-rule-requirements-safeguards.html",
+"lastmod": "2026-10-28T14:22:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-data-sovereignty.html",
+"lastmod": "2026-10-29T15:31:19+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/education-resilience-maturity-confidence-gap.html",
+"lastmod": "2026-10-29T15:44:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cyber-extortion-payment-trends-q3-2026.html",
+"lastmod": "2026-10-29T19:08:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/replication-for-disaster-recovery.html",
+"lastmod": "2026-10-30T14:03:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/halloween-data-tricks.html",
+"lastmod": "2026-10-30T16:22:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/it-continuity-for-small-business.html",
+"lastmod": "2026-11-03T08:49:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/platinum-microsoft-365-backup-partner.html",
+"lastmod": "2026-11-03T14:55:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-kasten-kubecon-north-america-2026.html",
+"lastmod": "2026-11-03T15:12:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/intelligent-resops-minimum-viable-recovery.html",
+"lastmod": "2026-11-04T15:40:20+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/operational-resilience-financial-services-apj.html",
+"lastmod": "2026-11-04T15:44:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recover-from-undetected-attacks.html",
+"lastmod": "2026-11-04T16:04:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/everpure-enterprise-data-cloud-veeam.html",
+"lastmod": "2026-11-05T07:46:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/rag-backup-openshift-ai.html",
+"lastmod": "2026-11-05T07:59:07+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-from-storage-snapshots.html",
+"lastmod": "2026-11-05T09:42:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/backup-last-line-of-defense.html",
+"lastmod": "2026-11-05T09:47:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-backup-services-for-smb.html",
+"lastmod": "2026-11-06T09:14:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-backup-last-line-of-defense.html",
+"lastmod": "2026-11-06T15:37:34+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/egress-fees.html",
+"lastmod": "2026-11-10T15:57:54+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/arctic-wolf-veeam-integration.html",
+"lastmod": "2026-11-11T16:08:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/dell-data-domain-primary-target.html",
+"lastmod": "2026-11-12T09:26:25+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-at-microsoft-ignite-2026.html",
+"lastmod": "2026-11-13T08:59:48+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-scale-resilient-virtualization-sc-hypercore.html",
+"lastmod": "2026-11-16T17:25:16+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/risk-management-framework.html",
+"lastmod": "2026-11-16T17:29:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/supply-chain-risk-management.html",
+"lastmod": "2026-11-16T17:30:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-entrust-pqc-backup-recovery.html",
+"lastmod": "2026-11-16T17:30:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-crowdstrike-falcon-soc-siem.html",
+"lastmod": "2026-11-16T17:31:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/rehydrate-esxi-backups-to-nutanix-ahv-veeam.html",
+"lastmod": "2026-11-16T17:35:15+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-ransomware-detection-service.html",
+"lastmod": "2026-11-16T17:35:29+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-scale-computing-alliance-partner-of-the-year.html",
+"lastmod": "2026-11-16T17:35:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/q2-2026-innovation-pulse-ai-control-microsoft-365-recover.html",
+"lastmod": "2026-11-16T17:36:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/openshift-virtualization-backup-kubevirt-cbt.html",
+"lastmod": "2026-11-16T17:37:03+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-dell-data-domain-cyber-resilience.html",
+"lastmod": "2026-11-16T17:37:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/post-quantum-cryptography-backup.html",
+"lastmod": "2026-11-16T17:37:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/upgrade-veeam-data-platform-v13-1.html",
+"lastmod": "2026-11-16T17:38:44+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/netapp-usapi-plugin.html",
+"lastmod": "2026-11-16T17:39:08+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/agent-commander-ai-risk-solution.html",
+"lastmod": "2026-11-16T17:44:37+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligent-resops-microsoft-365-backup.html",
+"lastmod": "2026-11-16T17:44:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-open-secure-ai-alliance.html",
+"lastmod": "2026-11-16T17:45:21+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/gartner-magic-quadrant-privacy-ux-leader.html",
+"lastmod": "2026-11-16T17:46:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-agent-safety-trusted-recoverable-data.html",
+"lastmod": "2026-11-16T17:46:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/public-sector-cybersecurity.html",
+"lastmod": "2026-11-16T17:47:42+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-readiness-maturity-levels.html",
+"lastmod": "2026-11-16T17:48:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/singapore-international-cyber-week-2026.html",
+"lastmod": "2026-11-19T17:07:28+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recovery-prioritization-resilience-rules.html",
+"lastmod": "2026-11-19T20:36:04+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-outage-2026-lessons.html",
+"lastmod": "2026-11-20T12:00:09+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligent-resops-copilot-ai-agents.html",
+"lastmod": "2026-11-23T14:50:25+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligent-resops-rot-data-quarantine.html",
+"lastmod": "2026-11-23T14:55:17+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-intelligent-resops-microsoft-365-compliance.html",
+"lastmod": "2026-11-23T14:59:39+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-reference-architecture-data-protection.html",
+"lastmod": "2026-11-25T08:16:40+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/on-prem-ai-vs-cloud-ai.html",
+"lastmod": "2026-11-25T15:32:27+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-2-upgrade.html",
+"lastmod": "2026-12-01T12:59:59+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-prioritized-disaster-recovery.html",
+"lastmod": "2026-12-01T14:05:30+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-software-appliance.html",
+"lastmod": "2026-12-01T14:41:14+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-data-breaches.html",
+"lastmod": "2026-12-02T14:59:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kasten-k10-kubernetes-application-mobility.html",
+"lastmod": "2026-12-02T15:20:01+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/azure-clean-room-recovery.html",
+"lastmod": "2026-12-02T15:35:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-data-platform-v13-2-whats-new.html",
+"lastmod": "2026-12-02T19:26:10+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/kubernetes-restore-testing-ato.html",
+"lastmod": "2026-12-03T07:43:09+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/nsa-post-quantum-advisory-backups.html",
+"lastmod": "2026-12-07T14:22:05+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/invisible-work-it-security-teams.html",
+"lastmod": "2026-12-07T16:23:57+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/non-human-identity-security-guide.html",
+"lastmod": "2026-12-08T15:13:33+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/cloud-data-security-best-practices.html",
+"lastmod": "2026-12-08T15:22:31+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/recon-veeam-infrastructure-whats-new.html",
+"lastmod": "2026-12-08T15:24:42+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/detect-govern-shadow-ai.html",
+"lastmod": "2026-12-08T15:34:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-loss-prevention-strategy.html",
+"lastmod": "2026-12-08T15:40:56+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-security-missteps.html",
+"lastmod": "2026-12-08T15:47:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/ai-agents-attack-surface.html",
+"lastmod": "2026-12-08T15:53:26+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/protect-vms-red-hat-openshift.html",
+"lastmod": "2026-12-08T15:58:52+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-explorers-microsoft-recovery.html",
+"lastmod": "2026-12-09T07:55:02+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/openshift-vm-protection-v13-2.html",
+"lastmod": "2026-12-09T08:22:12+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/q4-2026-innovation-pulse-resilience-security-stack.html",
+"lastmod": "2026-12-09T14:00:32+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-365-data-readiness.html",
+"lastmod": "2026-12-09T15:24:38+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/compromise-must-be-assumed-lessons-from-the-latest-wave-of-cyber-incidents-in-asia-pacific.html",
+"lastmod": "2026-12-10T16:30:24+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/microsoft-veeam-microsoft-365-resilience.html",
+"lastmod": "2026-12-11T16:23:36+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/data-ai-trust-resolutions-2027.html",
+"lastmod": "2026-12-11T16:50:41+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/veeam-vanguard-2027-applications.html",
+"lastmod": "2026-12-14T07:00:00+00:00",
+"hreflang": [
+"en",
+"x-default"
+]
+}
+]

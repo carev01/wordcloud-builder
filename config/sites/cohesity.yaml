@@ -1,0 +1,48 @@
+# Rules for www.cohesity.com. Evidence for every rule: docs/phase0.md.
+name: Cohesity
+slug: cohesity
+base_url: https://www.cohesity.com
+allowed_hosts: [www.cohesity.com]
+
+scrape:
+  # Akamai refuses the browser engine; the plain HTTP engine is required
+  options: {fastMode: true, headers: {Accept-Language: "en-US,en;q=0.9"}}
+  min_seconds_per_request: 2
+  parallel: 2
+
+sitemaps:
+  - url: https://www.cohesity.com/sitemap.us.xml
+
+language:
+  prefixes: [de-de, fr-fr, ja-jp, pt-br, ko-kr, es-es]
+
+exclude:
+  - {reason: login_or_form, pattern: '^/forms(/|$)'}
+  - {reason: login_or_form, pattern: '^/(contact|buy)(/|$)'}
+  - {reason: legal, pattern: '^/(legal|agreements|trust|export-compliance)(/|$)'}
+  - {reason: careers, pattern: '^/careers(/|$)'}
+  - {reason: listing, pattern: '^/blogs/?$'}
+  - {reason: listing, pattern: '^/(search|blog-tags|blogs/tags|sitemap)(/|$)'}
+  - {reason: support_or_docs, pattern: '^/(support|academy|community)(/|$)'}
+  - {reason: utility, pattern: '^/(errors|marketplace|sureroute-test-object)(/|$)'}
+  - {reason: file, pattern: '\.(pdf|docx?|zip|xlsx?)$'}
+
+page_types:
+  - {type: blog, pattern: '^/blogs/[^/]+/?$'}
+  - {type: press, pattern: '^/newsroom(/|$)'}
+  - {type: customer, pattern: '^/customers(/|$)'}
+  - {type: competitive, pattern: '^/cohesity-vs-'}
+  - {type: educational, pattern: '^/(glossary|deep-dives|tech-insights)(/|$)'}
+  - {type: resource, pattern: '^/(resources|demos)(/|$)'}
+  - {type: campaign, pattern: '^/dm(/|$)'}
+  - {type: event, pattern: '^/(events|catalyst[^/]*)(/|$)'}
+  # PLAN decision (suggested default): podcasts are left out unless they have transcripts
+  - {type: podcast, pattern: '^/podcast(/|$)', exclude: podcast}
+  - {type: product, pattern: '^/platform(/|$)'}
+  - {type: solution, pattern: '^/solutions(/|$)'}
+  - {type: partner, pattern: '^/partners(/|$)'}
+  - {type: company, pattern: '^/(company|why-cohesity|professional-services|customer-success-services)(/|$)'}
+
+blog:
+  page_type: blog
+  date_source: visible   # "December 04 2026" at the top of the post, read after scraping

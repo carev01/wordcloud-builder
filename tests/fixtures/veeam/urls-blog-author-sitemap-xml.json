@@ -1,0 +1,4682 @@
+[
+{
+"loc": "https://www.veeam.com/blog/author/rick-vanover",
+"lastmod": "2026-12-10T16:31:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nikola-pejkova",
+"lastmod": "2026-12-09T20:18:27+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/madhup-mishra",
+"lastmod": "2026-11-30T20:17:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mick-smeath",
+"lastmod": "2026-11-24T18:56:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-schmidt",
+"lastmod": "2026-11-24T18:55:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mark-bentkower",
+"lastmod": "2026-11-16T17:47:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/marcelle-drakes-ruffin",
+"lastmod": "2026-11-16T17:46:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/rehan-jalil",
+"lastmod": "2026-11-16T17:43:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jo-anne-bourne",
+"lastmod": "2026-11-13T08:59:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mark-polin",
+"lastmod": "2026-11-05T19:13:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/edward-watson",
+"lastmod": "2026-11-03T14:53:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/francisca-segovia-garcia",
+"lastmod": "2026-10-30T16:25:14+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/keith-sng",
+"lastmod": "2026-10-28T09:26:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joe-horne",
+"lastmod": "2026-10-14T15:06:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/simonlim",
+"lastmod": "2026-09-29T20:34:32+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jimmy-walsh",
+"lastmod": "2026-09-28T14:53:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/salim-ruffin",
+"lastmod": "2026-09-25T20:22:59+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michal-tatusko",
+"lastmod": "2026-09-08T16:52:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-paul",
+"lastmod": "2026-09-02T14:49:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/daphne-dwiputriane",
+"lastmod": "2026-08-05T15:49:57+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nickgraves",
+"lastmod": "2026-07-03T21:51:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kelsey-teske",
+"lastmod": "2026-07-01T16:18:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ozair-malik",
+"lastmod": "2026-06-26T20:20:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kinda-baydoun",
+"lastmod": "2026-06-10T09:04:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/cassandra-maldini",
+"lastmod": "2026-06-02T19:58:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/leah-troscianecki",
+"lastmod": "2026-05-07T15:42:51+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ana-talukder",
+"lastmod": "2026-05-06T19:45:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/raymond-umerley",
+"lastmod": "2026-04-22T13:28:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joanna-paul",
+"lastmod": "2026-04-20T20:21:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-slotten",
+"lastmod": "2026-04-06T14:57:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kendall-gray",
+"lastmod": "2026-04-02T16:04:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tyler-jurgens",
+"lastmod": "2026-04-02T15:45:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ben-young",
+"lastmod": "2026-04-02T14:12:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/bill-siegel",
+"lastmod": "2026-04-01T16:48:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/bill-largent",
+"lastmod": "2026-03-30T19:47:04+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/javier-perez",
+"lastmod": "2026-03-30T19:42:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/angela-clark",
+"lastmod": "2026-03-30T19:41:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/david-cackowski",
+"lastmod": "2026-03-30T19:41:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/billy-cashwell",
+"lastmod": "2026-03-30T19:39:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/peter-ruchatz",
+"lastmod": "2026-03-30T19:36:03+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/maria-levkina",
+"lastmod": "2026-03-30T19:33:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/clint-wyckoff",
+"lastmod": "2026-03-30T19:30:07+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/peter-mckay",
+"lastmod": "2026-03-30T15:19:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/lans-roberts",
+"lastmod": "2026-03-30T15:17:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kseniya-skovorodko",
+"lastmod": "2026-03-30T15:15:56+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gerald-hofmann",
+"lastmod": "2026-03-30T15:14:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/eli-afanasyev",
+"lastmod": "2026-03-30T15:14:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/admin",
+"lastmod": "2026-03-30T15:04:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andreea-enea",
+"lastmod": "2026-03-30T14:58:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/yohei-nakajima",
+"lastmod": "2026-03-30T14:56:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/xavier-genestos",
+"lastmod": "2026-03-30T14:41:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/vivek-singh",
+"lastmod": "2026-03-30T14:28:37+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/vasiliy-yur",
+"lastmod": "2026-03-30T14:26:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/travis-miller",
+"lastmod": "2026-03-30T14:25:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/thomas-bartz",
+"lastmod": "2026-03-30T14:23:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/takaharu-matsunami",
+"lastmod": "2026-03-30T14:22:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sho-ubana",
+"lastmod": "2026-03-25T20:51:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/satoko-takahashi",
+"lastmod": "2026-03-25T20:49:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ryan-genato",
+"lastmod": "2026-03-25T20:46:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/roger-boss",
+"lastmod": "2026-03-25T20:44:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ricardo-marino",
+"lastmod": "2026-03-25T20:43:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/pierre-francois-guglielmi",
+"lastmod": "2026-03-25T20:40:51+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/pavan-gudiwada",
+"lastmod": "2026-03-25T20:37:13+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/paul-vandyke",
+"lastmod": "2026-03-25T20:31:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/paul-sylvester",
+"lastmod": "2026-03-25T20:30:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/paul-stringfellow",
+"lastmod": "2026-03-25T20:10:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/paul-mattes",
+"lastmod": "2026-03-25T20:08:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/orlando-scott-cowley",
+"lastmod": "2026-03-25T20:06:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/oleg-kulagin",
+"lastmod": "2026-03-25T20:04:58+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nikita-shestakov",
+"lastmod": "2026-03-25T19:55:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nick-cavalancia",
+"lastmod": "2026-03-25T19:40:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mutaz-shegewi",
+"lastmod": "2026-03-25T19:23:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-white",
+"lastmod": "2026-03-24T20:50:38+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matthew-prieto",
+"lastmod": "2026-03-24T20:46:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-lloyd",
+"lastmod": "2026-03-24T20:45:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/marius-sandbu",
+"lastmod": "2026-03-24T20:42:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/manabu-kasai",
+"lastmod": "2026-03-24T20:41:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/laurie-mitchell",
+"lastmod": "2026-03-24T20:39:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kyle-jenner",
+"lastmod": "2026-03-24T20:38:55+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kira-podlesnaja",
+"lastmod": "2026-03-24T20:38:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andrew-zhelezko",
+"lastmod": "2026-03-24T17:33:54+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tony-colon",
+"lastmod": "2026-03-17T07:59:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ken-saito",
+"lastmod": "2026-03-16T19:54:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kamilla-belova",
+"lastmod": "2026-03-16T19:47:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kaleigh-bovey",
+"lastmod": "2026-03-16T19:45:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kai-sassmannshausen",
+"lastmod": "2026-03-16T19:43:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joseph-richart",
+"lastmod": "2026-03-16T19:37:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jonathan-butz",
+"lastmod": "2026-03-16T19:35:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joep-piscaer",
+"lastmod": "2026-03-16T19:34:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jf-albertini",
+"lastmod": "2026-03-16T19:33:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jennifer-reed",
+"lastmod": "2026-03-16T19:32:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jeffrey-kusters",
+"lastmod": "2026-03-16T19:28:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jason-werner",
+"lastmod": "2026-03-16T19:25:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/james-cook",
+"lastmod": "2026-03-10T19:35:36+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/harry-gresham",
+"lastmod": "2026-03-10T19:28:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gustavo-dutschmann",
+"lastmod": "2026-03-10T19:10:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/geoff-burke",
+"lastmod": "2026-03-10T18:48:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/francis-pellicciaro",
+"lastmod": "2026-03-10T18:44:15+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/falko-banaszak",
+"lastmod": "2026-03-10T17:46:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/elder-jascolka",
+"lastmod": "2026-03-10T17:35:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/edwin-moraal",
+"lastmod": "2026-03-10T17:34:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/diego-walchholz",
+"lastmod": "2026-03-10T17:29:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/didier-van-hoye",
+"lastmod": "2026-03-10T17:15:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/david-coulter",
+"lastmod": "2026-03-10T17:12:37+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dan-kogan",
+"lastmod": "2026-03-10T17:06:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/colm-keegan",
+"lastmod": "2026-03-10T17:05:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/claus-pfleger",
+"lastmod": "2026-03-10T17:04:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/bram-de-laat",
+"lastmod": "2026-03-10T16:54:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/blake-grantham",
+"lastmod": "2026-03-10T16:14:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/bas-ten-velden",
+"lastmod": "2026-03-10T16:07:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/aquilla-soares",
+"lastmod": "2026-03-10T16:06:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-eromosele",
+"lastmod": "2026-03-10T15:47:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/brad-jervis",
+"lastmod": "2026-03-10T14:54:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/aaron-murphy",
+"lastmod": "2026-03-10T14:53:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/adam-bergh",
+"lastmod": "2026-03-10T14:27:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/igor-arkhangelskiy",
+"lastmod": "2026-03-10T13:52:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/masashi-takazawa",
+"lastmod": "2026-03-09T20:42:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/misha-rangel",
+"lastmod": "2026-03-06T19:33:07+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/yoshinari-ozawa",
+"lastmod": "2026-03-06T19:20:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/rafael-bennacchio",
+"lastmod": "2026-03-06T19:05:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/benedikt-daeumling",
+"lastmod": "2026-03-06T18:37:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jennifer-bean",
+"lastmod": "2026-03-05T19:11:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-joynt",
+"lastmod": "2026-03-05T13:01:38+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nelly-ramos",
+"lastmod": "2026-02-25T19:46:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matthew-bishop",
+"lastmod": "2026-02-25T18:23:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/john-jester",
+"lastmod": "2026-02-25T14:24:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gil-vega",
+"lastmod": "2026-02-25T14:16:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dave-russell",
+"lastmod": "2026-02-25T14:11:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gostev",
+"lastmod": "2026-02-24T20:57:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/anand-eswaran",
+"lastmod": "2026-02-24T20:50:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-loos",
+"lastmod": "2026-02-24T20:36:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ali-salman",
+"lastmod": "2026-02-23T15:59:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tim-hudson",
+"lastmod": "2026-02-13T15:58:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/uwe-groening",
+"lastmod": "2026-02-13T15:36:07+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/charles-clarke",
+"lastmod": "2026-02-13T14:20:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ray-heffer",
+"lastmod": "2026-02-04T15:19:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ronn-martin",
+"lastmod": "2026-02-03T21:47:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/daisuke-yokoyama",
+"lastmod": "2026-02-03T17:34:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/hideto-mochizuki",
+"lastmod": "2026-01-29T19:52:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/masahiro-takahashi",
+"lastmod": "2026-01-29T19:50:04+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sergio-muzzupappa",
+"lastmod": "2026-01-29T19:46:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/richard-hooper",
+"lastmod": "2026-01-29T19:45:51+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ratmir-timashev",
+"lastmod": "2026-01-29T17:54:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-leworthy",
+"lastmod": "2026-01-29T17:53:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/melissa-palmer",
+"lastmod": "2026-01-29T17:51:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mark-lavi",
+"lastmod": "2026-01-29T17:45:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kirill-zverev",
+"lastmod": "2026-01-29T17:44:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/julia-furst-morgado",
+"lastmod": "2026-01-29T17:43:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/john-metzger",
+"lastmod": "2026-01-29T17:36:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jim-kruger",
+"lastmod": "2026-01-29T17:33:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jason-buffington",
+"lastmod": "2026-01-29T17:28:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ian-sanderson",
+"lastmod": "2026-01-29T17:27:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/hendrik-bardowicks",
+"lastmod": "2026-01-29T17:25:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/hansdeleenheer",
+"lastmod": "2026-01-29T17:24:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/hal-yaman",
+"lastmod": "2026-01-29T17:10:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gary-williams",
+"lastmod": "2026-01-29T17:03:03+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/federico-venier",
+"lastmod": "2026-01-29T13:47:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/deb-chase",
+"lastmod": "2026-01-29T13:46:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/david-hill",
+"lastmod": "2026-01-29T13:46:00+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dave-kawula",
+"lastmod": "2026-01-29T13:44:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/danny-allan",
+"lastmod": "2026-01-29T13:42:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/cristian-puricica",
+"lastmod": "2026-01-29T13:39:51+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/clemens-zerbe",
+"lastmod": "2026-01-29T13:36:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-mcdonald",
+"lastmod": "2026-01-29T13:33:45+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-hoff",
+"lastmod": "2026-01-29T13:32:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-henley",
+"lastmod": "2026-01-29T13:31:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/celia-cristaldo",
+"lastmod": "2026-01-29T13:30:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/carey-stanton",
+"lastmod": "2026-01-29T13:29:38+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/brien-m-posey",
+"lastmod": "2026-01-29T13:27:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andrew-lickly",
+"lastmod": "2026-01-29T13:26:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/adam-bertram",
+"lastmod": "2026-01-29T13:25:36+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/archana-venkatraman",
+"lastmod": "2026-01-29T08:05:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andrei-baronov",
+"lastmod": "2026-01-28T19:37:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/anastasia_dobrodeeva",
+"lastmod": "2026-01-28T19:36:03+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/alison-connor",
+"lastmod": "2026-01-28T19:34:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/abigail-turner",
+"lastmod": "2026-01-28T16:45:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/yoshitake-shimo",
+"lastmod": "2026-01-28T16:42:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tom-leyden",
+"lastmod": "2026-01-28T16:39:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tatsuro-sugiyama",
+"lastmod": "2026-01-28T16:36:55+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/stuart-hudson",
+"lastmod": "2026-01-28T14:55:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sarah-corey",
+"lastmod": "2026-01-28T14:54:06+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sara-kingsley",
+"lastmod": "2026-01-28T14:52:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/rui-muramatsu",
+"lastmod": "2026-01-28T14:48:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/rob-hodgkiss",
+"lastmod": "2026-01-28T14:46:54+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/paul-mcfedries",
+"lastmod": "2026-01-28T14:43:59+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/patrick-gebhard",
+"lastmod": "2026-01-28T14:43:07+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/moritz-kneilmann",
+"lastmod": "2026-01-28T14:42:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matthew-anania",
+"lastmod": "2026-01-28T14:29:20+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-elsberry",
+"lastmod": "2026-01-28T14:28:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/larissa-crandall",
+"lastmod": "2026-01-28T14:27:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kimberly-walker-lagrue",
+"lastmod": "2026-01-28T12:58:54+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/john-annand",
+"lastmod": "2026-01-28T12:52:48+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/becky-greiner",
+"lastmod": "2026-01-27T19:28:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jason-mcminn",
+"lastmod": "2026-01-23T21:05:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jacob-simonov",
+"lastmod": "2026-01-23T20:54:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jackie-ostlie",
+"lastmod": "2026-01-23T20:51:56+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dave-loveless",
+"lastmod": "2026-01-23T20:38:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/christine-bentsen",
+"lastmod": "2026-01-23T20:37:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/cassandra-faris",
+"lastmod": "2026-01-23T19:35:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joe-marton",
+"lastmod": "2026-01-23T19:21:33+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jason-jenkinson",
+"lastmod": "2026-01-23T17:04:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/neal-condon",
+"lastmod": "2026-01-20T16:45:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/john-wood",
+"lastmod": "2026-01-20T16:22:04+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kellen-flood",
+"lastmod": "2026-01-20T16:05:59+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kyle-andrise",
+"lastmod": "2026-01-20T14:35:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/federica-saba",
+"lastmod": "2026-01-20T14:08:32+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/thomas-keenan",
+"lastmod": "2026-01-20T13:22:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kaitlin-ellis",
+"lastmod": "2026-01-16T14:49:14+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/evgenii-ivanov",
+"lastmod": "2026-01-13T13:43:08+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/zack-rossman",
+"lastmod": "2026-01-12T21:09:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ivan-kochemasov",
+"lastmod": "2026-01-12T20:38:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/stefan-renner",
+"lastmod": "2026-01-12T20:14:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jared-matkin",
+"lastmod": "2026-01-12T19:51:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/steve-firmes",
+"lastmod": "2026-01-12T15:07:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/josh-thoensen",
+"lastmod": "2026-01-09T21:16:06+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ian-findling",
+"lastmod": "2026-01-09T21:05:04+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dylan-sams",
+"lastmod": "2026-01-09T20:47:31+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/stephanie-barton",
+"lastmod": "2026-01-09T20:45:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jeff-reichard",
+"lastmod": "2026-01-09T19:19:38+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/emily-real",
+"lastmod": "2026-01-09T18:43:31+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/cody-ault",
+"lastmod": "2026-01-09T18:32:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/colin-hanks",
+"lastmod": "2026-01-09T18:20:32+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ed-shilo",
+"lastmod": "2026-01-09T18:04:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/megan-gay",
+"lastmod": "2026-01-09T14:45:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/wesley-martins",
+"lastmod": "2026-01-08T21:28:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/bryant-schuck",
+"lastmod": "2026-01-08T21:13:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jose-mendoza",
+"lastmod": "2026-01-08T20:58:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-courcy",
+"lastmod": "2026-01-08T20:44:47+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/luca-delloca",
+"lastmod": "2026-01-08T20:34:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/michael-cade",
+"lastmod": "2026-01-08T20:18:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andreas-neufert",
+"lastmod": "2026-01-08T18:49:15+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/karinne-bessette",
+"lastmod": "2026-01-08T18:36:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/akemi-nagakawa",
+"lastmod": "2026-01-08T18:22:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/alexey-strygin",
+"lastmod": "2026-01-07T18:17:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/hannes-kasparick",
+"lastmod": "2026-01-07T17:59:12+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andre-troskie",
+"lastmod": "2026-01-07T17:46:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/edwin-weijdema",
+"lastmod": "2026-01-07T17:31:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/toshihiro-kameda",
+"lastmod": "2026-01-05T18:20:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/pete-ybarra",
+"lastmod": "2026-01-05T18:03:52+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/randy-weis",
+"lastmod": "2026-01-05T17:48:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-crape",
+"lastmod": "2026-01-05T15:31:50+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/roy-adiel",
+"lastmod": "2025-12-31T14:41:43+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/emilee-tellez",
+"lastmod": "2025-12-30T21:24:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/eric-ellenberg",
+"lastmod": "2025-12-30T18:50:15+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mike-resseler",
+"lastmod": "2025-12-30T18:30:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/pavan-navarathna",
+"lastmod": "2025-12-30T17:56:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/erin-dubose",
+"lastmod": "2025-12-30T16:53:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/brandon-mccoy",
+"lastmod": "2025-12-30T16:38:58+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/david-bewernick",
+"lastmod": "2025-12-30T15:26:31+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/anthony-clausell",
+"lastmod": "2025-12-29T20:06:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/gianluca-mazzotta",
+"lastmod": "2025-12-29T18:43:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kelli-hartwick",
+"lastmod": "2025-12-29T18:27:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/fabian-kessler",
+"lastmod": "2025-12-29T16:32:06+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/shana-brewer",
+"lastmod": "2025-12-29T16:01:01+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/megan-schilder",
+"lastmod": "2025-12-29T15:45:21+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andy-sturniolo",
+"lastmod": "2025-12-29T15:06:38+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jose-gomez",
+"lastmod": "2025-12-26T19:38:27+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/max-wolf",
+"lastmod": "2025-12-26T18:59:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/alan-baptista",
+"lastmod": "2025-12-26T18:38:58+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kirsten-stoner",
+"lastmod": "2025-12-26T18:25:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/guido-vosmeer",
+"lastmod": "2025-12-26T18:05:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/amanda-mcdonell",
+"lastmod": "2025-12-26T17:06:34+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/laura-vanassche",
+"lastmod": "2025-12-26T16:39:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/abigail-fish",
+"lastmod": "2025-12-26T16:18:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/raffaele-valensise",
+"lastmod": "2025-12-26T16:10:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/conner-reznicek",
+"lastmod": "2025-12-24T18:46:39+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/russ-kerscher",
+"lastmod": "2025-12-24T14:52:10+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/brad-linch",
+"lastmod": "2025-12-23T20:37:57+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jorge-de-la-cruz",
+"lastmod": "2025-12-22T21:06:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tim-pfaelzer",
+"lastmod": "2025-12-10T16:46:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/christopher-donohoe",
+"lastmod": "2025-12-10T13:24:09+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/yusuke-abe",
+"lastmod": "2025-12-03T13:38:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/akira-kitakado",
+"lastmod": "2025-12-03T13:28:14+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/heather-butler",
+"lastmod": "2025-11-17T21:59:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/usman-aslam",
+"lastmod": "2025-11-06T20:57:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tom-sightler",
+"lastmod": "2025-11-06T20:57:19+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/satheesh-mohandass",
+"lastmod": "2025-11-06T20:56:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sarah-lean",
+"lastmod": "2025-11-06T20:56:42+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/rob-johnston",
+"lastmod": "2025-11-06T20:56:33+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/muhammad-adel",
+"lastmod": "2025-11-06T20:55:44+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/matt-bator",
+"lastmod": "2025-11-06T20:55:29+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kevin-keller",
+"lastmod": "2025-11-06T20:55:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/joaquim-santos",
+"lastmod": "2025-11-06T20:54:28+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ivan-cioffi",
+"lastmod": "2025-11-06T20:54:16+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dave-smith-uchida",
+"lastmod": "2025-11-06T20:53:24+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/cicerobedani",
+"lastmod": "2025-11-06T20:53:11+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/yesica-schaaf",
+"lastmod": "2025-11-06T20:51:23+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/victor-perez-de-mingo",
+"lastmod": "2025-11-06T20:50:53+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tomohiro-yasuda",
+"lastmod": "2025-11-06T20:50:41+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/tim-smith",
+"lastmod": "2025-11-06T20:50:35+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/takayuki-kado",
+"lastmod": "2025-11-06T20:50:26+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/takaaki-kumazawa",
+"lastmod": "2025-11-06T20:50:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/sam-nicholls",
+"lastmod": "2025-11-06T20:49:18+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/niels-engelen",
+"lastmod": "2025-11-06T20:48:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/mariusz-rybusinski",
+"lastmod": "2025-11-06T20:46:32+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/marco-escobar",
+"lastmod": "2025-11-06T20:45:51+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/leonardo-ferreira",
+"lastmod": "2025-11-06T20:45:37+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/kevin-rooney",
+"lastmod": "2025-11-06T20:45:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/keigo-yamada",
+"lastmod": "2025-11-06T20:44:33+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/jon-nash",
+"lastmod": "2025-11-06T20:44:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/javier-castrillon",
+"lastmod": "2025-11-06T20:42:49+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/ian-wright",
+"lastmod": "2025-11-06T20:42:30+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/everton-cardoso",
+"lastmod": "2025-11-06T20:40:25+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/dmitry-kniazev",
+"lastmod": "2025-11-06T20:40:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/chris-spencer",
+"lastmod": "2025-11-06T20:38:46+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/artem-philippov",
+"lastmod": "2025-11-06T20:37:22+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/anthony-spiteri",
+"lastmod": "2025-11-06T20:36:33+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/andrea-barbaro",
+"lastmod": "2025-11-06T20:36:17+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/alan-murphy",
+"lastmod": "2025-11-06T20:36:04+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/alejandro-jerez",
+"lastmod": "2025-02-18T17:20:02+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/nalekseev",
+"lastmod": "2023-07-24T10:10:40+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+},
+{
+"loc": "https://www.veeam.com/blog/author/polina-vasilyeva",
+"lastmod": "2022-06-29T15:37:05+00:00",
+"hreflang": [
+"de",
+"en",
+"es",
+"fr",
+"it",
+"ja",
+"pt-PT",
+"x-default",
+"zh-Hans"
+]
+}
+]

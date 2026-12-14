@@ -1,0 +1,68 @@
+# Rules for www.veeam.com. Patterns are Python regexes matched against the URL path
+# (plus "?query" when there is one). Evidence for every rule: docs/phase0.md.
+name: Veeam
+slug: veeam
+base_url: https://www.veeam.com
+allowed_hosts: [www.veeam.com]
+
+scrape:
+  options: {fastMode: true, headers: {Accept-Language: "en-US,en;q=0.9"}}
+  min_seconds_per_request: 2
+  parallel: 2
+
+sitemaps:
+  - url: https://www.veeam.com/sitemap.xml
+  # index of the blog sitemaps; only the post sitemaps are followed (not authors)
+  - url: https://www.veeam.com/blog/sitemap_index.xml
+    follow: '/blog/post-sitemap\d*\.xml$'
+
+language:
+  prefixes: [de, jp, cn, es-lat, br, tr, cz, pl, nl, es, ru, it, fr, pt]
+  patterns: ['^/blog/(de|fr|it|es|pt|cn|jp|nl|cz|pl|tr)(/|$)']
+  # blog sitemap entries carry hreflang; an entry without an English variant is not English
+  require_hreflang: en
+
+exclude:
+  - {reason: kb, pattern: '^/kb\d+'}
+  - {reason: kb, pattern: '^/knowledge-base'}
+  - {reason: login_or_form, pattern: '/message\.html$'}
+  # robots.txt also disallows "/*-form-"; that one is left to the robots check, because it
+  # catches ordinary slugs such as "...-and-veeam-form-global-..."
+  - {reason: login_or_form, pattern: '-form(/|\.html|$)'}
+  - {reason: login_or_form, pattern: '(signin|/login)\.html$'}
+  - {reason: login_or_form, pattern: '(^|/)(alt_|prm_)?download(_x64)?\.html$'}
+  - {reason: login_or_form, pattern: '^/(contact-us|contact-sales|request-live-demo|trial)(/|\.html|$)'}
+  - {reason: login_or_form, pattern: '(sales-inquiry|salesinc)[^/]*$'}
+  - {reason: login_or_form, pattern: '/signup$'}
+  - {reason: login_or_form, pattern: '(-ty-html-\d+\.html|/ty)$'}
+  - {reason: login_or_form, pattern: '/resource-registration/'}
+  - {reason: legal, pattern: '^/legal(/|\.html|$)'}
+  - {reason: legal, pattern: '^/(privacy|eula|cookie|terms|license-|po_terms)[^/]*$'}
+  - {reason: legal, pattern: '(terms-and-conditions|patents-and-registered-trademarks|tax-strategy)\.html$'}
+  - {reason: listing, pattern: '^/blog/?$'}
+  - {reason: listing, pattern: '^/blog/(author|page|tag|category)(/|$)'}
+  - {reason: listing, pattern: '\?(tags|category|s)\b'}
+  - {reason: release_notes, pattern: '/change-log(/|\.html|$)'}
+  - {reason: support_or_docs, pattern: '^/support(/|\.html|$)'}
+  # /sys327 and similar: Veeam Ready certification records of partner hardware (680 pages)
+  - {reason: partner_catalog, pattern: '^/sys\d+$'}
+  - {reason: file, pattern: '\.(pdf|docx?|zip|xlsx?)$'}
+
+# first match wins; anything unmatched is "other" and is included
+page_types:
+  - {type: blog, pattern: '^/blog/[^/]+\.html$'}
+  - {type: press, pattern: '^/company/(press-release|news)(/|\.html|$)'}
+  - {type: customer, pattern: '^/resources/customer-stories'}
+  - {type: competitive, pattern: '^/(comparison|compare)(/|\.html|$)'}
+  - {type: educational, pattern: '^/(glossary|veeam-intelligence-prompts?)(/|\.html|$)'}
+  - {type: resource, pattern: '^/resources(/|\.html|$)'}
+  - {type: campaign, pattern: '^/(engage|campaigns)(/|\.html|$)'}
+  - {type: campaign, pattern: '^/[^/]*-trial\.html$'}
+  - {type: product, pattern: '^/(products|veeam-data-platform|veeam-data-cloud|platform|workloads|environments|pricing)(/|\.html|$)'}
+  - {type: solution, pattern: '^/solutions(/|\.html|$)'}
+  - {type: partner, pattern: '^/partners(/|\.html|$)'}
+  - {type: company, pattern: '^/(company|cxo)(/|\.html|$)'}
+
+blog:
+  page_type: blog
+  date_source: meta   # article:published_time, read after scraping

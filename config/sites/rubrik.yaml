@@ -1,0 +1,58 @@
+# Rules for www.rubrik.com. Evidence for every rule: docs/phase0.md.
+name: Rubrik
+slug: rubrik
+base_url: https://www.rubrik.com
+allowed_hosts: [www.rubrik.com]
+
+scrape:
+  # Akamai refuses the browser engine; the plain HTTP engine is required
+  options: {fastMode: true, headers: {Accept-Language: "en-US,en;q=0.9"}}
+  min_seconds_per_request: 2
+  parallel: 2
+
+sitemaps:
+  - url: https://www.rubrik.com/sitemap.xml
+  - url: https://www.rubrik.com/sitemap-eds.xml
+
+language:
+  # explicit list on purpose: /lp/ is a two-letter path with English landing pages
+  prefixes: [de, fr, ja, it, nl, id, tr_tr]
+
+exclude:
+  - {reason: legal, pattern: '^/(legal|trust|warranty|compliance-program)(/|$)'}
+  - {reason: careers, pattern: '^/(company/)?careers(/|$)'}
+  - {reason: login_or_form, pattern: '^/(request-a-demo|contact-sales|contact-us)(/|$)'}
+  - {reason: listing, pattern: '^/blog/?$'}
+  - {reason: listing, pattern: '^/blog/(author|tag|search)(/|$)'}
+  - {reason: listing, pattern: '^/blog/[^/]+(/\d{2,4})?/?$'}
+  - {reason: listing, pattern: '^/search-results'}
+  # resource indexes: /resources/white-papers and /resources/white-papers/26
+  - {reason: listing, pattern: '^/resources(/[a-z-]+(/\d{2})?)?/?$'}
+  - {reason: support_or_docs, pattern: '^/advisories(/|$)'}
+  - {reason: utility, pattern: '^/(nav|footer|test-tab|customer-carousel|suppliers|brand)(/|$)'}
+  - {reason: interactive_tool, pattern: '^/([a-z-]+-)?assessment(/|$)'}
+  - {reason: file, pattern: '\.(pdf|docx?|zip|xlsx?)$'}
+
+page_types:
+  - {type: blog, pattern: '^/blog/(technology|company|products-solutions|architecture|customers|ai)/(\d{2}|\d{4})/(\d{1,2}/)?[^/]+$'}
+  - {type: press, pattern: '^/company/newsroom(/|$)'}
+  # decision 2026-12-14: event and webinar pages are part of the messaging
+  - {type: event, pattern: '^/(resources/webinars|company/events)(/|$)'}
+  - {type: customer, pattern: '^/customers(/|$)'}
+  - {type: educational, pattern: '^/insights(/|$)'}
+  - {type: campaign, pattern: '^/(lp|collections|explore|explore-labs|cloud-demo-days|forward)(/|$)'}
+  - {type: resource, pattern: '^/resources(/|$)'}
+  # PLAN decisions (suggested defaults): research, community and podcasts are left out
+  - {type: research, pattern: '^/zero-labs(/|$)', exclude: research}
+  - {type: community, pattern: '^/cxo(/|$)', exclude: community}
+  - {type: podcast, pattern: '^/podcasts(/|$)', exclude: podcast}
+  - {type: product, pattern: '^/products(/|$)'}
+  - {type: solution, pattern: '^/(solutions|industries|use-cases|state-and-local)(/|$)'}
+  - {type: partner, pattern: '^/partners(/|$)'}
+  - {type: company, pattern: '^/(company|why-rubrik)(/|$)'}
+
+blog:
+  page_type: blog
+  date_source: visible   # "Nov 13, 2026" in the post header, read after scraping
+  # year and (usually) month are in the path; used to skip old posts before scraping
+  path_date: '^/blog/[^/]+/(?P<year>\d{2}|\d{4})/(?:(?P<month>\d{1,2})/)?[^/]+$'
