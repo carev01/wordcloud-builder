@@ -24,10 +24,12 @@ exclude:
   - {reason: login_or_form, pattern: '^/(request-a-demo|contact-sales|contact-us)(/|$)'}
   - {reason: listing, pattern: '^/blog/?$'}
   - {reason: listing, pattern: '^/blog/(author|tag|search)(/|$)'}
-  - {reason: listing, pattern: '^/blog/[^/]+(/\d{2,4})?/?$'}
+  # category, year and month indexes: /blog/company, /blog/company/26, /blog/company/26/11
+  - {reason: listing, pattern: '^/blog/[^/]+(/\d{2,4}(/\d{1,2})?)?/?$'}
   - {reason: listing, pattern: '^/search-results'}
   # resource indexes: /resources/white-papers and /resources/white-papers/26
   - {reason: listing, pattern: '^/resources(/[a-z-]+(/\d{2})?)?/?$'}
+  - {reason: listing, pattern: '^/resources/webinars/[a-z-]+/?$'}
   - {reason: support_or_docs, pattern: '^/advisories(/|$)'}
   - {reason: utility, pattern: '^/(nav|footer|test-tab|customer-carousel|suppliers|brand)(/|$)'}
   - {reason: interactive_tool, pattern: '^/([a-z-]+-)?assessment(/|$)'}

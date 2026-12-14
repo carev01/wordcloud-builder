@@ -80,6 +80,12 @@ CASES = [
     ("rubrik", "/resources/white-papers/26", None, "exclude", "listing", None),
     ("rubrik", "/resources/white-papers", None, "exclude", "listing", None),
     ("rubrik", "/resources/white-papers/26/some-paper", None, "include", None, "resource"),
+    # found in the first full collection: index pages that answered 404
+    ("rubrik", "/blog/company/26/11", "2026-11-20", "exclude", "listing", None),
+    ("rubrik", "/blog/company/26/9", "2026-09-20", "exclude", "listing", None),
+    ("rubrik", "/resources/webinars/virtual", None, "exclude", "listing", None),
+    ("rubrik", "/resources/webinars/workshop", None, "exclude", "listing", None),
+    ("rubrik", "/resources/webinars/virtual/some-webinar-jan-29", None, "include", None, "event"),
     ("cohesity", "/sureroute-test-object/", None, "exclude", "utility", None),
     ("cohesity", "/platform/dataprotect/", None, "include", None, "product"),
     ("cohesity", "/de-de/platform/dataprotect/", None, "exclude", "language", None),
@@ -190,7 +196,7 @@ def test_no_included_url_is_docs_kb_login_or_another_language(site):
 
 @pytest.mark.parametrize(
     ("site", "blog_low", "blog_high"),
-    [("veeam", 150, 199), ("cohesity", 60, 75), ("rubrik", 100, 115)],
+    [("veeam", 150, 199), ("cohesity", 60, 75), ("rubrik", 90, 100)]  # Rubrik: 96 real posts,
 )
 def test_blog_posts_kept_match_the_six_month_window(site, blog_low, blog_high):
     kept = {u for u, d in classify_all(site) if d.decision == "include" and d.page_type == "blog"}
