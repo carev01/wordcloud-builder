@@ -1,0 +1,16 @@
+# Names the tagger does not always catch (executives quoted in press releases). Hidden by the "persons" layer.
+bipul
+sinha
+arvind
+nithrakashyap
+sanjay
+poonen
+mohit
+aron
+anand
+eswaran
+ratmir
+timashev
+danny
+allan
+vanover

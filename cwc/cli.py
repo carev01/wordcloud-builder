@@ -1,4 +1,4 @@
-"""Command line: init-db, discover, inventory, sample, scrape, collect, status, pause, resume, cancel, retry-failed."""
+"""Command line: init-db, discover, inventory, sample, scrape, collect, analyze, terms, status, pause, resume, cancel, retry-failed."""
 
 from __future__ import annotations
 
@@ -332,6 +332,99 @@ def status(run_id: Annotated[Optional[int], typer.Argument()] = None) -> None:
         _print_progress(session, run)
         for event in session.scalars(select(RunEvent).where(RunEvent.run_id == run.id).order_by(RunEvent.id.desc()).limit(10)):
             typer.echo(f"  event {event.at:%Y-%m-%d %H:%M:%S} {event.kind}: {event.message}")
+
+
+def _load_synonyms():
+    import yaml
+
+    from cwc.config import ROOT
+    from cwc.nlp import Synonyms
+    from cwc.pipeline import synonyms_fingerprint
+
+    mapping = yaml.safe_load((ROOT / "config" / "synonyms.yaml").read_text()) or {}
+    return Synonyms(mapping), synonyms_fingerprint(mapping)
+
+
+def _analysis_run(session) -> Run:
+    """Analyses hang off a run that carries the blog window: the latest scrape run's, else today's."""
+    scrape_run = _latest_scrape_run(session)
+    run = start_run(session, "analyze", scrape_run.window_end if scrape_run else None)
+    finish_run(session, run, "done")
+    session.commit()
+    return run
+
+
+def _print_top(rows, vendor: str, top: int, view: str, page_types: set[str] | None) -> None:
+    from cwc.analysis import drop_subsumed, mixed_view, slice_terms
+
+    terms = slice_terms(rows, vendor, page_types)
+    if view == "mixed":
+        terms = mixed_view(terms)
+    elif view == "words":
+        terms = {k: v for k, v in terms.items() if v.n == 1}
+    elif view == "phrases":
+        terms = drop_subsumed({k: v for k, v in terms.items() if v.n > 1})
+    ranked = sorted(terms.items(), key=lambda kv: (-kv[1].tf_capped, kv[0]))[:top]
+    typer.echo(f"\n{vendor}: top {len(ranked)} ({view}), weight = occurrences capped at 5 per page")
+    for rank, (term, t) in enumerate(ranked, 1):
+        typer.echo(f"  {rank:>3}. {term:<34}{t.tf_capped:>7}  pages {t.df:>5}  raw {t.tf:>7}")
+
+
+@app.command()
+def analyze(
+    vendor: VendorOption = None,
+    top: Annotated[int, typer.Option(help="Terms to print per vendor.")] = 20,
+    skip_process: Annotated[bool, typer.Option("--skip-process", help="Only count; do not clean or tokenize.")] = False,
+) -> None:
+    """Clean and tokenize new or changed documents, then count terms with the default settings."""
+    from cwc.analysis import AnalysisConfig, load_stoplists, run_analysis, stored_rows
+    from cwc.nlp import load_nlp
+    from cwc.pipeline import process_documents
+
+    with _session() as session:
+        if not skip_process:
+            synonyms, version = _load_synonyms()
+            typer.echo("Cleaning and tokenizing documents...")
+            stats = process_documents(
+                session, load_nlp(), synonyms, version,
+                progress=lambda done, total: typer.echo(f"  {done}/{total}") if done % 500 == 0 else None,
+            )
+            typer.echo(f"Documents: {stats.seen} current, {stats.processed} (re)processed, {stats.non_english} not English")
+        analysis = run_analysis(session, _analysis_run(session), load_stoplists(session), AnalysisConfig())
+        rows = stored_rows(session, analysis)
+        typer.echo(f"Analysis {analysis.id}: {analysis.config_json.get('documents')} documents, {len(rows)} term rows")
+        for slug in _vendors(vendor):
+            _print_top(rows, slug, top, "mixed", None)
+
+
+@app.command()
+def terms(
+    vendor: VendorOption = None,
+    top: Annotated[int, typer.Option(help="Terms per vendor.")] = 50,
+    view: Annotated[str, typer.Option(help="mixed, words or phrases.")] = "mixed",
+    types: Annotated[Optional[str], typer.Option(help="Comma-separated page types to include, e.g. product,solution,blog. Default: all.")] = None,
+    show: Annotated[Optional[str], typer.Option(help="Comma-separated layers to switch OFF (show their words): web, marketing, brands, persons.")] = None,
+    distinctive_terms: Annotated[bool, typer.Option("--distinctive", help="Terms that set each vendor apart from the other two.")] = False,
+) -> None:
+    """Top terms per vendor from the stored tokens. Changing layers recounts; nothing is scraped or re-tokenized."""
+    from cwc.analysis import LAYERS, AnalysisConfig, distinctive, load_stoplists, run_analysis, stored_rows
+
+    off = {x.strip() for x in (show or "").split(",") if x.strip()}
+    unknown = off - set(LAYERS)
+    if unknown or view not in ("mixed", "words", "phrases"):
+        raise typer.BadParameter(f"unknown layer or view; layers: {', '.join(LAYERS)}; views: mixed, words, phrases")
+    page_types = {x.strip() for x in types.split(",")} if types else None
+    with _session() as session:
+        config = AnalysisConfig(layers=frozenset(set(LAYERS) - off))
+        analysis = run_analysis(session, _analysis_run(session), load_stoplists(session), config)
+        rows = stored_rows(session, analysis)
+        for slug in _vendors(vendor):
+            if distinctive_terms:
+                typer.echo(f"\n{slug}: most distinctive terms against the other vendors")
+                for rank, (term, score) in enumerate(distinctive(rows, slug, top=top, page_types=page_types), 1):
+                    typer.echo(f"  {rank:>3}. {term:<34}{score:>7.1f}")
+            else:
+                _print_top(rows, slug, top, view, page_types)
 
 
 if __name__ == "__main__":

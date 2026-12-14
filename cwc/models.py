@@ -152,6 +152,18 @@ class Document(Base):
     is_current: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
+class DocTokens(Base):
+    """Content words of a document, ready for counting (Phase 3). Rebuilt when the cleaned text changes."""
+
+    __tablename__ = "doc_tokens"
+
+    document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), primary_key=True)
+    segments: Mapped[str] = mapped_column(Text)  # one segment per line, tokens separated by spaces
+    n_tokens: Mapped[int] = mapped_column(Integer)
+    clean_hash: Mapped[str] = mapped_column(String(64))
+    nlp_version: Mapped[str] = mapped_column(String(30))
+
+
 class Analysis(Base):
     __tablename__ = "analyses"
 
@@ -173,6 +185,9 @@ class TermCount(Base):
     term: Mapped[str] = mapped_column(String(200), primary_key=True)
     n: Mapped[int] = mapped_column(Integer)  # 1 to 3 words
     tf: Mapped[int] = mapped_column(Integer)
+    tf_capped: Mapped[int] = mapped_column(Integer)  # at most PAGE_CAP occurrences counted per page
+    tf_mixed: Mapped[int] = mapped_column(Integer, default=0)  # each word occurrence given to one term only
+    tf_mixed_capped: Mapped[int] = mapped_column(Integer, default=0)
     df: Mapped[int] = mapped_column(Integer)
     tf_per_10k: Mapped[float] = mapped_column(Float)
 

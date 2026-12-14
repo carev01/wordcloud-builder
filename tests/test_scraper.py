@@ -340,3 +340,31 @@ def test_unchanged_content_does_not_create_a_new_version(db):
     with db() as s:
         same = s.scalar(select(Document).join(Url, Url.id == Document.url_id).where(Url.url == urls[1]))
         assert same.fetched_at == T0 + timedelta(days=1) or same.fetched_at > T0
+
+
+NO_CONTENT = "All scraping engines failed to retrieve content from this URL. Engines tried: [fetch]."
+
+
+def test_page_that_never_yields_content_is_retired_from_the_inventory(db):
+    """Veeam's retired hub pages: in the sitemap, but nothing to fetch. They must not be queued forever."""
+    clock = FakeClock()
+    run_id = make_run(db, limit=1)
+    url = job_urls(db, run_id)[0]
+    client = ScriptedFirecrawl(clock, default=lambda u: ScrapeResult(url=u, ok=False, error=NO_CONTENT))
+    scrape(db, run_id, client, clock)
+    assert states(db, run_id) == {"failed": 1} and len(client.calls) == 5
+    with db() as s:
+        row = s.scalar(select(Url).where(Url.url == url))
+        assert (row.decision, row.exclude_reason, row.validation_reason) == ("exclude", "no_content", "no_content")
+        run = start_run(s, "scrape", today=T0.date())
+        assert queue.enqueue(s, run, vendor_ids=[row.vendor_id], limit_per_vendor=1) == 1
+        assert s.scalar(select(FetchJob.url_id).where(FetchJob.run_id == run.id)) != row.id
+
+
+def test_page_that_fails_for_other_reasons_stays_in_the_inventory(db):
+    clock = FakeClock()
+    run_id = make_run(db, limit=1)
+    url = job_urls(db, run_id)[0]
+    scrape(db, run_id, ScriptedFirecrawl(clock, default=lambda u: http(u, 503)), clock)
+    with db() as s:
+        assert s.scalar(select(Url.decision).where(Url.url == url)) == "include"

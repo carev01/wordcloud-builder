@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Release.Name }}-analyze
+  labels: {{- include "wcb.labels" . | nindent 4 }}
+spec:
+  schedule: {{ .Values.analyze.schedule | quote }}
+  timeZone: UTC
+  suspend: {{ .Values.analyze.suspend }}
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: {{ .Values.analyze.deadlineSeconds }}
+      template:
+        metadata:
+          labels:
+            {{- include "wcb.labels" . | nindent 12 }}
+            app.kubernetes.io/component: analyze
+        spec:
+          restartPolicy: Never
+          {{- with .Values.imagePullSecrets }}
+          imagePullSecrets: {{- toYaml . | nindent 12 }}
+          {{- end }}
+          initContainers:
+            - name: migrate
+              image: {{ include "wcb.image" . }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args: ["init-db"]
+              env: {{- include "wcb.env" . | nindent 16 }}
+          containers:
+            # Cleans and tokenizes new or changed documents, then counts terms. Reads only the
+            # database: no request leaves the cluster. Safe to rerun; unchanged pages are skipped.
+            - name: analyze
+              image: {{ include "wcb.image" . }}
+              imagePullPolicy: {{ .Values.image.pullPolicy }}
+              args: ["analyze"]
+              env: {{- include "wcb.env" . | nindent 16 }}
+              resources: {{- toYaml .Values.analyze.resources | nindent 16 }}

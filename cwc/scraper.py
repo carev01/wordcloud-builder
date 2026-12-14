@@ -27,6 +27,7 @@ SCRAPE_FORMATS = ("markdown", "rawHtml")
 SCRAPE_OPTIONS = {"onlyMainContent": True, "excludeTags": ["nav", "header", "footer", "aside", "form"]}
 IDLE_POLL_SECONDS = 5.0
 RESUMABLE = ("running", "interrupted", "paused")
+NO_CONTENT_ERROR = "All scraping engines failed"
 
 
 class RealClock:
@@ -76,7 +77,11 @@ def apply_result(session: Session, job: FetchJob, url: Url, result: ScrapeResult
     if status in (404, 410):
         queue.mark_failed(session, job, f"HTTP {status}", status)
     elif not result.ok or status == 408 or (status is not None and status >= 500):
-        queue.mark_retry(session, job, result.error or f"HTTP {status}", now, http_status=status)
+        state = queue.mark_retry(session, job, result.error or f"HTTP {status}", now, http_status=status)
+        if state == "failed" and (result.error or "").startswith(NO_CONTENT_ERROR) and not url.manual_override:
+            # Every attempt came back empty: a page that is still in the sitemap but retired
+            # (Veeam's old hub pages). Remembered, so later runs do not spend five attempts on it.
+            url.decision, url.exclude_reason, url.validation_reason = "exclude", "no_content", "no_content"
     elif status is not None and status >= 400:
         queue.mark_failed(session, job, f"HTTP {status}", status)
     else:

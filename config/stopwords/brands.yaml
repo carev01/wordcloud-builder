@@ -1,0 +1,50 @@
+# Each vendor's own name and product names: hidden in that vendor's cloud by the "brands" layer.
+# Competitor names are not here on purpose: a vendor naming a rival is messaging.
+veeam:
+  - veeam
+  - kasten
+  - coveware
+  - alcion
+  - securiti
+  - veeamon
+  - nworks
+  - nwork
+  - vbr
+  - vdc
+  - vdp
+  - vanguard
+  - propartner
+  - veeam data platform
+  - veeam data cloud
+  - data cloud vault
+  - backup replication   # "Backup & Replication": the ampersand is not a token
+cohesity:
+  - cohesity
+  - veritas
+  - netbackup
+  - dataprotect
+  - fortknox
+  - datahawk
+  - helios
+  - gaia
+  - smartfiles
+  - alta
+  - redlab
+  - spanfs
+  - photon
+  - catalyst
+  - cohesity data cloud
+  - turing
+rubrik:
+  - rubrik
+  - annapurna
+  - polaris
+  - predibase
+  - laminar
+  - ruby
+  - zero labs
+  - rubrik security cloud
+  - security cloud
+  - agent cloud
+  - cloud vault
+  - forward

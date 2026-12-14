@@ -24,6 +24,15 @@ collect:
     requests: { cpu: 100m, memory: 256Mi }
     limits: { memory: 1Gi }
 
+# The analysis: `cwc analyze` = clean and tokenize new or changed documents, then count terms.
+analyze:
+  schedule: "0 12 * * 1"     # Mondays 12:00 UTC, after the collection, when not suspended
+  suspend: true              # by hand: kubectl create job --from=cronjob/<release>-analyze <name>
+  deadlineSeconds: 7200      # the first full pass takes about 15 min; later passes only touch changes
+  resources:
+    requests: { cpu: 500m, memory: 1Gi }
+    limits: { memory: 3Gi }
+
 postgres:
   image: postgres:16-alpine
   user: wordcloud
