@@ -309,6 +309,20 @@ def test_one_vendor_can_be_shown_on_its_own(reader):
     assert "focus=rubrik" in overview.text  # the vendor name and the expand control lead there
 
 
+def test_vendor_still_being_collected_is_not_shown_as_an_empty_cloud(reader, app):
+    with db(app) as s:
+        vendor = Vendor(slug="commvault", name="Commvault", base_url="https://www.commvault.com", rules_file="x")
+        s.add(vendor)
+        s.flush()
+        s.add(Url(vendor_id=vendor.id, url="https://www.commvault.com/a", url_norm="https://www.commvault.com/a", source="sitemap",
+                  decision="include", page_type="product", first_seen_run=1, last_seen_run=1))
+        s.commit()
+    panel = reader.get("/clouds/panel")
+    assert "Commvault" not in panel.text and panel.text.count("<svg") == 3
+    assert "Commvault" not in reader.get("/summary/panel").text
+    assert "3 vendors" in reader.get("/clouds").text
+
+
 def test_scope_presets_choose_page_types(reader):
     assert "4 pages" in reader.get("/clouds/panel", params={"scope": "products"}).text
     assert "6 pages" in reader.get("/clouds/panel", params={"scope": "all"}).text

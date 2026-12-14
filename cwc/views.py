@@ -35,9 +35,18 @@ VENDOR_ORDER = ("veeam",)  # shown first; the others follow alphabetically
 
 
 def vendor_list(session: Session) -> list[tuple[str, str]]:
-    """(slug, name) of every vendor that has pages, in display order."""
-    rows = session.execute(select(Vendor.slug, Vendor.name).where(Vendor.enabled).order_by(Vendor.name)).all()
-    rows = [r for r in rows if session.scalar(select(Url.id).join(Vendor).where(Vendor.slug == r[0]).limit(1)) is not None]
+    """(slug, name) of every vendor that has analyzed pages, in display order.
+
+    A vendor whose first collection is still running has URLs but nothing to count yet; showing it
+    would put an empty cloud in front of readers.
+    """
+    analyzed = set(
+        session.scalars(
+            select(Vendor.slug).join(Url, Url.vendor_id == Vendor.id).join(Document, Document.url_id == Url.id)
+            .join(DocTokens, DocTokens.document_id == Document.id).where(Vendor.enabled).distinct()
+        )
+    )
+    rows = [r for r in session.execute(select(Vendor.slug, Vendor.name).order_by(Vendor.name)).all() if r[0] in analyzed]
     return sorted(((slug, name) for slug, name in rows), key=lambda r: (r[0] not in VENDOR_ORDER, r[1]))
 
 
