@@ -53,7 +53,8 @@ def content_hash(markdown: str) -> str:
     template tokens. A tracking parameter or a new image address is then not a new version.
     (Site-wide boilerplate is judged later, across pages, so it cannot be part of this.)"""
     lines = markdown_lines(markdown)
-    return "v2:" + hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+    # 3 + 61 = 64 characters: the width of documents.content_hash (PostgreSQL enforces it)
+    return "v2:" + hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()[:61]
 
 
 def store_document(session: Session, url: Url, result: ScrapeResult, outcome, now: datetime) -> Document:

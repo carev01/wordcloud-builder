@@ -155,6 +155,7 @@ def test_markup_noise_does_not_create_a_new_version():
     assert content_hash(a) == content_hash(b)
     assert content_hash(a) != content_hash(a.replace("today", "tomorrow"))
     assert content_hash(a).startswith("v2:")
+    assert len(content_hash(a)) == Document.__table__.c.content_hash.type.length  # PostgreSQL enforces the width
 
 
 def test_document_hashed_the_old_way_is_not_seen_as_changed(db):
