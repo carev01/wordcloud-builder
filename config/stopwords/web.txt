@@ -82,3 +82,10 @@ spokesperson
 statement
 announcement
 forward-looking
+# author bios and page labels that surfaced once old press releases were left out
+manager
+marketing
+story
+duration
+edition
+people

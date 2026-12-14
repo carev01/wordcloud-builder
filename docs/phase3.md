@@ -173,3 +173,89 @@ uv run cwc terms --show brands,marketing   # switch layers off
 uv run cwc terms --distinctive --top 25
 uv run pytest                              # 254 offline tests
 ```
+
+## Addendum (2026-12-14): press window and product names
+
+Two changes after review, both run in the cluster as job `analyze-press-products`.
+
+### Press releases limited to the last 6 months
+
+Press releases are now dated from the date printed in the text and counted only when published in
+the window. The history stays stored; `cwc terms --press-history` (and a UI toggle in Phase 4)
+brings it back.
+
+| | Veeam | Cohesity | Rubrik |
+| --- | ---: | ---: | ---: |
+| Press releases stored | 746 | 419 | 327 |
+| With a readable date | 689 | 419 | 327 |
+| Published in the window, so counted | 22 | 17 | 31 |
+| Date range | 2006 to 2026 | 2015 to 2026 | 2015 to 2026 |
+
+- Documents counted by default went from 4,157 to 2,735.
+- The meta tag could not be used: on press pages it holds a site-migration date (2026-10-30 on every
+  Veeam release, 2025-07-27 on every Cohesity one). Sitemap `lastmod` has the same problem.
+- 57 old Veeam releases have no date I can read (no date line at the top). They are left out of the
+  windowed count and included when the history is switched on.
+- Press releases are still all collected; only the counting is limited. Skipping them before
+  scraping would have lost the history.
+
+### Product and company names as single terms
+
+`config/products.yaml` lists each vendor's product and company names (70 Veeam, 46 Cohesity,
+40 Rubrik), drafted from the collected text. Each occurrence becomes one brand term before counting.
+
+Effect on Veeam, all occurrences in the counted documents, before and after both changes:
+
+| Word | Before | After |
+| --- | ---: | ---: |
+| replication | 2,393 | 275 |
+| software | 3,443 | 720 |
+| availability | 2,410 | 569 |
+
+What remains are the generic uses ("data replication", "backup software"). With the brands layer
+switched off, product names now appear whole. Most mentioned in the counted documents:
+
+- **Veeam:** Veeam Data Platform (664), Veeam Backup & Replication (489), Veeam Data Cloud (414), Veeam Kasten (324), Veeam Software (317)
+- **Cohesity:** Cohesity Data Cloud (382), Cohesity DataProtect (239), Cohesity FortKnox (155), Cohesity Gaia (123), Cohesity Identity Resilience (106)
+- **Rubrik:** Rubrik Security Cloud (400), Rubrik Agent Cloud (193), Rubrik Zero Labs (65), Rubrik Identity Resilience (62), Rubrik Cloud Vault (61)
+
+### Top 50 after both changes (default settings)
+
+**Veeam:** data, backup, recovery, environment, cloud, security, system, data protection,
+infrastructure, storage, risk, protection, strategy, resilience, access, application, management,
+critical, AI, compliance, workload, control, ransomware, cost, operation, data resilience, file, VM,
+production, process, Microsoft 365, secure, threat, server, requirement, software, restore,
+confidence, SaaS, gap, model, people, copy, scale, work, technical, Microsoft, governance,
+Kubernetes, operational
+
+**Cohesity:** data, backup, recovery, security, system, environment, cloud, infrastructure,
+protection, management, ransomware, application, threat, file, cyber, storage, access, AI, risk,
+critical, attack, operation, cyber resilience, data protection, process, resilience, cost, workload,
+strategy, software, compliance, scale, data security, copy, control, requirement, data management,
+secure, incident, production, restore, response, server, network, database, operational, attacker,
+snapshot, SaaS, clean
+
+**Rubrik:** data, security, recovery, backup, cloud, system, environment, risk, access, critical,
+protection, threat, identity, attack, cyber, application, infrastructure, data protection, AI,
+compliance, ransomware, management, strategy, resilience, file, storage, process, operation,
+cyber resilience, control, secure, cost, incident, attacker, agent, clean, sensitive data,
+operational, workload, database, model, immutable, production, action, scale, cyber security,
+software, network, visibility, AWS
+
+### Most distinctive terms after both changes
+
+| Veeam | Cohesity | Rubrik |
+| --- | --- | --- |
+| data resilience | data management | identity |
+| Kubernetes | ML | zero trust |
+| AI trust | response | sensitive data |
+| Microsoft 365 | detection, anomaly detection | cyber recovery |
+| virtualization, VM | vaulting, cyber vaulting | IAM |
+| confidence | clean room | autonomous |
+| licensing | threat protection, threat intelligence | breach, data breach |
+| DR | deduplication | agent, agentic |
+
+The historical terms are gone (Cohesity's "secondary storage" and "mass data fragmentation",
+Veeam's "replication" and "availability"). Veeam's list also showed author-bio and label words
+(manager, marketing, story, duration, edition, people); those are now on the web stopword list and
+drop out on the next count.
