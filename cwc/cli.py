@@ -25,6 +25,13 @@ app = typer.Typer(no_args_is_help=True, add_completion=False, help="Competitive 
 VendorOption = Annotated[Optional[list[str]], typer.Option("--vendor", "-v", help="Vendor slug; repeat for several. Default: all.")]
 
 
+def safe_url(database_url: str) -> str:
+    """The database URL with its password masked, for logs."""
+    from sqlalchemy.engine import make_url
+
+    return make_url(database_url).render_as_string(hide_password=True)
+
+
 def _vendors(chosen: list[str] | None) -> list[str]:
     known = site_slugs()
     for slug in chosen or []:
@@ -44,7 +51,7 @@ def init_db() -> None:
     """Create or migrate the database."""
     settings = Settings.from_env()
     upgrade_to_head(settings.database_url)
-    typer.echo(f"Database ready: {settings.database_url}")
+    typer.echo(f"Database ready: {safe_url(settings.database_url)}")
 
 
 @app.command()
