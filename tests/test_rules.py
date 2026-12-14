@@ -185,6 +185,16 @@ def test_rubrik_path_date_becomes_month_precision_publish_date():
     assert (d.published_at, d.date_source) == (date(2026, 11, 1), "url_path")
 
 
+def test_language_guess_always_fits_its_column():
+    from cwc.models import Url
+
+    width = Url.__table__.c.lang_guess.type.length
+    for path in ("/plataforma/analisis-de-riesgos", "/hyperscale-x-validierte-referenzdesigns", "/de-cloud-rewind-and-recovery", "/en-gb/x"):
+        d = decide("commvault", "https://www.commvault.com" + path)
+        assert d.exclude_reason == "language" and len(d.lang_guess) <= width, path
+    assert decide("commvault", "https://www.commvault.com/de-cloud-rewind-and-recovery").lang_guess == "de"
+
+
 def test_language_prefix_is_recorded():
     assert decide("cohesity", "https://www.cohesity.com/ja-jp/platform/").lang_guess == "ja-jp"
     assert decide("rubrik", "https://www.rubrik.com/products").lang_guess == "en"

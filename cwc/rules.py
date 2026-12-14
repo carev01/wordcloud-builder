@@ -67,7 +67,9 @@ class SiteRules:
             return m.group(1)
         for pattern in self._lang_patterns:
             if m := pattern.match(path):
-                return m.group(1) if m.groups() else "other"
+                # a short capture is a language code ("de"); a long one is a translated word in the path
+                code = m.group(1) if m.groups() else ""
+                return code if 0 < len(code) <= 5 else "other"
         if self._require_hreflang and hreflang:
             wanted = self._require_hreflang
             if not any(h == wanted or h.startswith(wanted + "-") for h in hreflang):
