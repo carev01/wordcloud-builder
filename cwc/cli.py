@@ -234,7 +234,8 @@ def scrape(
             slugs = _vendors(vendor)
             vendor_ids = list(session.scalars(select(Vendor.id).where(Vendor.slug.in_(slugs))))
             run = start_run(session, "scrape", date.fromisoformat(today) if today else None, {"vendors": slugs, "limit": limit, "force": force})
-            created = queue.enqueue(session, run, vendor_ids=vendor_ids, limit_per_vendor=limit, force=force)
+            created = queue.enqueue(session, run, vendor_ids=vendor_ids, limit_per_vendor=limit, force=force,
+                                    refresh_days=lambda slug, page_type: load_site(slug).refresh_days(page_type))
             queue.add_event(session, run.id, "started", f"{created} URLs queued for {', '.join(slugs)}")
             session.commit()
             typer.echo(f"Run {run.id}: {created} URLs queued")

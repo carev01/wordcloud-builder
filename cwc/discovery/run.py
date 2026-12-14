@@ -26,6 +26,7 @@ class DiscoveryStats:
     fetched_sitemaps: int = 0
     urls_seen: int = 0
     urls_new: int = 0
+    urls_removed: int = 0
     decisions: Counter = field(default_factory=Counter)
     errors: list[str] = field(default_factory=list)
 
@@ -154,5 +155,30 @@ def discover_site(session: Session, site: SiteConfig, client, run: Run) -> Disco
                 row.published_at, row.date_source = decision.published_at, decision.date_source
         stats.decisions[(row.decision, row.exclude_reason or row.page_type)] += 1
     stats.urls_seen = len(seen_this_run)
+    _mark_removed(existing, seen_this_run, stats)
     session.flush()
     return stats
+
+
+def _mark_removed(existing: dict[str, Url], seen: set[str], stats: DiscoveryStats) -> None:
+    """Flag URLs the site no longer lists, and unflag the ones that came back. Rows are never deleted.
+
+    Only a clean, plausible discovery may remove anything: a sitemap that failed to load, or that
+    suddenly lists under half of what we know, says more about the fetch than about the site.
+    """
+    for norm, row in existing.items():
+        if norm in seen and row.removed_at is not None:
+            row.removed_at = None
+    if stats.errors:
+        return
+    active = [row for row in existing.values() if row.removed_at is None and row.source == "sitemap"]
+    if active and len(seen) < 0.5 * len(active):
+        stats.errors.append(
+            f"{stats.site}: the sitemaps list far fewer URLs ({len(seen)}) than the inventory ({len(active)}); nothing was marked as removed"
+        )
+        return
+    now = utcnow()
+    for row in active:
+        if row.url_norm not in seen:
+            row.removed_at = now
+            stats.urls_removed += 1

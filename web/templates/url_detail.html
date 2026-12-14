@@ -5,6 +5,7 @@
   <p><a href="/urls">All pages</a></p>
   <h1>{{ (document.title if document else None) or url.url }}</h1>
   <p class="address"><a href="{{ url.url }}" target="_blank" rel="noopener">{{ url.url }}</a></p>
+  {% if url.removed_at %}<p class="note warn" role="status">This page is no longer listed on the site (since {{ url.removed_at.strftime("%-d %b %Y") }}). Its text is kept but not counted.</p>{% endif %}
   {% include "_url_actions.html" %}
   <dl class="facts">
     <div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>

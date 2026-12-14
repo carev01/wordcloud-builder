@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from cwc import queue
 from cwc.config import SiteConfig
+from cwc.clean import markdown_lines
 from cwc.extract import validate
 from cwc.firecrawl_client import BlockedError, FirecrawlUnavailable, RateLimited, ScrapeResult
 from cwc.models import Document, FetchJob, Run, RunEvent, Url, Vendor
@@ -47,11 +48,23 @@ class SiteState:
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
 
 
+def content_hash(markdown: str) -> str:
+    """Identity of a page's text: its readable lines, without markup, images, link targets or
+    template tokens. A tracking parameter or a new image address is then not a new version.
+    (Site-wide boilerplate is judged later, across pages, so it cannot be part of this.)"""
+    lines = markdown_lines(markdown)
+    return "v2:" + hashlib.sha256("\n".join(lines).encode("utf-8")).hexdigest()
+
+
 def store_document(session: Session, url: Url, result: ScrapeResult, outcome, now: datetime) -> Document:
     """Insert a new version only when the content changed; otherwise just note the fetch time."""
-    content_hash = hashlib.sha256(result.markdown.encode("utf-8")).hexdigest()
+    new_hash = content_hash(result.markdown)
     current = session.scalar(select(Document).where(Document.url_id == url.id, Document.is_current))
-    if current is not None and current.content_hash == content_hash:
+    if current is not None and not current.content_hash.startswith("v2:"):
+        # stored before hashes ignored markup: compare like with like, and upgrade the stored hash
+        if content_hash(current.markdown or "") == new_hash:
+            current.content_hash = new_hash
+    if current is not None and current.content_hash == new_hash:
         current.fetched_at = now
         return current
     if current is not None:
@@ -59,7 +72,7 @@ def store_document(session: Session, url: Url, result: ScrapeResult, outcome, no
     document = Document(
         url_id=url.id,
         fetched_at=now,
-        content_hash=content_hash,
+        content_hash=new_hash,
         title=(outcome.title or "")[:1000] or None,
         raw_html=zlib.compress(result.raw_html.encode("utf-8"), 6),
         markdown=result.markdown,

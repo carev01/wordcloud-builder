@@ -18,7 +18,8 @@
         {% endfor %}
       </fieldset>
       <label class="inline">Pages per vendor, at most <input name="limit" inputmode="numeric" size="5" placeholder="all"></label>
-      <p class="hint">Scraping sends one request every 2 seconds per site. A full first collection takes about 2 hours; later runs only fetch new pages.</p>
+      <label><input type="checkbox" name="force" value="1"> Scrape every page again, also unchanged ones</label>
+      <p class="hint">Scraping sends one request every 2 seconds per site. Normally a run only fetches pages that are new, changed on the site, or older than 30 days (press 180, blog and customer stories 90). Scraping everything takes about 2 hours.</p>
       <button>Request run</button>
       <p id="run-error" class="error" role="alert"></p>
     </form>

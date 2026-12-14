@@ -10,6 +10,12 @@ scrape:
   min_seconds_per_request: 2
   parallel: 2
 
+# A stored page is fetched again when the sitemap shows a change, or after this many days anyway.
+# Dated, finished pieces change rarely and are checked less often.
+refresh:
+  default_days: 30
+  by_type: {press: 180, blog: 90, customer: 90}
+
 sitemaps:
   - url: https://www.rubrik.com/sitemap.xml
   - url: https://www.rubrik.com/sitemap-eds.xml

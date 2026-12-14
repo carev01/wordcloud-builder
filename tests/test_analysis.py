@@ -3,7 +3,10 @@
 import pytest
 from conftest import make_test_engine
 
-from cwc.analysis import AnalysisConfig, Doc, Stoplists, count_terms, distinctive, drop_subsumed, mixed_view, run_analysis, slice_terms
+from cwc.analysis import (
+    AnalysisConfig, Doc, Stoplists, count_terms, distinctive, drop_subsumed, mixed_view, prune_analyses, rate_changes,
+    run_analysis, slice_terms,
+)
 from cwc.db import session_factory
 
 STOP = Stoplists(
@@ -273,3 +276,43 @@ def test_press_history_can_be_switched_back_on(tmp_path):
     everything = AnalysisConfig(recent_only=frozenset())
     assert counted_terms(session, run, everything) == ["term0", "term1", "term2"]
     assert AnalysisConfig().as_json() != everything.as_json()  # a different analysis, cached separately
+
+
+# ---- keeping the table of analyses small, and comparing collections ----------------------------
+
+
+def test_old_analyses_are_pruned_but_run_snapshots_are_kept(tmp_path):
+    from sqlalchemy import func, select
+
+    from cwc.models import Analysis, TermCount
+
+    session, run = corpus(tmp_path, [("product", None)] * 3)
+    snapshot = run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id)
+    others = []
+    for i in range(5):
+        extra = Stoplists(english={f"word{i}"}, web=STOP.web, marketing=STOP.marketing, brands=STOP.brands)
+        others.append(run_analysis(session, run, extra, AnalysisConfig()).id)
+    removed = prune_analyses(session, keep_recent=2, keep_snapshots=6)
+    session.commit()
+    remaining = set(session.scalars(select(Analysis.id)))
+    assert removed == 3 and remaining == {snapshot.id, *others[-2:]}
+    assert session.scalar(select(func.count()).select_from(TermCount).where(TermCount.analysis_id.not_in(remaining))) == 0
+
+
+def test_counting_the_same_settings_again_marks_the_existing_analysis_as_the_snapshot(tmp_path):
+    session, run = corpus(tmp_path, [("product", None)] * 3)
+    first = run_analysis(session, run, STOP, AnalysisConfig())
+    again = run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id)
+    assert again.id == first.id and again.config_json["snapshot_of_run"] == run.id
+
+
+def test_rate_changes_between_two_collections():
+    before = [d("veeam", "product", "backup availability") for _ in range(10)]
+    after = [d("veeam", "product", "backup resilience AI") for _ in range(10)]
+    changes = rate_changes(count_terms(before, STOP, ALL_LAYERS), count_terms(after, STOP, ALL_LAYERS), "veeam", top=5)
+    rising = [term for term, _old, _new in changes.rising]
+    falling = [term for term, _old, _new in changes.falling]
+    assert "resilience" in rising and "AI" in rising and "availability" in falling
+    assert "backup" not in rising  # said as often as before, relative to the rest
+    term, old, new = next(c for c in changes.falling if c[0] == "availability")
+    assert old > 0 and new == 0

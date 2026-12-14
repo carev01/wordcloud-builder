@@ -10,11 +10,12 @@ from __future__ import annotations
 
 import random
 from datetime import datetime, timedelta, timezone
+from typing import Callable
 
 from sqlalchemy import and_, func, or_, select, update
 from sqlalchemy.orm import Session
 
-from cwc.models import Document, FetchJob, Run, RunEvent, Url, Vendor
+from cwc.models import Document, FetchJob, Run, RunEvent, Url, Vendor, utcnow
 
 BACKOFF_SECONDS = (30, 120, 480, 1800, 7200)
 MAX_ATTEMPTS = 5
@@ -47,6 +48,10 @@ class CircuitBreaker:
         return self.open_until is not None and now < self.open_until
 
 
+DEFAULT_REFRESH_DAYS = 30
+RETRY_FAILED_DAYS = 7
+
+
 def enqueue(
     session: Session,
     run: Run,
@@ -54,25 +59,68 @@ def enqueue(
     limit_per_vendor: int | None = None,
     force: bool = False,
     url_ids: list[int] | None = None,
+    now: datetime | None = None,
+    refresh_days: Callable[[str, str | None], int] | None = None,
 ) -> int:
-    """Create a pending job for every included URL that has no current document (all of them with force)."""
+    """Queue what this run has to fetch, and say why (PLAN.md, "Incremental refresh").
+
+    An included URL that is still on the site is queued when it is:
+      new      never scraped;
+      retry    never stored, and its last failure is more than a week old;
+      changed  the sitemap says it was modified after we fetched it;
+      aged     fetched more than `refresh_days(vendor, page_type)` days ago (30 by default);
+      forced   asked for explicitly (`force`), whatever its state.
+    Everything else is left alone: that is what makes a second run cheap.
+    """
+    now = now or utcnow()
     vendors = vendor_ids or list(session.scalars(select(Vendor.id).where(Vendor.enabled)))
+    slugs = dict(session.execute(select(Vendor.id, Vendor.slug)).all())
+    last_failure = dict(
+        session.execute(select(FetchJob.url_id, func.max(FetchJob.updated_at)).where(FetchJob.state == "failed").group_by(FetchJob.url_id)).all()
+    )
+    attempted = set(session.scalars(select(FetchJob.url_id).distinct()))
+    in_run = set(session.scalars(select(FetchJob.url_id).where(FetchJob.run_id == run.id)))
     created = 0
     for vendor_id in vendors:
-        already = select(FetchJob.url_id).where(FetchJob.run_id == run.id)
-        query = select(Url.id).where(Url.vendor_id == vendor_id, Url.decision == "include", Url.id.not_in(already))
+        query = (
+            select(Url.id, Url.page_type, Url.sitemap_lastmod, Document.fetched_at)
+            .outerjoin(Document, and_(Document.url_id == Url.id, Document.is_current))
+            .where(Url.vendor_id == vendor_id, Url.decision == "include", Url.removed_at.is_(None))
+            .order_by(Url.id)
+        )
         if url_ids is not None:
             query = query.where(Url.id.in_(url_ids))
-        if not force:
-            query = query.where(Url.id.not_in(select(Document.url_id).where(Document.is_current)))
-        query = query.order_by(Url.id)
-        if limit_per_vendor is not None:
-            query = query.limit(limit_per_vendor)
-        for url_id in session.scalars(query):
-            session.add(FetchJob(url_id=url_id, run_id=run.id, state="pending", attempts=0))
-            created += 1
+        queued = 0
+        for url_id, page_type, lastmod, fetched_at in session.execute(query):
+            if url_id in in_run:
+                continue
+            if force:
+                reason = "forced"
+            elif fetched_at is None:
+                failed_at = last_failure.get(url_id)
+                if failed_at is not None and now - failed_at < timedelta(days=RETRY_FAILED_DAYS):
+                    continue  # it just failed (404, refused): asking again today changes nothing
+                reason = "retry" if url_id in attempted else "new"
+            elif lastmod is not None and lastmod > fetched_at:
+                reason = "changed"
+            else:
+                days = refresh_days(slugs[vendor_id], page_type) if refresh_days else DEFAULT_REFRESH_DAYS
+                if now - fetched_at <= timedelta(days=days):
+                    continue
+                reason = "aged"
+            if limit_per_vendor is not None and queued >= limit_per_vendor:
+                break
+            session.add(FetchJob(url_id=url_id, run_id=run.id, state="pending", attempts=0, reason=reason))
+            queued += 1
+        created += queued
     session.flush()
     return created
+
+
+def queue_reasons(session: Session, run_id: int) -> dict[str, int]:
+    """Why this run's URLs were queued: {reason: count}."""
+    rows = session.execute(select(FetchJob.reason, func.count()).where(FetchJob.run_id == run_id).group_by(FetchJob.reason)).all()
+    return {reason or "unknown": count for reason, count in rows}
 
 
 def _claimable(now: datetime):

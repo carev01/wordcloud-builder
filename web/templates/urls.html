@@ -14,6 +14,8 @@
         <select name="decision"><option value="">Included and excluded</option><option value="include" {% if filters.decision == "include" %}selected{% endif %}>Included</option><option value="exclude" {% if filters.decision == "exclude" %}selected{% endif %}>Excluded</option></select></label>
       <label class="stacked">Reason for exclusion
         <select name="reason"><option value="">Any</option>{% for r in reasons %}<option {% if filters.reason == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+      <label class="stacked">On the site
+        <select name="on_site"><option value="">Either</option><option value="present" {% if filters.on_site == "present" %}selected{% endif %}>Still listed</option><option value="removed" {% if filters.on_site == "removed" %}selected{% endif %}>No longer on the site</option></select></label>
       <label class="stacked">Stored page
         <select name="has_document"><option value="">Either</option><option value="yes" {% if filters.has_document == "yes" %}selected{% endif %}>Has one</option><option value="no" {% if filters.has_document == "no" %}selected{% endif %}>Has none</option></select></label>
     </form>

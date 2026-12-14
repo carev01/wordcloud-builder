@@ -17,7 +17,7 @@
       <td class="address"><a href="/urls/{{ url.id }}">{{ url.url.split("://")[1].split("/", 1)[1] if "/" in url.url.split("://")[1] else "/" }}</a></td>
       <td><span class="dot" style="background: {{ vendor_colours.get(slug, '#5c6b7e') }}"></span>{{ slug|capitalize }}</td>
       <td>{{ url.page_type or "other" }}</td>
-      <td>{% if url.decision == "include" %}included{% else %}excluded: {{ url.exclude_reason or "unknown" }}{% endif %}{% if url.manual_override %} <span class="count">(by hand)</span>{% endif %}</td>
+      <td>{% if url.decision == "include" %}included{% else %}excluded: {{ url.exclude_reason or "unknown" }}{% endif %}{% if url.manual_override %} <span class="count">(by hand)</span>{% endif %}{% if url.removed_at %} <span class="count">no longer on the site since {{ url.removed_at.strftime("%-d %b %Y") }}</span>{% endif %}</td>
       <td>{{ url.published_at.strftime("%-d %b %Y") if url.published_at else "" }}</td>
       <td>{{ "yes" if has_doc else "" }}</td>
     </tr>

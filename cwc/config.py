@@ -46,6 +46,12 @@ class SiteConfig:
     parallel: int
     sitemaps: tuple[SitemapSource, ...]
     rules: SiteRules
+    refresh_default_days: int = 30
+    refresh_by_type: tuple[tuple[str, int], ...] = ()
+
+    def refresh_days(self, page_type: str | None) -> int:
+        """After how many days a stored page of this type is fetched again even if the sitemap shows no change."""
+        return dict(self.refresh_by_type).get(page_type or "other", self.refresh_default_days)
 
 
 @lru_cache
@@ -63,6 +69,8 @@ def load_site(slug: str) -> SiteConfig:
         parallel=int(scrape.get("parallel", 1)),
         sitemaps=tuple(SitemapSource(s["url"], s.get("follow")) for s in spec["sitemaps"]),
         rules=SiteRules(spec),
+        refresh_default_days=int((spec.get("refresh") or {}).get("default_days", 30)),
+        refresh_by_type=tuple(sorted(((spec.get("refresh") or {}).get("by_type") or {}).items())),
     )
 
 

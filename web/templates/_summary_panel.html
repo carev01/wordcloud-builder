@@ -27,6 +27,12 @@
       {% endfor %}
       </tbody>
     </table>
+    {% if changes and changes[1].get(s.slug) %}
+    {% set moved = changes[1][s.slug] %}
+    <h3>Since the collection of {{ changes[0].strftime("%-d %b %Y") }}</h3>
+    <p class="hint">Per 10,000 words, default settings. Said more: {% for term, before, now in moved.rising %}<button class="link" data-term="{{ term }}">{{ term }}</button> ({{ "%.0f"|format(before) }} to {{ "%.0f"|format(now) }}){% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %}.</p>
+    <p class="hint">Said less: {% for term, before, now in moved.falling %}<button class="link" data-term="{{ term }}">{{ term }}</button> ({{ "%.0f"|format(before) }} to {{ "%.0f"|format(now) }}){% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %}.</p>
+    {% endif %}
     <h3>Most distinctive</h3>
     <p class="hint">Said much more by {{ s.name }} than by the other two.</p>
     <ol class="distinctive">

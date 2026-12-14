@@ -202,6 +202,38 @@ def test_hiding_a_term_from_the_cloud(client, app):
     assert ">ransomware<" not in client.get("/clouds/panel").text
 
 
+def test_hiding_a_term_recounts_without_requesting_or_scraping_anything(client, app):
+    """Phase 5 acceptance: changing stopwords recomputes without scraping."""
+    with db(app) as s:
+        runs_before = s.scalar(select(func.count()).select_from(Run))
+        jobs_before = s.scalar(select(func.count()).select_from(FetchJob))
+        tokens_before = s.scalar(select(func.max(DocTokens.clean_hash)))
+    client.post("/stopwords", data={"term": "backup", "scope": "global"})
+    assert ">backup<" not in client.get("/clouds/panel").text
+    with db(app) as s:
+        assert s.scalar(select(func.count()).select_from(Run)) == runs_before
+        assert s.scalar(select(func.count()).select_from(FetchJob)) == jobs_before
+        assert s.scalar(select(func.max(DocTokens.clean_hash))) == tokens_before
+
+
+def test_run_can_be_asked_to_scrape_everything_again(client, app):
+    client.post("/runs", data={"kind": "scrape", "vendor": ["veeam"], "force": "1"})
+    with db(app) as s:
+        assert s.scalar(select(Run).order_by(Run.id.desc())).params_json["force"] is True
+
+
+def test_pages_removed_from_the_site_can_be_listed_and_are_not_counted(client, app):
+    from cwc.models import utcnow
+
+    with db(app) as s:
+        row = s.scalar(select(Url).where(Url.url == "https://www.veeam.com/page-5"))
+        row.removed_at = utcnow()
+        s.commit()
+    page = client.get("/urls", params={"on_site": "removed"})
+    assert ">page-5<" in page.text and "1 pages match" in page.text and "no longer on the site" in page.text
+    assert "5 pages" in client.get("/clouds/panel").text  # Veeam had 6
+
+
 def test_term_panel_compares_vendors_and_lists_pages(client):
     panel = client.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"})
     assert "data resilience" in panel.text

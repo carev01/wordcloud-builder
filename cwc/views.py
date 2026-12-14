@@ -178,6 +178,27 @@ def summary(session: Session, analysis: Analysis, query: CloudQuery) -> list[Ven
     return result
 
 
+def collection_changes(session: Session, query: CloudQuery, top: int = 8):
+    """How each vendor's terms moved since the previous collection: (earlier date, {slug: Changes}).
+
+    None until two collections with different content have been analyzed. Uses the snapshots the
+    worker keeps for each analysis run, which are counted with the default settings.
+    """
+    from cwc.analysis import rate_changes
+
+    snapshots = [a for a in session.scalars(select(Analysis).order_by(Analysis.id.desc())) if (a.config_json or {}).get("snapshot_of_run")]
+    if len(snapshots) < 2:
+        return None
+    latest = snapshots[0]
+    earlier = next((a for a in snapshots[1:] if a.config_json.get("corpus") != latest.config_json.get("corpus")), None)
+    if earlier is None:
+        return None
+    new_rows, old_rows = analysis_rows(session, latest), analysis_rows(session, earlier)
+    page_types = set(query.page_types) if query.page_types is not None else None
+    slugs = [slug for (slug,) in session.execute(select(Vendor.slug).order_by(Vendor.name))]
+    return earlier.created_at, {slug: rate_changes(old_rows, new_rows, slug, page_types, top) for slug in slugs}
+
+
 def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str, limit: int = 200) -> list[tuple[str, str, int]]:
     """Pages of a vendor where a term appears: (url, page type, occurrences), most occurrences first."""
     import re

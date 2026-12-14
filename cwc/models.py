@@ -87,6 +87,8 @@ class Url(Base):
     manual_override: Mapped[bool] = mapped_column(Boolean, default=False)
     # set when the page was dropped after scraping (too_short, language, redirect, date); discovery keeps it excluded
     validation_reason: Mapped[str | None] = mapped_column(String(40))
+    # when discovery stopped finding the URL in the site's sitemaps; the row and its documents are kept
+    removed_at: Mapped[datetime | None]
     sitemap_lastmod: Mapped[datetime | None]
     published_at: Mapped[date | None] = mapped_column(Date)
     date_source: Mapped[str | None] = mapped_column(String(20))  # url_path, meta, visible, rss
@@ -139,6 +141,7 @@ class FetchJob(Base):
     lease_until: Mapped[datetime | None]
     last_error: Mapped[str | None] = mapped_column(Text)
     http_status: Mapped[int | None]
+    reason: Mapped[str | None] = mapped_column(String(20))  # why it was queued: new, changed, aged, retry, forced
     updated_at: Mapped[datetime] = mapped_column(default=utcnow, onupdate=utcnow)
 
 

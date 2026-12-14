@@ -340,6 +340,7 @@ def _corpus_query(run: Run, config: "AnalysisConfig | None", *columns):
         .where(
             Document.is_current,
             Url.decision == "include",
+            Url.removed_at.is_(None),  # pages the site has taken down are kept, not counted
             Document.lang_detected.in_(("en",)) | Document.lang_detected.is_(None),
             # blog posts whose publish date is outside the window stay in the database but are not counted
             (func.coalesce(Url.page_type, "other") != "blog") | Url.published_at.is_(None) | in_window,
@@ -369,17 +370,43 @@ def load_docs(session: Session, run: Run, config: "AnalysisConfig | None" = None
     return docs, corpus_fingerprint(session, run, config)[0]
 
 
-def run_analysis(session: Session, run: Run, stop: Stoplists, config: AnalysisConfig) -> Analysis:
-    """Count and store, or return the stored analysis when corpus, lists and settings are unchanged."""
+KEEP_RECENT = 12     # analyses made by trying settings in the UI
+KEEP_SNAPSHOTS = 6   # one per collection, for comparing collections over time
+
+
+def prune_analyses(session: Session, keep_recent: int = KEEP_RECENT, keep_snapshots: int = KEEP_SNAPSHOTS) -> int:
+    """Drop old analyses and their counts. Counts can always be rebuilt from the stored tokens."""
+    snapshots, others = [], []
+    for analysis in session.scalars(select(Analysis).order_by(Analysis.id.desc())):
+        (snapshots if (analysis.config_json or {}).get("snapshot_of_run") else others).append(analysis)
+    doomed = snapshots[keep_snapshots:] + others[keep_recent:]
+    for analysis in doomed:
+        drop_analysis(session, analysis)
+    session.flush()
+    return len(doomed)
+
+
+def run_analysis(session: Session, run: Run, stop: Stoplists, config: AnalysisConfig, snapshot_run_id: int | None = None) -> Analysis:
+    """Count and store, or return the stored analysis when corpus, lists and settings are unchanged.
+
+    `snapshot_run_id` marks the analysis as the record of that run's collection: it is kept when
+    other analyses are pruned, so collections can be compared later.
+    """
     corpus, documents = corpus_fingerprint(session, run, config)
     settings = {**config.as_json(), "stoplists": stop.fingerprint(), "corpus": corpus,
                 "window": [run.window_start.isoformat(), run.window_end.isoformat()]}
     config_hash = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     existing = session.scalar(select(Analysis).where(Analysis.config_hash == config_hash).order_by(Analysis.id.desc()).limit(1))
     if existing is not None:
+        if snapshot_run_id is not None and not existing.config_json.get("snapshot_of_run"):
+            existing.config_json = {**existing.config_json, "snapshot_of_run": snapshot_run_id}
+            session.commit()
         return existing
     docs, _ = load_docs(session, run, config)
-    analysis = Analysis(run_id=run.id, config_hash=config_hash, config_json={**settings, "documents": documents})
+    details = {**settings, "documents": documents}
+    if snapshot_run_id is not None:
+        details["snapshot_of_run"] = snapshot_run_id
+    analysis = Analysis(run_id=run.id, config_hash=config_hash, config_json=details)
     session.add(analysis)
     session.flush()
     vendor_ids = dict(session.execute(select(Vendor.slug, Vendor.id)).all())
@@ -392,7 +419,40 @@ def run_analysis(session: Session, run: Run, stop: Stoplists, config: AnalysisCo
     for start in range(0, len(rows), 5000):
         session.execute(insert(TermCount), rows[start : start + 5000])
     session.commit()
+    prune_analyses(session)
+    session.commit()
     return analysis
+
+
+@dataclass
+class Changes:
+    rising: list[tuple[str, float, float]] = field(default_factory=list)   # term, rate before, rate now
+    falling: list[tuple[str, float, float]] = field(default_factory=list)
+
+
+def rate_changes(old_rows: Iterable, new_rows: Iterable, vendor: str, page_types: set[str] | None = None,
+                 top: int = 8, min_df: int = 3) -> Changes:
+    """Terms a vendor says more, or less, than in an earlier collection.
+
+    Rates are occurrences per 10,000 counted words (capped at 5 per page), so a collection with
+    more pages does not look like more of everything.
+    """
+    def rates(rows):
+        terms = slice_terms(rows, vendor, page_types)
+        base = sum(t.tf_capped for t in terms.values() if t.n == 1) or 1
+        return {name: (t.tf_capped / base * 10_000, t.df) for name, t in terms.items()}
+
+    old, new = rates(old_rows), rates(new_rows)
+    moved = []
+    for term in set(old) | set(new):
+        before, df_before = old.get(term, (0.0, 0))
+        now, df_now = new.get(term, (0.0, 0))
+        if max(df_before, df_now) < min_df:
+            continue
+        moved.append((term, before, now))
+    rising = sorted((m for m in moved if m[2] > m[1]), key=lambda m: m[1] - m[2])[:top]
+    falling = sorted((m for m in moved if m[2] < m[1]), key=lambda m: m[2] - m[1])[:top]
+    return Changes(rising, falling)
 
 
 def stored_rows(session: Session, analysis: Analysis, vendor: str | None = None) -> list[TermRow]:
@@ -411,4 +471,4 @@ def drop_analysis(session: Session, analysis: Analysis) -> None:
 
 
 __all__ = ["AnalysisConfig", "Doc", "Stoplists", "Term", "TermRow", "count_terms", "distinctive", "load_docs",
-           "load_stoplists", "mixed_view", "drop_subsumed", "corpus_fingerprint", "run_analysis", "slice_terms", "stored_rows", "drop_analysis"]
+           "load_stoplists", "mixed_view", "drop_subsumed", "corpus_fingerprint", "run_analysis", "prune_analyses", "rate_changes", "Changes", "slice_terms", "stored_rows", "drop_analysis"]

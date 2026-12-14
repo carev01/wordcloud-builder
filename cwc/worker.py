@@ -91,7 +91,8 @@ def default_analyze(session: Session, run: Run) -> None:
     )
     queue.add_event(session, run.id, "analyzed", f"{stats.seen} documents, {stats.processed} re-tokenized, {stats.dated} newly dated")
     session.commit()
-    run_analysis(session, analysis_window_run(session), load_stoplists(session), AnalysisConfig())
+    # the default count of this collection is kept as its snapshot, for comparisons over time
+    run_analysis(session, analysis_window_run(session), load_stoplists(session), AnalysisConfig(), snapshot_run_id=run.id)
 
 
 def analysis_window_run(session: Session) -> Run:
@@ -116,7 +117,7 @@ async def _discover(sessions: sessionmaker, run_id: int, vendors: list[str], cli
                 stats = discover_site(session, site, client, run)
                 for error in stats.errors:
                     queue.add_event(session, run_id, "discover_error", f"{slug}: {error}")
-                queue.add_event(session, run_id, "discovered", f"{slug}: {stats.urls_seen} URLs, {stats.urls_new} new")
+                queue.add_event(session, run_id, "discovered", f"{slug}: {stats.urls_seen} URLs, {stats.urls_new} new, {stats.urls_removed} no longer on the site")
                 session.commit()
 
     await asyncio.to_thread(work)
@@ -168,9 +169,12 @@ async def execute_run(
                         vendor_ids = list(session.scalars(select(Vendor.id).where(Vendor.slug.in_(vendors))))
                         created = queue.enqueue(
                             session, run, vendor_ids=vendor_ids, limit_per_vendor=params.get("limit"),
-                            force=bool(params.get("force")), url_ids=params.get("url_ids"),
+                            force=bool(params.get("force")), url_ids=params.get("url_ids"), now=clock.now(),
+                            refresh_days=lambda slug, page_type: load_site(slug).refresh_days(page_type),
                         )
-                        queue.add_event(session, run_id, "queued_urls", f"{created} URLs queued")
+                        reasons = queue.queue_reasons(session, run_id)
+                        detail = ", ".join(f"{count} {reason}" for reason, count in sorted(reasons.items(), key=lambda kv: -kv[1]))
+                        queue.add_event(session, run_id, "queued_urls", f"{created} URLs queued" + (f" ({detail})" if detail else ""))
                         session.commit()
                 status = await run_scrape(sessions, run_id, [load_site(v) for v in vendors], scrape_client, clock=clock, stop=stop)
                 if status != "done":

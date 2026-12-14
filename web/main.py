@@ -140,10 +140,12 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
         kind = str(form.get("kind", ""))
         vendors = [str(v) for v in form.getlist("vendor")] or None
         limit = str(form.get("limit") or "").strip()
-        params = {"limit": int(limit)} if limit.isdigit() and int(limit) > 0 else None
+        params = {"limit": int(limit)} if limit.isdigit() and int(limit) > 0 else {}
+        if form.get("force"):
+            params["force"] = True
         with app.state.sessions() as session:
             try:
-                request_run(session, kind, vendors, params=params)
+                request_run(session, kind, vendors, params=params or None)
             except ValueError as exc:
                 return PlainTextResponse(str(exc), status_code=400)
             session.commit()
@@ -190,7 +192,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.get("/urls", response_class=HTMLResponse)
     def urls_page(request: Request, vendor: str = "", page_type: str = "", decision: str = "", reason: str = "",
-                  q: str = "", has_document: str = "", p: int = 1):
+                  q: str = "", has_document: str = "", on_site: str = "", p: int = 1):
         with app.state.sessions() as session:
             has_doc = select(Document.id).where(Document.url_id == Url.id, Document.is_current).exists()
             query = select(Url, Vendor.slug, has_doc.label("has_doc")).join(Vendor, Vendor.id == Url.vendor_id)
@@ -204,6 +206,10 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
                 query = query.where(Url.exclude_reason == reason)
             if q:
                 query = query.where(Url.url.ilike(f"%{q.strip()}%"))
+            if on_site == "removed":
+                query = query.where(Url.removed_at.is_not(None))
+            elif on_site == "present":
+                query = query.where(Url.removed_at.is_(None))
             if has_document == "yes":
                 query = query.where(has_doc)
             elif has_document == "no":
@@ -214,7 +220,8 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
             reasons = [r for (r,) in session.execute(select(Url.exclude_reason).where(Url.exclude_reason.is_not(None)).distinct().order_by(Url.exclude_reason))]
             kind = views.PAGE_TYPE.label("kind")
             types = [t for (t,) in session.execute(select(kind).group_by(kind).order_by(kind))]
-            filters = {"vendor": vendor, "page_type": page_type, "decision": decision, "reason": reason, "q": q, "has_document": has_document}
+            filters = {"vendor": vendor, "page_type": page_type, "decision": decision, "reason": reason, "q": q,
+                       "has_document": has_document, "on_site": on_site}
             base = urlencode({k: v for k, v in filters.items() if v})
             context = dict(rows=rows, total=total, p=p, pages=max((total + PAGE_SIZE - 1) // PAGE_SIZE, 1), filters=filters, base=base,
                            vendors=site_slugs(), reasons=reasons, types=types, active="urls")
@@ -401,7 +408,8 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
             analysis, state = analysis_or_wait(session, query)
             if analysis is None:
                 return page(request, "_counting.html", state=state, poll_url=f"/summary/panel?{query_string(query)}")
-            return page(request, "_summary_panel.html", summaries=views.summary(session, analysis, query), **filter_context(session, query))
+            return page(request, "_summary_panel.html", summaries=views.summary(session, analysis, query),
+                        changes=views.collection_changes(session, query), **filter_context(session, query))
 
     def summaries_for(request: Request):
         query = parse_query(request)
