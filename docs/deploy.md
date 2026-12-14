@@ -8,6 +8,7 @@ Deployed on 2026-12-14. The collection runs in the cluster; nothing needs the wo
 | --- | --- | --- |
 | Database | StatefulSet `wordcloud-builder-postgres` (PostgreSQL 16, 5 Gi volume, default storage class) | Password in Secret `wordcloud-builder-secrets`, created by hand, not in git |
 | Collection | CronJob `wordcloud-builder-collect`, **suspended** | Runs `cwc collect`: discovery, then scraping. An init container runs the migrations. |
+| Analysis | CronJob `wordcloud-builder-analyze`, **suspended** | Runs `cwc analyze`: cleans and tokenizes new or changed documents, then counts terms. Reads only the database. First full pass about 15 minutes. |
 | Settings | ConfigMap `wordcloud-builder-config` | `FIRECRAWL_URL=http://firecrawl-firecrawl-api.firecrawl.svc:3002` (the service, not the ingress) |
 | Image | `ghcr.io/carev01/wordcloud-builder:latest` | Built by GitHub Actions on every push to `main`; public, so no pull secret |
 
@@ -28,13 +29,16 @@ NS=wordcloud-builder
 # Start a collection by hand (the schedule is suspended)
 kubectl -n $NS create job --from=cronjob/wordcloud-builder-collect collect-$(date +%m%d-%H%M)
 
+# Run the analysis by hand (after a collection)
+kubectl -n $NS create job --from=cronjob/wordcloud-builder-analyze analyze-$(date +%m%d-%H%M)
+
 # Follow it: a progress line per vendor every minute
 kubectl -n $NS logs -f job/<job-name> -c collect
 
 # Stop it. The run is marked interrupted and the next job resumes it.
 kubectl -n $NS delete job <job-name>
 
-# Any other cwc command (status, inventory, sample, pause, retry-failed)
+# Any other cwc command (status, inventory, sample, pause, retry-failed, terms --distinctive ...)
 kubectl -n $NS create job --from=cronjob/wordcloud-builder-collect tmp-status --dry-run=client -o json \
   | jq '.spec.template.spec.containers[0].args=["status"]' | kubectl -n $NS apply -f -
 

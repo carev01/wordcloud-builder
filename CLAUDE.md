@@ -23,6 +23,8 @@ uv run cwc discover [-v veeam]             # robots.txt + sitemaps into the URL 
 uv run cwc inventory | uv run cwc sample   # read the inventory, no network
 uv run cwc scrape [--limit N]              # scrape included URLs; resumes an unfinished run
 uv run cwc status | pause | resume | cancel | retry-failed
+uv run cwc analyze                         # clean + tokenize changed documents, count terms (about 15 min the first time)
+uv run cwc terms [--types blog] [--view phrases] [--show brands] [--distinctive]
 TEST_DATABASE_URL=postgresql+psycopg://... uv run pytest   # database tests on PostgreSQL (wipes that database)
 uv run alembic revision --autogenerate -m "..."   # after changing cwc/models.py; a test checks they agree
 FIRECRAWL_URL=... uv run python scripts/phase0_probe.py [robots|sitemaps|feeds|listings|pages] [--sites veeam]
@@ -114,6 +116,11 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - A rule gap found in real data gets a case in `tests/test_rules.py` first, then the YAML change.
 - Datetimes are timezone-aware UTC everywhere (`UTCDateTime` column type rejects naive values).
 - Fetch `urls.url`, never `urls.url_norm` (the dedup key is lowercased; Rubrik paths are case-sensitive).
+- Analysis never runs spaCy: `cwc/analysis.py` reads `doc_tokens`. Stopword layers are applied at
+  count time; only synonyms and tokenization rules (bump `NLP_VERSION`) force a re-tokenization.
+- Stopword, brand, person and synonym lists live in `config/stopwords/` and `config/synonyms.yaml`.
+  A word that should not rank gets added there with a test in `tests/test_analysis.py` if it is a rule.
+- Never `alembic downgrade` a database whose data matters: the Phase 3 downgrade drops `doc_tokens`.
 - Queue transitions go through `cwc/queue.py`; nothing else writes `fetch_jobs.state`.
 - Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
 - Tests never touch the network. A new parsing rule gets a fixture-backed test first.
