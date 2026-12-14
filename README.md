@@ -27,4 +27,6 @@ uv run cwc pause | resume | cancel | retry-failed
 uv run pytest                  # offline tests
 ```
 
+The collection runs in Kubernetes (namespace `wordcloud-builder`); see `docs/deploy.md`.
+
 Site rules live in `config/sites/*.yaml`. After editing one, run `uv run cwc discover` again.

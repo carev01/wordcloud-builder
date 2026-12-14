@@ -49,7 +49,8 @@ cwc/
   cli.py                # typer: discover, scrape, analyze, run, status
 web/
   main.py  routes/  templates/  static/
-Dockerfile  alembic.ini
+Dockerfile  alembic.ini  .github/workflows/ci.yml
+deploy/helm/wordcloud-builder/   # chart: PostgreSQL, config, collect CronJob
 scripts/                # one-off probes (phase0_probe.py)
 docs/                   # phase reports
 tests/
@@ -92,6 +93,11 @@ The app is meant to run in the k3s homelab like the sibling projects (`../releas
 is the model): one image (`Dockerfile`, entrypoint `cwc`), PostgreSQL from the chart, CLI commands as
 Jobs or CronJobs, a web Deployment later. Keep it that way:
 
+- It is deployed: namespace `wordcloud-builder`, chart `deploy/helm/wordcloud-builder`, image
+  `ghcr.io/carev01/wordcloud-builder` built by `.github/workflows/ci.yml` on push to `main`.
+  Commands and behavior: `docs/deploy.md`. Deploying is a manual `helm upgrade`.
+- The repository is public: never commit credentials, and never print `DATABASE_URL` unmasked
+  (use `safe_url`).
 - Configuration comes from environment variables only (`DATABASE_URL`, `FIRECRAWL_URL`).
 - Everything must work on PostgreSQL as well as SQLite; run the suite with `TEST_DATABASE_URL` after
   touching queries or models.
