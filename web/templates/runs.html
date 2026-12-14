@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Runs · Messaging clouds{% endblock %}
 {% block main %}
+<div class="page-head"><h1>Runs</h1><p class="facts-line">Collect and analyze. One run at a time; the worker executes them in order.</p></div>
 <div class="workspace">
   <aside class="rail">
     <form class="filters" hx-post="/runs" hx-target="#runs" hx-on::after-request="if(event.detail.failed){document.getElementById('run-error').textContent=event.detail.xhr.responseText}else{document.getElementById('run-error').textContent=''}">

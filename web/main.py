@@ -41,28 +41,62 @@ KIND_LABELS = {
 JOB_STATES = ("done", "excluded", "failed", "pending", "retry_wait", "in_progress")
 
 
+ADMIN_COOKIE = "cwc_admin"
+
+
+def is_admin(request: Request) -> bool:
+    """Admin mode: Runs, tuning and manual decisions are shown and allowed.
+
+    This is a switch, not security: anyone who opens /admin gets it. It keeps operations out of a
+    reader's way until real roles exist (docs/BACKLOG.md).
+    """
+    return request.cookies.get(ADMIN_COOKIE) == "1"
+
+
+def require_admin(request: Request) -> None:
+    if not is_admin(request):
+        raise HTTPException(403, "This action belongs to admin mode.")
+
+
 def parse_query(request: Request) -> views.CloudQuery:
-    """The cloud settings carried in the query string (shared by the cloud and summary screens)."""
+    """The cloud settings carried in the query string (shared by the cloud and summary screens).
+
+    Readers choose a scope, a view and whether product names show. Admin mode can also set the
+    stopword layers one by one (`layers_set` + `layer`), which then wins over `names`.
+    """
     q = request.query_params
-    layers = frozenset(q.getlist("layer")) & frozenset(LAYERS) if q.get("layers_set") else frozenset(LAYERS)
-    types = frozenset(q.getlist("type")) if q.get("types_set") else None
+    if q.get("layers_set") and is_admin(request):
+        layers = frozenset(q.getlist("layer")) & frozenset(LAYERS)
+    else:
+        layers = frozenset(LAYERS) - ({"brands"} if q.get("names") else set())
+    scope = q.get("scope", "all")
+    if scope == "custom" or (q.get("types_set") and scope not in views.SCOPES):
+        scope, types = "custom", frozenset(q.getlist("type"))
+    elif scope in views.SCOPES:
+        types = views.SCOPES[scope][1]
+    else:
+        scope, types = "all", None
     view = q.get("view", "mixed")
     try:
         top = min(max(int(q.get("top", 80)), 10), 200)
     except ValueError:
         top = 80
     return views.CloudQuery(layers=layers, press_history=bool(q.get("history")), page_types=types,
-                            view=view if view in views.VIEWS else "mixed", top=top)
+                            view=view if view in views.VIEWS else "mixed", top=top, scope=scope)
 
 
 def query_string(query: views.CloudQuery, **extra) -> str:
-    pairs: list[tuple[str, str]] = [("layers_set", "1")] + [("layer", name) for name in sorted(query.layers)]
-    if query.page_types is not None:
-        pairs += [("types_set", "1")] + [("type", name) for name in sorted(query.page_types)]
+    pairs: list[tuple[str, str]] = [("scope", query.scope)]
+    if query.scope == "custom":
+        pairs += [("type", name) for name in sorted(query.page_types or ())]
+    if query.layers == frozenset(LAYERS) - {"brands"}:
+        pairs.append(("names", "1"))
+    elif query.layers != frozenset(LAYERS):
+        pairs += [("layers_set", "1")] + [("layer", name) for name in sorted(query.layers)]
     if query.press_history:
         pairs.append(("history", "1"))
     pairs += [("view", query.view), ("top", str(query.top))]
-    pairs += [(k, str(v)) for k, v in extra.items()]
+    pairs += [(k, str(v)) for k, v in extra.items() if v not in (None, "")]
     return urlencode(pairs)
 
 
@@ -89,11 +123,24 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
     templates = Jinja2Templates(directory=str(HERE / "templates"))
     templates.env.filters["ago"] = ago
     templates.env.filters["thousands"] = lambda n: f"{n:,}" if n is not None else ""
-    templates.env.globals.update(layer_labels=LAYER_LABELS, kind_labels=KIND_LABELS, vendor_colours=render.VENDOR_COLOURS, ramp=render.RAMP)
+    templates.env.globals.update(layer_labels=LAYER_LABELS, kind_labels=KIND_LABELS, vendor_colours=render.VENDOR_COLOURS, ramp=render.RAMP,
+                                 scopes=views.SCOPES, view_labels=views.VIEW_LABELS)
     app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
 
     def page(request: Request, name: str, **context) -> HTMLResponse:
-        return templates.TemplateResponse(request, name, context)
+        return templates.TemplateResponse(request, name, {"admin": is_admin(request), **context})
+
+    @app.get("/admin")
+    def enter_admin():
+        response = RedirectResponse("/runs", status_code=303)
+        response.set_cookie(ADMIN_COOKIE, "1", max_age=60 * 60 * 24 * 365, httponly=True, samesite="lax")
+        return response
+
+    @app.get("/admin/leave")
+    def leave_admin():
+        response = RedirectResponse("/clouds", status_code=303)
+        response.delete_cookie(ADMIN_COOKIE)
+        return response
 
     # ---- shared ------------------------------------------------------------------------------
 
@@ -126,16 +173,19 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.get("/runs", response_class=HTMLResponse)
     def runs_page(request: Request):
+        require_admin(request)
         with app.state.sessions() as session:
             return page(request, "runs.html", vendors=site_slugs(), active="runs", **runs_context(session))
 
     @app.get("/runs/table", response_class=HTMLResponse)
     def runs_table(request: Request):
+        require_admin(request)
         with app.state.sessions() as session:
             return page(request, "_runs_table.html", **runs_context(session))
 
     @app.post("/runs", response_class=HTMLResponse)
     async def start_run_route(request: Request):
+        require_admin(request)
         form = await request.form()
         kind = str(form.get("kind", ""))
         vendors = [str(v) for v in form.getlist("vendor")] or None
@@ -163,18 +213,22 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.post("/runs/{run_id}/pause", response_class=HTMLResponse)
     def pause_run(request: Request, run_id: int):
+        require_admin(request)
         return run_action(request, run_id, "paused", "paused", "Paused from the UI", ("queued", "running", "interrupted"))
 
     @app.post("/runs/{run_id}/resume", response_class=HTMLResponse)
     def resume_run(request: Request, run_id: int):
+        require_admin(request)
         return run_action(request, run_id, "queued", "resumed", "Resumed from the UI", ("paused", "interrupted", "failed"))
 
     @app.post("/runs/{run_id}/cancel", response_class=HTMLResponse)
     def cancel_run(request: Request, run_id: int):
+        require_admin(request)
         return run_action(request, run_id, "cancelled", "cancelled", "Cancelled from the UI", ("queued", "running", "paused", "interrupted", "failed"))
 
     @app.post("/runs/{run_id}/retry-failed", response_class=HTMLResponse)
     def retry_failed(request: Request, run_id: int):
+        require_admin(request)
         with app.state.sessions() as session:
             run = session.get(Run, run_id)
             if run is None:
@@ -193,9 +247,13 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
     @app.get("/urls", response_class=HTMLResponse)
     def urls_page(request: Request, vendor: str = "", page_type: str = "", decision: str = "", reason: str = "",
                   q: str = "", has_document: str = "", on_site: str = "", p: int = 1):
+        admin = is_admin(request)
+        if not admin:  # a reader browses the pages that are counted, nothing else
+            decision, reason, has_document, on_site = "include", "", "yes", "present"
         with app.state.sessions() as session:
             has_doc = select(Document.id).where(Document.url_id == Url.id, Document.is_current).exists()
-            query = select(Url, Vendor.slug, has_doc.label("has_doc")).join(Vendor, Vendor.id == Url.vendor_id)
+            title = select(Document.title).where(Document.url_id == Url.id, Document.is_current).limit(1).scalar_subquery()
+            query = select(Url, Vendor.slug, has_doc.label("has_doc"), title.label("title")).join(Vendor, Vendor.id == Url.vendor_id)
             if vendor:
                 query = query.where(Vendor.slug == vendor)
             if page_type:
@@ -205,7 +263,8 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
             if reason:
                 query = query.where(Url.exclude_reason == reason)
             if q:
-                query = query.where(Url.url.ilike(f"%{q.strip()}%"))
+                needle = f"%{q.strip()}%"
+                query = query.where(or_(Url.url.ilike(needle), title.ilike(needle)))
             if on_site == "removed":
                 query = query.where(Url.removed_at.is_not(None))
             elif on_site == "present":
@@ -224,7 +283,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
                        "has_document": has_document, "on_site": on_site}
             base = urlencode({k: v for k, v in filters.items() if v})
             context = dict(rows=rows, total=total, p=p, pages=max((total + PAGE_SIZE - 1) // PAGE_SIZE, 1), filters=filters, base=base,
-                           vendors=site_slugs(), reasons=reasons, types=types, active="urls")
+                           vendors=[slug for slug, _ in views.vendor_list(session)], reasons=reasons, types=types, active="urls")
             name = "_urls_table.html" if request.headers.get("hx-request") else "urls.html"
             return page(request, name, **context)
 
@@ -245,6 +304,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.post("/urls/{url_id}/decision", response_class=HTMLResponse)
     def url_decision(request: Request, url_id: int, decision: str = Form(...)):
+        require_admin(request)
         with app.state.sessions() as session:
             row = session.get(Url, url_id)
             if row is None:
@@ -262,6 +322,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.post("/urls/{url_id}/rescrape", response_class=HTMLResponse)
     def url_rescrape(request: Request, url_id: int):
+        require_admin(request)
         with app.state.sessions() as session:
             context = url_context(session, url_id)
             run = request_run(session, "scrape", [context["vendor"].slug], params={"url_ids": [url_id], "force": True})
@@ -299,29 +360,42 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
         threading.Thread(target=work, daemon=True).start()
         return None, "counting"
 
-    def filter_context(session, query: views.CloudQuery) -> dict:
-        run = analysis_window_run(session)
+    def filter_context(session, query: views.CloudQuery, analysis=None, **extra) -> dict:
         return {"query": query, "qs": query_string(query), "page_types": views.page_type_choices(session), "layers": LAYERS,
-                "window": (run.window_start, run.window_end), "views": views.VIEWS}
+                "views": views.VIEWS, "facts": views.collection_facts(session, analysis), "vendors": views.vendor_list(session), **extra}
 
     # ---- word clouds -------------------------------------------------------------------------
 
     @app.get("/clouds", response_class=HTMLResponse)
     def clouds_page(request: Request):
         with app.state.sessions() as session:
-            return page(request, "clouds.html", active="clouds", panel_url="/clouds/panel", **filter_context(session, parse_query(request)))
+            focus = request.query_params.get("focus", "")
+            query = parse_query(request)
+            return page(request, "clouds.html", active="clouds", panel_url="/clouds/panel", focus=focus,
+                        **filter_context(session, query, views.find_analysis(session, query)[0]))
 
     @app.get("/clouds/panel", response_class=HTMLResponse)
     def clouds_panel(request: Request):
         query = parse_query(request)
         with app.state.sessions() as session:
             analysis, state = analysis_or_wait(session, query)
+            focus = request.query_params.get("focus", "")
             if analysis is None:
-                return page(request, "_counting.html", state=state, poll_url=f"/clouds/panel?{query_string(query)}")
+                return page(request, "_counting.html", state=state, poll_url=f"/clouds/panel?{query_string(query, focus=focus)}")
             clouds = views.vendor_clouds(session, analysis, query)
             top = render.scale_max(clouds)
-            svgs = {cloud.slug: render.cloud_svg(cloud, top) for cloud in clouds}
-            return page(request, "_clouds_panel.html", clouds=clouds, svgs=svgs, scale_top=top, **filter_context(session, query))
+            chosen = next((c for c in clouds if c.slug == focus), None)
+            if chosen is not None:  # one vendor on its own, as large as the screen allows
+                rows = views.analysis_rows(session, analysis)
+                types = set(query.page_types) if query.page_types is not None else None
+                from cwc.analysis import distinctive
+
+                return page(request, "_cloud_focus.html", cloud=chosen, clouds=clouds, svg=render.cloud_svg(chosen, top, 1500, 760),
+                            scale_top=top, distinctive=distinctive(rows, chosen.slug, top=12, page_types=types),
+                            **filter_context(session, query, analysis))
+            # wide and short, so two rows of clouds fit on one screen
+            svgs = {cloud.slug: render.cloud_svg(cloud, top, 900, 520) for cloud in clouds}
+            return page(request, "_clouds_panel.html", clouds=clouds, svgs=svgs, scale_top=top, **filter_context(session, query, analysis))
 
     def cloud_for(session, query: views.CloudQuery, vendor: str):
         analysis = views.ensure_analysis(session, query)
@@ -363,11 +437,12 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
             for cloud in views.vendor_clouds(session, analysis, wide):
                 match = next((t for t in cloud.terms if t.term == term), None)
                 across.append((cloud, match))
-            pages = views.pages_with_term(session, query, vendor, term, limit=25)
-            return page(request, "_term_panel.html", term=term, vendor=vendor, across=across, pages=pages, qs=query_string(query))
+            pages = {cloud.slug: views.pages_with_term(session, query, cloud.slug, term, limit=12) for cloud, _ in across}
+            return page(request, "_term_drawer.html", term=term, vendor=vendor, across=across, pages=pages, qs=query_string(query))
 
     @app.post("/stopwords", response_class=HTMLResponse)
     def add_stopword(request: Request, term: str = Form(...), scope: str = Form("global")):
+        require_admin(request)
         term = term.strip().lower()
         if not term or not (scope in ("global", "web", "marketing", "persons") or scope.startswith("vendor:")):
             raise HTTPException(400, "A term and a valid scope are needed")
@@ -380,6 +455,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
 
     @app.post("/synonyms", response_class=HTMLResponse)
     def add_synonym(request: Request, variant: str = Form(...), canonical: str = Form(...)):
+        require_admin(request)
         variant, canonical = variant.strip(), canonical.strip()
         if not variant or not canonical or variant.lower() == canonical.lower():
             raise HTTPException(400, "Two different terms are needed")
@@ -399,7 +475,9 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
     @app.get("/summary", response_class=HTMLResponse)
     def summary_page(request: Request):
         with app.state.sessions() as session:
-            return page(request, "summary.html", active="summary", panel_url="/summary/panel", **filter_context(session, parse_query(request)))
+            query = parse_query(request)
+            return page(request, "summary.html", active="summary", panel_url="/summary/panel",
+                        **filter_context(session, query, views.find_analysis(session, query)[0]))
 
     @app.get("/summary/panel", response_class=HTMLResponse)
     def summary_panel(request: Request):
@@ -409,7 +487,7 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
             if analysis is None:
                 return page(request, "_counting.html", state=state, poll_url=f"/summary/panel?{query_string(query)}")
             return page(request, "_summary_panel.html", summaries=views.summary(session, analysis, query),
-                        changes=views.collection_changes(session, query), **filter_context(session, query))
+                        changes=views.collection_changes(session, query), **filter_context(session, query, analysis))
 
     def summaries_for(request: Request):
         query = parse_query(request)

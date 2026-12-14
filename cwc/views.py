@@ -19,6 +19,26 @@ from cwc.models import Analysis, DocTokens, Document, Run, Url, Vendor
 from cwc.worker import analysis_window_run
 
 VIEWS = ("mixed", "words", "phrases")
+VIEW_LABELS = {"mixed": "Words and phrases", "words": "Single words", "phrases": "Phrases"}
+
+# What a reader chooses instead of thirteen page types. "custom" means the types are picked one by one.
+SCOPES: dict[str, tuple[str, frozenset[str] | None]] = {
+    "all": ("Everything", None),
+    "products": ("Products and solutions", frozenset({"product", "solution", "competitive"})),
+    "blog": ("Blog", frozenset({"blog"})),
+    "press": ("Press releases", frozenset({"press"})),
+    "customers": ("Customer stories", frozenset({"customer"})),
+    "education": ("Guides and resources", frozenset({"educational", "resource"})),
+    "events": ("Events and campaigns", frozenset({"event", "campaign"})),
+}
+VENDOR_ORDER = ("veeam",)  # shown first; the others follow alphabetically
+
+
+def vendor_list(session: Session) -> list[tuple[str, str]]:
+    """(slug, name) of every vendor that has pages, in display order."""
+    rows = session.execute(select(Vendor.slug, Vendor.name).where(Vendor.enabled).order_by(Vendor.name)).all()
+    rows = [r for r in rows if session.scalar(select(Url.id).join(Vendor).where(Vendor.slug == r[0]).limit(1)) is not None]
+    return sorted(((slug, name) for slug, name in rows), key=lambda r: (r[0] not in VENDOR_ORDER, r[1]))
 
 
 @dataclass(frozen=True)
@@ -30,6 +50,7 @@ class CloudQuery:
     page_types: frozenset[str] | None = None  # None = all
     view: str = "mixed"
     top: int = 80
+    scope: str = "all"  # which preset produced page_types ("custom" when picked one by one)
 
     def config(self) -> AnalysisConfig:
         return AnalysisConfig(layers=self.layers, recent_only=frozenset() if self.press_history else frozenset({"press"}))
@@ -38,8 +59,13 @@ class CloudQuery:
         hidden = [name for name in LAYERS if name in self.layers]
         types = "all page types" if self.page_types is None else ", ".join(sorted(self.page_types))
         press = "press releases of every year" if self.press_history else "press releases of the last 6 months"
-        label = {"mixed": "Words and phrases", "words": "Words only", "phrases": "Phrases only"}[self.view]
-        return f"{label}, top {self.top}; {types}; {press}; hidden: {', '.join(hidden) or 'nothing'}"
+        return f"{VIEW_LABELS[self.view]}, top {self.top}; {types}; {press}; hidden: {', '.join(hidden) or 'nothing'}"
+
+    def plain(self) -> str:
+        """One sentence for a reader: what is on screen, without the machinery."""
+        scope = SCOPES.get(self.scope, ("Selected page types", None))[0].lower() if self.scope != "all" else "all pages"
+        names = "" if "brands" in self.layers else ", product names shown"
+        return f"{VIEW_LABELS[self.view]} from {scope}{names}"
 
 
 def config_hash(session: Session, run: Run, stop: Stoplists, config: AnalysisConfig) -> str:
@@ -93,7 +119,7 @@ def vendor_clouds(session: Session, analysis: Analysis, query: CloudQuery) -> li
     page_types = set(query.page_types) if query.page_types is not None else None
     docs = document_counts(session, analysis, query)
     clouds = []
-    for slug, name in session.execute(select(Vendor.slug, Vendor.name).order_by(Vendor.name)):
+    for slug, name in vendor_list(session):
         terms = slice_terms(rows, slug, page_types)
         base = sum(t.tf_capped for t in terms.values() if t.n == 1) or 1
         if query.view == "mixed":
@@ -163,7 +189,7 @@ def summary(session: Session, analysis: Analysis, query: CloudQuery) -> list[Ven
         entry["types"][page_type] += 1
         entry["words"] += tokens or 0
     result = []
-    for slug, name in session.execute(select(Vendor.slug, Vendor.name).order_by(Vendor.name)):
+    for slug, name in vendor_list(session):
         entry = by_vendor.get(slug, {"types": Counter(), "words": 0})
         terms = mixed_view(slice_terms(rows, slug, page_types))
         words = entry["words"] or 1
@@ -195,12 +221,12 @@ def collection_changes(session: Session, query: CloudQuery, top: int = 8):
         return None
     new_rows, old_rows = analysis_rows(session, latest), analysis_rows(session, earlier)
     page_types = set(query.page_types) if query.page_types is not None else None
-    slugs = [slug for (slug,) in session.execute(select(Vendor.slug).order_by(Vendor.name))]
+    slugs = [slug for slug, _name in vendor_list(session)]
     return earlier.created_at, {slug: rate_changes(old_rows, new_rows, slug, page_types, top) for slug in slugs}
 
 
-def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str, limit: int = 200) -> list[tuple[str, str, int]]:
-    """Pages of a vendor where a term appears: (url, page type, occurrences), most occurrences first."""
+def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str, limit: int = 200) -> list[tuple[str, str, int, str]]:
+    """Pages of a vendor where a term appears: (url, page type, occurrences, title), most occurrences first."""
     import re
 
     from cwc.analysis import _corpus_query
@@ -211,15 +237,28 @@ def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str,
     run = analysis_window_run(session)
     like = "%" + words[0].replace("%", "").replace("_", r"\_") + "%"
     rows = session.execute(
-        _corpus_query(run, query.config(), Url.url, PAGE_TYPE, DocTokens.segments)
+        _corpus_query(run, query.config(), Url.url, PAGE_TYPE, DocTokens.segments, Document.title)
         .where(Vendor.slug == vendor, DocTokens.segments.ilike(like))
     )
     found = []
-    for url, page_type, segments in rows:
+    for url, page_type, segments, title in rows:
         if query.page_types is not None and page_type not in query.page_types:
             continue
         count = len(pattern.findall(segments))
         if count:
-            found.append((url, page_type, count))
+            found.append((url, page_type, count, (title or "").split(" | ")[0].strip() or url))
     found.sort(key=lambda row: (-row[2], row[0]))
     return found[:limit]
+
+
+def collection_facts(session: Session, analysis: Analysis | None) -> dict:
+    """When the data was collected and how much is counted, for the line under the page title."""
+    run = analysis_window_run(session)
+    last = session.scalar(
+        select(func.max(Run.finished_at)).where(Run.kind.in_(("scrape", "full")), Run.status == "done")
+    )
+    return {
+        "collected": last,
+        "window": (run.window_start, run.window_end),
+        "documents": (analysis.config_json or {}).get("documents") if analysis is not None else None,
+    }

@@ -135,6 +135,11 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Column widths matter: SQLite ignores them, PostgreSQL does not. CI runs the database tests on PostgreSQL.
 - Queue transitions go through `cwc/queue.py`; nothing else writes `fetch_jobs.state`.
 - Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
+- Two audiences. Reader screens (Word clouds, Summary, Pages) are for executives: few controls, plain
+  words, no operations. Admin mode (`/admin`, a cookie; `require_admin` on routes, `admin` in
+  templates) adds Runs and tuning. It is a switch, not access control; real roles are in the backlog.
+- A reader never needs to know about layers, page-type lists or runs: use `SCOPES` presets and
+  `CloudQuery.plain()` wording on reader screens.
 - The UI is server-rendered: Jinja2 templates in `web/templates` (fragments start with `_`), HTMX for
   partial updates, one stylesheet `web/static/app.css` with colour tokens for light and dark. No build step.
 - Cloud colours: one-hue ramp in `cwc/render.py`; vendor colours are identity dots only, always with the name.

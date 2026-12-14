@@ -146,9 +146,15 @@ def clouds_pdf(clouds: list[VendorCloud], summaries: list[VendorSummary], settin
         fig.text(0.04, 0.94, "Competitive messaging word clouds", fontsize=18, fontweight="bold", color=INK)
         fig.text(0.04, 0.905, f"Blog posts and press releases from {window[0]:%d %b %Y} to {window[1]:%d %b %Y}. {settings}.",
                  fontsize=8.5, color=MUTED, wrap=True)
+        # up to three clouds share one row; four or more go on two rows
+        columns = len(clouds) if len(clouds) <= 3 else (len(clouds) + 1) // 2
+        rows_count = 1 if len(clouds) <= 3 else 2
+        cell_w, cell_h = 0.92 / columns, 0.70 / rows_count
         for i, cloud in enumerate(clouds):
-            ax = fig.add_axes([0.04 + i * 0.315, 0.16, 0.295, 0.68])
-            ax.imshow(Image.open(io.BytesIO(cloud_png(cloud, top, 900, 1100))))
+            column, row = i % columns, i // columns
+            ax = fig.add_axes([0.04 + column * cell_w, 0.15 + (rows_count - 1 - row) * cell_h, cell_w - 0.02, cell_h - 0.05])
+            shape = (900, 1100) if rows_count == 1 else (1200, 640)
+            ax.imshow(Image.open(io.BytesIO(cloud_png(cloud, top, *shape))))
             ax.set_axis_off()
             ax.set_title(f"{cloud.name}  ({cloud.documents:,} pages)", fontsize=12, fontweight="bold", color=INK, loc="left")
         fig.text(0.04, 0.09, "Size: how often the term occurs within that vendor (at most 5 occurrences counted per page). "
@@ -159,16 +165,17 @@ def clouds_pdf(clouds: list[VendorCloud], summaries: list[VendorSummary], settin
 
         fig = plt.figure(figsize=(11.69, 8.27))
         fig.text(0.04, 0.94, "Summary", fontsize=18, fontweight="bold", color=INK)
+        step = 0.94 / max(len(summaries), 3)
         for i, s in enumerate(summaries):
-            x = 0.04 + i * 0.32
+            x = 0.04 + i * step
             fig.text(x, 0.89, s.name, fontsize=13, fontweight="bold", color=INK)
-            lines = [f"{s.pages:,} pages, {s.blog_posts:,} blog posts in the window, {s.words:,} counted words", ""]
-            lines += ["Pages by type: " + ", ".join(f"{name} {count}" for name, count in list(s.pages_by_type.items())[:8]), ""]
+            lines = [f"{s.pages:,} pages, {s.blog_posts:,} blog posts", f"{s.words:,} counted words", ""]
             lines += ["Top terms (per 10,000 words; pages)"]
-            lines += [f"  {term:<30.30} {rate:7.1f}  {pages:5d}" for term, rate, pages in s.top_terms]
+            width = 30 if len(summaries) <= 3 else 22
+            lines += [f"  {term:<{width}.{width}} {rate:7.1f}  {pages:5d}" for term, rate, pages in s.top_terms]
             lines += ["", "Most distinctive"]
             lines += [f"  {term}" for term, _ in s.distinctive]
-            fig.text(x, 0.86, "\n".join(lines), fontsize=7.2, color=INK, family="monospace", va="top", wrap=True)
+            fig.text(x, 0.86, "\n".join(lines), fontsize=7.2 if len(summaries) <= 3 else 6.2, color=INK, family="monospace", va="top", wrap=True)
         pdf.savefig(fig)
         plt.close(fig)
     return buffer.getvalue()

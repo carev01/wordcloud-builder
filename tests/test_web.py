@@ -53,8 +53,17 @@ def app(tmp_path):
 
 
 @pytest.fixture
-def client(app):
+def reader(app):
+    """What an executive sees: no admin mode."""
     with TestClient(app) as c:
+        yield c
+
+
+@pytest.fixture
+def client(app):
+    """The operator: admin mode switched on."""
+    with TestClient(app) as c:
+        assert c.get("/admin", follow_redirects=False).status_code in (302, 303, 307)
         yield c
 
 
@@ -75,6 +84,7 @@ def test_runs_page_lists_runs_and_worker_state(client):
     assert page.status_code == 200
     assert "Start a run" in page.text and "done" in page.text
     assert "worker has not been seen" in page.text.lower()
+    assert 'href="/runs"' in page.text and "Admin" in page.text
 
 
 def test_start_a_run_from_the_ui(client, app):
@@ -128,7 +138,7 @@ def test_url_inventory_filters(client):
     # the table shows the path; the vendor has its own column
     assert ">kb1<" in page.text and ">page-0<" not in page.text and "excluded: kb" in page.text
     page = client.get("/urls", params={"q": "page-3", "vendor": "rubrik"})
-    assert ">page-3<" in page.text and ">page-2<" not in page.text and "1 pages match" in page.text
+    assert ">page-3<" in page.text and ">page-2<" not in page.text and "1 pages" in page.text
 
 
 def test_url_detail_shows_the_cleaned_text(client, app):
@@ -164,7 +174,8 @@ def test_scrape_again_requests_a_run_for_that_url_only(client, app):
 # ---- word clouds: acceptance "export PNG and PDF of the three word clouds" ---------------------
 
 
-def test_cloud_screen_shows_three_clouds_with_their_terms(client):
+def test_cloud_screen_shows_three_clouds_with_their_terms(reader):
+    client = reader
     assert client.get("/clouds").status_code == 200
     panel = client.get("/clouds/panel")
     assert panel.status_code == 200
@@ -189,8 +200,10 @@ def test_page_type_and_view_filters_change_the_cloud(client):
     assert "data resilience" not in words.text
     phrases = client.get("/clouds/panel", params={"view": "phrases", "top": 50})
     assert "data resilience" in phrases.text
-    blog_only = client.get("/clouds/panel", params={"types_set": 1, "type": ["blog"]})
+    blog_only = client.get("/clouds/panel", params={"scope": "blog"})
     assert "2 pages" in blog_only.text
+    custom = client.get("/clouds/panel", params={"scope": "custom", "type": ["product"]})
+    assert "4 pages" in custom.text
 
 
 def test_hiding_a_term_from_the_cloud(client, app):
@@ -229,16 +242,82 @@ def test_pages_removed_from_the_site_can_be_listed_and_are_not_counted(client, a
         row = s.scalar(select(Url).where(Url.url == "https://www.veeam.com/page-5"))
         row.removed_at = utcnow()
         s.commit()
-    page = client.get("/urls", params={"on_site": "removed"})
-    assert ">page-5<" in page.text and "1 pages match" in page.text and "no longer on the site" in page.text
+    page = client.get("/urls", params={"on_site": "removed", "decision": "", "has_document": ""})
+    assert ">page-5<" in page.text and "1 pages" in page.text and "no longer on the site" in page.text
     assert "5 pages" in client.get("/clouds/panel").text  # Veeam had 6
 
 
-def test_term_panel_compares_vendors_and_lists_pages(client):
-    panel = client.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"})
+def test_term_drawer_compares_vendors_and_lists_pages_by_title(client, reader):
+    panel = reader.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"})
     assert "data resilience" in panel.text
-    assert "veeam.com/page-0" in panel.text
-    assert "Hide" in panel.text
+    assert "veeam page 0" in panel.text and "https://www.veeam.com/page-0" in panel.text  # title shown, link to the page
+    for name in ("Veeam", "Cohesity", "Rubrik"):
+        assert name in panel.text
+    assert "Hide term" not in panel.text  # tuning is not for readers
+    assert "Hide term" in client.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"}).text
+
+
+# ---- reader and admin ------------------------------------------------------------------------
+
+
+def test_reader_sees_three_screens_and_no_operations(reader):
+    page = reader.get("/clouds")
+    assert page.status_code == 200
+    assert 'href="/runs"' not in page.text and "Hide" not in page.text
+    for label in ("Word clouds", "Summary", "Pages"):
+        assert label in page.text
+
+
+def test_reader_cannot_operate(reader, app):
+    assert reader.get("/runs").status_code == 403
+    assert reader.post("/runs", data={"kind": "full"}).status_code == 403
+    assert reader.post("/stopwords", data={"term": "backup", "scope": "global"}).status_code == 403
+    with db(app) as s:
+        url_id = s.scalar(select(Url.id).limit(1))
+        runs = s.scalar(select(func.count()).select_from(Run))
+    assert reader.post(f"/urls/{url_id}/decision", data={"decision": "exclude"}).status_code == 403
+    assert reader.post(f"/urls/{url_id}/rescrape").status_code == 403
+    with db(app) as s:
+        assert s.scalar(select(func.count()).select_from(Run)) == runs
+
+
+def test_admin_mode_can_be_left(client):
+    assert 'href="/runs"' in client.get("/clouds").text
+    client.get("/admin/leave")
+    assert 'href="/runs"' not in client.get("/clouds").text
+
+
+def test_reader_pages_screen_lists_only_pages_that_are_counted(reader):
+    page = reader.get("/urls")
+    assert "veeam page 0" in page.text  # by title
+    assert ">kb1<" not in page.text and "excluded" not in page.text
+    assert "18 pages" in page.text
+
+
+def test_one_vendor_can_be_shown_on_its_own(reader):
+    panel = reader.get("/clouds/panel", params={"focus": "rubrik"})
+    assert panel.text.count("<svg") == 1 and "cyber recovery" in panel.text
+    assert "All vendors" in panel.text
+    for other in ("veeam", "cohesity"):
+        assert f"focus={other}" in panel.text  # switch to another vendor
+    overview = reader.get("/clouds/panel")
+    assert "focus=rubrik" in overview.text  # the vendor name and the expand control lead there
+
+
+def test_scope_presets_choose_page_types(reader):
+    assert "4 pages" in reader.get("/clouds/panel", params={"scope": "products"}).text
+    assert "6 pages" in reader.get("/clouds/panel", params={"scope": "all"}).text
+
+
+def test_product_names_can_be_shown_by_readers(reader, app):
+    with db(app) as s:
+        doc_id = s.scalar(select(DocTokens.document_id).limit(1))
+        for tokens in s.scalars(select(DocTokens)):
+            tokens.segments += "\n^Veeam_Data_Platform"
+            tokens.clean_hash += "x"
+        s.commit()
+    assert "Veeam Data Platform" not in reader.get("/clouds/panel").text
+    assert "Veeam Data Platform" in reader.get("/clouds/panel", params={"names": 1}).text
 
 
 def test_adding_a_synonym_requests_a_new_analysis(client, app):
@@ -274,7 +353,7 @@ def test_summary_page_has_a_table_per_vendor(client):
     panel = client.get("/summary/panel")
     for name in ("Veeam", "Cohesity", "Rubrik"):
         assert name in panel.text
-    assert "blog posts" in panel.text.lower() and "Most distinctive" in panel.text
+    assert "blog posts" in panel.text.lower() and "Sets Veeam apart" in panel.text and "Most used terms" in panel.text
 
 
 def test_summary_csv_and_xlsx_exports(client):

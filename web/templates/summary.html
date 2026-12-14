@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Summary · Messaging clouds{% endblock %}
 {% block main %}
-<div class="workspace">
-  <aside class="rail">{% include "_filters.html" %}</aside>
-  <section id="panel" class="stage" hx-get="/summary/panel?{{ qs }}" hx-trigger="load">
-    <p class="waiting">Loading the summary…</p>
-  </section>
+<div class="page-head">
+  <h1>Summary by vendor</h1>
+  {% include "_facts.html" %}
 </div>
+{% set show_view = false %}
+{% include "_toolbar.html" %}
+<section id="panel" class="stage" hx-get="/summary/panel?{{ qs }}" hx-trigger="load">
+  <p class="waiting">Loading the summary…</p>
+</section>
 {% endblock %}

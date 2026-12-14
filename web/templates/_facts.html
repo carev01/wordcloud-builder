@@ -1,0 +1,5 @@
+<p class="facts-line">
+  {% if facts.documents %}{{ facts.documents|thousands }} pages from {{ vendors|length }} vendors.{% endif %}
+  Blog posts and press releases from {{ facts.window[0].strftime("%-d %b %Y") }} to {{ facts.window[1].strftime("%-d %b %Y") }}.
+  {% if facts.collected %}Collected {{ facts.collected.strftime("%-d %b %Y") }}.{% endif %}
+</p>

@@ -1,7 +1,9 @@
 # Backlog
 
 Follow-up work requested on 2026-12-14, after Phase 5, with the answers given the same day.
-Nothing here is started.
+
+Status on 2026-12-14: items 1 to 3 are built and deployed (see "What was done" under each);
+item 4 (Commvault) is collected by run 10; the role split (real access control) is still open.
 
 ## 1. Usability and design pass on the web UI
 
@@ -21,6 +23,23 @@ and merge terms, manual include/exclude, scrape again) are admin tools and shoul
 executive's way; the Pages screen as built is an operator's inventory and probably needs an
 executive-facing form or should move to the admin side.
 
+What was done:
+
+- **Reader view and admin mode.** By default the app shows three screens (Word clouds, Summary,
+  Pages) with no operations. `/admin` switches admin mode on (a cookie): the Runs screen, the
+  stopword layers, hide and merge on a term, and manual include, exclude and "scrape again" on a
+  page appear. Readers get a 403 on those actions. **This is a switch, not security**: anyone who
+  knows the address can enter admin mode. Real roles are still to be designed.
+- **Fewer controls.** One row of presets replaces the thirteen page-type checkboxes (Everything,
+  Products and solutions, Blog, Press releases, Customer stories, Guides and resources, Events and
+  campaigns). One checkbox shows product and company names. Everything else is under "More options".
+- **Plain wording.** The heading says what the screen is and how fresh the data is; settings are
+  described in a sentence; machinery words (layers, mixed view, weights) are gone from reader screens.
+- **Pages for readers** lists only the pages that are counted, by title, with search.
+- **Summary** leads with what sets each vendor apart, then the most used terms; pages by type is folded away.
+
+Still open: real access control (roles); a usability check with the actual readers.
+
 ## 2. Word details in a side drawer
 
 Request: "Clicking a word in the cloud opens the list of url that include it in a tiny box in the
@@ -29,6 +48,12 @@ menu to the left. This is definitely not optimal."
 Decision (answered): **a wide drawer on the right**, sliding over the right side of the screen with
 room for the page list; the clouds stay visible; it closes with Escape or a click outside.
 
+What was done: selecting a word in a cloud or a term in any table opens a drawer on the right,
+about a third of the screen. It compares the term across all vendors (pages using it, rate, a bar),
+then lists for each vendor the pages that use it most, by title, linking to the live page. Admin
+mode adds hide and merge. Escape, the Close button or a click outside closes it. A link can open it
+directly: `/clouds?vendor=rubrik&term=zero%20trust`.
+
 ## 3. One vendor's cloud on its own
 
 Request: "It should be possible to click a vendor name or some 'expand' button to see its word
@@ -36,6 +61,11 @@ cloud by itself, so that it can consume more space in the screen and be easier t
 
 No open question. Vendor name and an expand control both open the single-cloud view; the same
 filters apply; easy way back to the side-by-side view.
+
+What was done: the vendor's name and an "Enlarge" control open that vendor alone
+(`/clouds?focus=veeam`): one large cloud, with the terms it says most and the terms that set it
+apart beside it, PNG and SVG downloads, and tabs to switch vendor or go back to all. The filters
+keep applying.
 
 ## 4. Add Commvault
 

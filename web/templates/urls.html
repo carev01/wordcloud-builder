@@ -1,25 +1,28 @@
 {% extends "base.html" %}
 {% block title %}Pages · Messaging clouds{% endblock %}
 {% block main %}
-<div class="workspace">
-  <aside class="rail">
-    <form class="filters" hx-get="/urls" hx-target="#urls" hx-trigger="change, keyup changed delay:400ms from:input[name=q]" hx-push-url="true">
-      <h2>Find pages</h2>
-      <label class="stacked">Address contains <input type="search" name="q" value="{{ filters.q }}" placeholder="for example /blog/"></label>
-      <label class="stacked">Vendor
-        <select name="vendor"><option value="">All</option>{% for slug in vendors %}<option value="{{ slug }}" {% if filters.vendor == slug %}selected{% endif %}>{{ slug|capitalize }}</option>{% endfor %}</select></label>
-      <label class="stacked">Page type
-        <select name="page_type"><option value="">All</option>{% for t in types %}<option {% if filters.page_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
-      <label class="stacked">Decision
-        <select name="decision"><option value="">Included and excluded</option><option value="include" {% if filters.decision == "include" %}selected{% endif %}>Included</option><option value="exclude" {% if filters.decision == "exclude" %}selected{% endif %}>Excluded</option></select></label>
-      <label class="stacked">Reason for exclusion
-        <select name="reason"><option value="">Any</option>{% for r in reasons %}<option {% if filters.reason == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
-      <label class="stacked">On the site
-        <select name="on_site"><option value="">Either</option><option value="present" {% if filters.on_site == "present" %}selected{% endif %}>Still listed</option><option value="removed" {% if filters.on_site == "removed" %}selected{% endif %}>No longer on the site</option></select></label>
-      <label class="stacked">Stored page
-        <select name="has_document"><option value="">Either</option><option value="yes" {% if filters.has_document == "yes" %}selected{% endif %}>Has one</option><option value="no" {% if filters.has_document == "no" %}selected{% endif %}>Has none</option></select></label>
-    </form>
-  </aside>
-  <section id="urls" class="stage">{% include "_urls_table.html" %}</section>
+<div class="page-head">
+  <h1>{% if admin %}Page inventory{% else %}Pages behind the clouds{% endif %}</h1>
+  <p class="facts-line">{% if admin %}Every address found on the sites, with the decision taken for it.{% else %}Every page that is counted. Open one to read the text taken from it.{% endif %}</p>
 </div>
+<form class="toolbar" hx-get="/urls" hx-target="#urls" hx-trigger="change, keyup changed delay:400ms from:input[name=q]" hx-push-url="true" aria-label="Find pages">
+  <div class="toolbar-row">
+    <label class="field grow">Search <input type="search" name="q" value="{{ filters.q }}" placeholder="title or address"></label>
+    <label class="field">Vendor
+      <select name="vendor"><option value="">All</option>{% for slug in vendors %}<option value="{{ slug }}" {% if filters.vendor == slug %}selected{% endif %}>{{ slug|capitalize }}</option>{% endfor %}</select></label>
+    <label class="field">Page type
+      <select name="page_type"><option value="">All</option>{% for t in types %}<option {% if filters.page_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+    {% if admin %}
+    <label class="field">Decision
+      <select name="decision"><option value="">Either</option><option value="include" {% if filters.decision == "include" %}selected{% endif %}>Included</option><option value="exclude" {% if filters.decision == "exclude" %}selected{% endif %}>Excluded</option></select></label>
+    <label class="field">Reason
+      <select name="reason"><option value="">Any</option>{% for r in reasons %}<option {% if filters.reason == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+    <label class="field">On the site
+      <select name="on_site"><option value="">Either</option><option value="present" {% if filters.on_site == "present" %}selected{% endif %}>Still listed</option><option value="removed" {% if filters.on_site == "removed" %}selected{% endif %}>No longer on the site</option></select></label>
+    <label class="field">Stored
+      <select name="has_document"><option value="">Either</option><option value="yes" {% if filters.has_document == "yes" %}selected{% endif %}>Has a stored page</option><option value="no" {% if filters.has_document == "no" %}selected{% endif %}>Has none</option></select></label>
+    {% endif %}
+  </div>
+</form>
+<section id="urls" class="stage">{% include "_urls_table.html" %}</section>
 {% endblock %}

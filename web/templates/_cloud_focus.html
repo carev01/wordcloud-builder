@@ -1,0 +1,31 @@
+<nav class="vendor-tabs" aria-label="Vendors">
+  <a href="/clouds?{{ qs }}">All vendors</a>
+  {% for other in clouds %}
+  <a href="/clouds?{{ qs }}&focus={{ other.slug }}" {% if other.slug == cloud.slug %}aria-current="page"{% endif %}><span class="dot" style="background: {{ vendor_colours.get(other.slug, '#5c6b7e') }}"></span>{{ other.name }}</a>
+  {% endfor %}
+</nav>
+<div class="focus" data-vendor="{{ cloud.slug }}">
+  <figure class="cloud big">
+    <figcaption>
+      <span class="vendor"><span class="dot" style="background: {{ vendor_colours.get(cloud.slug, '#5c6b7e') }}"></span>{{ cloud.name }}</span>
+      <span class="meta">{{ cloud.documents|thousands }} pages. {{ query.plain() }}.</span>
+      <span class="downloads">
+        <a href="/clouds/{{ cloud.slug }}.png?{{ qs }}&download=1">PNG</a>
+        <a href="/clouds/{{ cloud.slug }}.svg?{{ qs }}&download=1">SVG</a>
+      </span>
+    </figcaption>
+    <div class="paper">{{ svg|safe }}</div>
+  </figure>
+  <aside class="focus-side">
+    <h2>Says it most</h2>
+    <ol class="ranked">
+      {% for t in cloud.terms[:15] %}<li><button class="link" data-term="{{ t.term }}">{{ t.term }}</button> <span class="count">{{ t.pages|thousands }} pages</span></li>{% endfor %}
+    </ol>
+    <h2>Sets {{ cloud.name }} apart</h2>
+    <p class="hint">Said much more than by the other vendors.</p>
+    <ol class="ranked">
+      {% for term, score in distinctive %}<li><button class="link" data-term="{{ term }}">{{ term }}</button></li>{% endfor %}
+    </ol>
+  </aside>
+</div>
+{% include "_legend.html" %}

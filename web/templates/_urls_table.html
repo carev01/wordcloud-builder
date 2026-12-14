@@ -1,5 +1,5 @@
 <div class="stage-head">
-  <p class="settings">{{ total|thousands }} pages match.</p>
+  <p class="settings">{{ total|thousands }} pages{% if admin %} match{% endif %}.</p>
   <p class="pager">
     {% if p > 1 %}<a class="button quiet" hx-get="/urls?{{ base }}&p={{ p - 1 }}" hx-target="#urls" href="/urls?{{ base }}&p={{ p - 1 }}">Previous</a>{% endif %}
     Page {{ p }} of {{ pages|thousands }}
@@ -7,19 +7,23 @@
   </p>
 </div>
 {% if not rows %}
-<p class="waiting">No page matches these filters. Clear one of them, or run a discovery on the Runs screen if the inventory is empty.</p>
+<p class="waiting">No page matches. Clear the search or choose another vendor or page type.</p>
 {% else %}
 <table class="data urls">
-  <thead><tr><th>Page</th><th>Vendor</th><th>Type</th><th>Decision</th><th>Published</th><th>Stored</th></tr></thead>
+  <thead><tr><th>Page</th><th>Vendor</th><th>Type</th>{% if admin %}<th>Decision</th>{% endif %}<th>Published</th>{% if admin %}<th>Stored</th>{% endif %}</tr></thead>
   <tbody>
-  {% for url, slug, has_doc in rows %}
+  {% for url, slug, has_doc, title in rows %}
+    {% set path = url.url.split("://")[1].split("/", 1)[1] if "/" in url.url.split("://")[1] else "/" %}
     <tr>
-      <td class="address"><a href="/urls/{{ url.id }}">{{ url.url.split("://")[1].split("/", 1)[1] if "/" in url.url.split("://")[1] else "/" }}</a></td>
-      <td><span class="dot" style="background: {{ vendor_colours.get(slug, '#5c6b7e') }}"></span>{{ slug|capitalize }}</td>
+      <td class="address">
+        {% if admin %}<a href="/urls/{{ url.id }}">{{ path }}</a>
+        {% else %}<a href="/urls/{{ url.id }}">{{ (title or path).split(" | ")[0] }}</a><span class="sub">{{ path }}</span>{% endif %}
+      </td>
+      <td class="nowrap"><span class="dot" style="background: {{ vendor_colours.get(slug, '#5c6b7e') }}"></span>{{ slug|capitalize }}</td>
       <td>{{ url.page_type or "other" }}</td>
-      <td>{% if url.decision == "include" %}included{% else %}excluded: {{ url.exclude_reason or "unknown" }}{% endif %}{% if url.manual_override %} <span class="count">(by hand)</span>{% endif %}{% if url.removed_at %} <span class="count">no longer on the site since {{ url.removed_at.strftime("%-d %b %Y") }}</span>{% endif %}</td>
-      <td>{{ url.published_at.strftime("%-d %b %Y") if url.published_at else "" }}</td>
-      <td>{{ "yes" if has_doc else "" }}</td>
+      {% if admin %}<td>{% if url.decision == "include" %}included{% else %}excluded: {{ url.exclude_reason or "unknown" }}{% endif %}{% if url.manual_override %} <span class="count">(by hand)</span>{% endif %}{% if url.removed_at %} <span class="count">no longer on the site since {{ url.removed_at.strftime("%-d %b %Y") }}</span>{% endif %}</td>{% endif %}
+      <td class="nowrap">{{ url.published_at.strftime("%-d %b %Y") if url.published_at else "" }}</td>
+      {% if admin %}<td>{{ "yes" if has_doc else "" }}</td>{% endif %}
     </tr>
   {% endfor %}
   </tbody>

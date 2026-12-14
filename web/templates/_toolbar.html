@@ -1,0 +1,44 @@
+<form id="filters" class="toolbar" hx-get="{{ panel_url }}" hx-target="#panel" hx-trigger="change, settings-changed from:body" aria-label="What to show">
+  {% if focus is defined %}<input type="hidden" name="focus" value="{{ focus }}">{% endif %}
+  <fieldset class="segmented">
+    <legend>Pages</legend>
+    {% for key, (label, _types) in scopes.items() %}
+    <label><input type="radio" name="scope" value="{{ key }}" {% if query.scope == key %}checked{% endif %}><span>{{ label }}</span></label>
+    {% endfor %}
+    <label class="custom"><input type="radio" name="scope" value="custom" id="scope-custom" {% if query.scope == "custom" %}checked{% endif %}><span>Custom</span></label>
+  </fieldset>
+  <div class="toolbar-row">
+    {% if show_view %}
+    <label class="field">Show
+      <select name="view">{% for name in views %}<option value="{{ name }}" {% if query.view == name %}selected{% endif %}>{{ view_labels[name] }}</option>{% endfor %}</select>
+    </label>
+    {% endif %}
+    <label class="check"><input type="checkbox" name="names" value="1" {% if "brands" not in query.layers %}checked{% endif %}> Product and company names</label>
+    <details class="more">
+      <summary>More options</summary>
+      <div class="more-body">
+        {% if show_view %}
+        <label class="field">Terms per cloud
+          <select name="top">{% for n in (40, 60, 80, 120, 160) %}<option value="{{ n }}" {% if query.top == n %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+        </label>
+        {% endif %}
+        <label class="check"><input type="checkbox" name="history" value="1" {% if query.press_history %}checked{% endif %}> Press releases of every year, not only the last 6 months</label>
+        <fieldset class="types">
+          <legend>Page types, one by one</legend>
+          {% for name, count in page_types %}
+          <label class="check"><input type="checkbox" name="type" value="{{ name }}" {% if query.page_types is none or name in query.page_types %}checked{% endif %}> {{ name }} <span class="count">{{ count|thousands }}</span></label>
+          {% endfor %}
+        </fieldset>
+        {% if admin %}
+        <fieldset class="types">
+          <legend>Hide (admin)</legend>
+          <input type="hidden" name="layers_set" value="1">
+          {% for name in layers %}
+          <label class="check"><input type="checkbox" name="layer" value="{{ name }}" {% if name in query.layers %}checked{% endif %}> {{ layer_labels[name] }}</label>
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+      </div>
+    </details>
+  </div>
+</form>

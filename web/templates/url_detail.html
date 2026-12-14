@@ -6,7 +6,7 @@
   <h1>{{ (document.title if document else None) or url.url }}</h1>
   <p class="address"><a href="{{ url.url }}" target="_blank" rel="noopener">{{ url.url }}</a></p>
   {% if url.removed_at %}<p class="note warn" role="status">This page is no longer listed on the site (since {{ url.removed_at.strftime("%-d %b %Y") }}). Its text is kept but not counted.</p>{% endif %}
-  {% include "_url_actions.html" %}
+  {% if admin %}{% include "_url_actions.html" %}{% endif %}
   <dl class="facts">
     <div><dt>Vendor</dt><dd>{{ vendor.name }}</dd></div>
     <div><dt>Page type</dt><dd>{{ url.page_type or "other" }}</dd></div>
@@ -19,18 +19,18 @@
     {% endif %}
     {% if url.canonical_url %}<div><dt>Canonical address</dt><dd>{{ url.canonical_url }}</dd></div>{% endif %}
   </dl>
-  {% if jobs %}
+  {% if jobs and admin %}
   <h2>Scrape history</h2>
   <table class="data compact">
     <thead><tr><th>Run</th><th>Result</th><th class="num">Attempts</th><th>Note</th><th>When</th></tr></thead>
     <tbody>{% for job, kind in jobs %}<tr><td>{{ job.run_id }} ({{ kind }})</td><td>{{ job.state }}</td><td class="num">{{ job.attempts }}</td><td>{{ job.last_error or "" }}</td><td>{{ job.updated_at|ago }}</td></tr>{% endfor %}</tbody>
   </table>
   {% endif %}
-  <h2>Text that is counted</h2>
+  <h2>Text taken from this page</h2>
   {% if document and document.clean_text %}
   <pre class="clean">{{ document.clean_text }}</pre>
   {% elif document %}
-  <p class="hint">This page is stored but has not been analyzed yet. Request an “Analyze” run on the Runs screen.</p>
+  <p class="hint">This page is stored but has not been analyzed yet.</p>
   <pre class="clean">{{ document.markdown }}</pre>
   {% else %}
   <p class="hint">No stored page. {% if url.decision == "include" %}It is scraped on the next run.{% else %}Excluded pages are not scraped.{% endif %}</p>

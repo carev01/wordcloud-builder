@@ -7,33 +7,63 @@
 <link rel="stylesheet" href="/static/app.css">
 <script src="/static/htmx.min.js" defer></script>
 </head>
-<body>
+<body {% if admin %}class="is-admin"{% endif %}>
 <header class="masthead">
   <a class="brand" href="/clouds">Messaging clouds</a>
   <nav aria-label="Screens">
     <a href="/clouds" {% if active == "clouds" %}aria-current="page"{% endif %}>Word clouds</a>
     <a href="/summary" {% if active == "summary" %}aria-current="page"{% endif %}>Summary</a>
     <a href="/urls" {% if active == "urls" %}aria-current="page"{% endif %}>Pages</a>
-    <a href="/runs" {% if active == "runs" %}aria-current="page"{% endif %}>Runs</a>
+    {% if admin %}<a href="/runs" {% if active == "runs" %}aria-current="page"{% endif %}>Runs</a>{% endif %}
   </nav>
+  {% if admin %}<p class="mode">Admin mode <a href="/admin/leave">Leave</a></p>{% endif %}
 </header>
 <main>
 {% block main %}{% endblock %}
 </main>
+<div id="drawer-backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Term details" hidden tabindex="-1">
+  <button type="button" class="close" id="drawer-close" aria-label="Close">Close</button>
+  <div id="term-panel"></div>
+</aside>
+{% if not admin %}<footer class="foot"><a href="/admin">Admin</a></footer>{% endif %}
 <script>
-// Clicking a word in a cloud, or a term in a table, opens its details beside the filters.
-document.addEventListener('click', function (event) {
-  var word = event.target.closest('.cloud svg text, [data-term]');
-  if (!word) return;
-  var holder = word.closest('[data-vendor]');
-  var panel = document.getElementById('term-panel');
-  if (!holder || !panel) return;
-  var term = word.dataset.term || word.textContent.trim();
-  var form = document.getElementById('filters');
-  var qs = form ? new URLSearchParams(new FormData(form)).toString() : '';
-  htmx.ajax('GET', '/terms/panel?vendor=' + encodeURIComponent(holder.dataset.vendor) + '&term=' + encodeURIComponent(term) + '&' + qs, {target: '#term-panel', swap: 'innerHTML'});
-  panel.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-});
+(function () {
+  var drawer = document.getElementById('drawer'), backdrop = document.getElementById('drawer-backdrop'), opener = null;
+  function close() {
+    drawer.hidden = true; backdrop.hidden = true; document.body.classList.remove('drawer-open');
+    if (opener && opener.focus) opener.focus();
+  }
+  function open(vendor, term, from) {
+    opener = from;
+    var form = document.getElementById('filters');
+    var qs = form ? new URLSearchParams(new FormData(form)).toString() : '';
+    document.getElementById('term-panel').innerHTML = '<p class="hint">Loading “' + term.replace(/[<>&]/g, '') + '”…</p>';
+    drawer.hidden = false; backdrop.hidden = false; document.body.classList.add('drawer-open');
+    htmx.ajax('GET', '/terms/panel?vendor=' + encodeURIComponent(vendor) + '&term=' + encodeURIComponent(term) + '&' + qs, {target: '#term-panel', swap: 'innerHTML'});
+    drawer.focus();
+  }
+  // A word in a cloud, or a term in a table, opens the drawer with its details.
+  document.addEventListener('click', function (event) {
+    var word = event.target.closest('.paper svg text, [data-term]');
+    if (word) {
+      var holder = word.closest('[data-vendor]');
+      if (holder) open(holder.dataset.vendor, word.dataset.term || word.textContent.trim(), word);
+      return;
+    }
+    if (event.target === backdrop || event.target.id === 'drawer-close') close();
+  });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !drawer.hidden) close(); });
+  // A link can open the drawer directly: /clouds?vendor=rubrik&term=zero%20trust
+  window.addEventListener('load', function () {
+    var params = new URLSearchParams(location.search);
+    if (params.get('term') && params.get('vendor')) open(params.get('vendor'), params.get('term'), null);
+  });
+  // Picking page types one by one switches the scope to "custom".
+  document.addEventListener('change', function (event) {
+    if (event.target.name === 'type') { var custom = document.getElementById('scope-custom'); if (custom) custom.checked = true; }
+  });
+})();
 </script>
 </body>
 </html>

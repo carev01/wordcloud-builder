@@ -28,7 +28,7 @@ uv run cwc status              # progress per vendor and recent events
 uv run cwc pause | resume | cancel | retry-failed
 uv run cwc analyze             # clean and tokenize what changed, then count terms
 uv run cwc terms --top 50      # top terms; see --types, --view, --show, --distinctive
-uv run cwc web                 # the web UI (http://localhost:8000)
+uv run cwc web                 # the web UI (http://localhost:8000); /admin switches admin mode on
 uv run cwc worker              # executes runs requested from the UI; run exactly one
 uv run pytest                  # offline tests
 ```
