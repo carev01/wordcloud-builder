@@ -1,0 +1,35 @@
+image:
+  repository: ghcr.io/carev01/wordcloud-builder
+  tag: latest
+  pullPolicy: Always
+
+imagePullSecrets: []   # e.g. [{ name: ghcr-creds }] if the package is private
+
+# Secret created outside the chart. Required key: POSTGRES_PASSWORD
+existingSecret: wordcloud-builder-secrets
+
+firecrawl:
+  # In-cluster service of the self-hosted Firecrawl (no ingress, no API key)
+  url: http://firecrawl-firecrawl-api.firecrawl.svc:3002
+
+# The collection: `cwc collect` = discovery, then scraping. One pod at a time, always:
+# the 1-request-per-2-seconds pacing per domain lives inside that process.
+collect:
+  schedule: "0 6 * * 1"      # Mondays 06:00 UTC, when not suspended
+  suspend: true              # start a run by hand: kubectl create job --from=cronjob/<release>-collect <name>
+  deadlineSeconds: 21600     # 6 h; the full first collection takes about 1 h 15 min
+  backoffLimit: 6            # pod restarts resume the same run
+  reportEverySeconds: 60
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { memory: 1Gi }
+
+postgres:
+  image: postgres:16-alpine
+  user: wordcloud
+  database: wordcloud
+  storageSize: 5Gi
+  storageClassName: ""        # "" = cluster default
+  resources:
+    requests: { cpu: 50m, memory: 128Mi }
+    limits: { memory: 1Gi }

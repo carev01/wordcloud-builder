@@ -1,0 +1,6 @@
+apiVersion: v2
+name: wordcloud-builder
+description: Word clouds of competitive marketing messaging (Veeam, Cohesity, Rubrik)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

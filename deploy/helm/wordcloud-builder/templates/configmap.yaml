@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-config
+  labels: {{- include "wcb.labels" . | nindent 4 }}
+data:
+  FIRECRAWL_URL: {{ .Values.firecrawl.url | quote }}

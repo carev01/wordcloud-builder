@@ -1,4 +1,4 @@
-"""Command line: init-db, discover, inventory, sample, scrape, status, pause, resume, cancel, retry-failed."""
+"""Command line: init-db, discover, inventory, sample, scrape, collect, status, pause, resume, cancel, retry-failed."""
 
 from __future__ import annotations
 
@@ -53,6 +53,12 @@ def discover(
     today: Annotated[Optional[str], typer.Option(help="Run date (YYYY-MM-DD) used for the 6-month window. Default: today.")] = None,
 ) -> None:
     """Read robots.txt and sitemaps, and store one include/exclude decision per URL."""
+    if not _discover(_vendors(vendor), today):
+        raise typer.Exit(1)
+
+
+def _discover(slugs: list[str], today: str | None) -> bool:
+    """Run discovery for these vendors and print the inventory. False when any site had an error."""
     settings = Settings.from_env()
     if not settings.firecrawl_url:
         typer.echo("FIRECRAWL_URL is not set", err=True)
@@ -61,7 +67,6 @@ def discover(
     if not client.healthy():
         typer.echo(f"Firecrawl does not answer at {settings.firecrawl_url}; nothing was requested", err=True)
         raise typer.Exit(1)
-    slugs = _vendors(vendor)
     failed = False
     with _session() as session:
         run = start_run(session, "discover", date.fromisoformat(today) if today else None, {"vendors": slugs})
@@ -88,8 +93,7 @@ def discover(
         finish_run(session, run, "failed" if failed else "done")
         session.commit()
         _print_inventory(session, slugs)
-    if failed:
-        raise typer.Exit(1)
+    return not failed
 
 
 def _print_inventory(session, slugs: list[str]) -> None:
@@ -137,6 +141,22 @@ def _latest_scrape_run(session, run_id: int | None = None) -> Run | None:
 
 def _last_event_kind(session, run_id: int) -> str | None:
     return session.scalar(select(RunEvent.kind).where(RunEvent.run_id == run_id).order_by(RunEvent.id.desc()).limit(1))
+
+
+def resumable_run(session) -> Run | None:
+    """The latest scrape run, if it should be picked up again without being asked.
+
+    That is a run that was interrupted or killed, or one that paused itself because Firecrawl was
+    down. A run paused by hand stays paused until `cwc resume`.
+    """
+    run = _latest_scrape_run(session)
+    if run is None:
+        return None
+    if run.status in ("running", "interrupted"):
+        return run
+    if run.status == "paused" and _last_event_kind(session, run.id) == "firecrawl_down":
+        return run
+    return None
 
 
 def _print_progress(session, run: Run) -> None:
@@ -196,15 +216,12 @@ def scrape(
 ) -> None:
     """Scrape the included URLs. Resumes the latest unfinished run if there is one."""
     with _session() as session:
-        run = None if new else _latest_scrape_run(session)
-        resumable = run is not None and (
-            run.status in ("running", "interrupted")
-            or (run.status == "paused" and _last_event_kind(session, run.id) == "firecrawl_down")
-        )
-        if run is not None and run.status == "paused" and not resumable and not new:
-            typer.echo(f"Run {run.id} was paused by hand. Use `cwc resume {run.id}`, or `cwc scrape --new`.", err=True)
+        run = None if new else resumable_run(session)
+        latest = _latest_scrape_run(session)
+        if run is None and not new and latest is not None and latest.status == "paused":
+            typer.echo(f"Run {latest.id} was paused by hand. Use `cwc resume {latest.id}`, or `cwc scrape --new`.", err=True)
             raise typer.Exit(1)
-        if resumable:
+        if run is not None:
             typer.echo(f"Resuming run {run.id} ({run.status})")
         else:
             slugs = _vendors(vendor)
@@ -216,6 +233,28 @@ def scrape(
             typer.echo(f"Run {run.id}: {created} URLs queued")
         run_id = run.id
     _run_scrape_command(run_id, report_every)
+
+
+@app.command()
+def collect(
+    vendor: VendorOption = None,
+    report_every: Annotated[float, typer.Option(help="Seconds between progress lines.")] = 60.0,
+) -> None:
+    """Discover, then scrape: the whole collection in one command (what the cluster job runs).
+
+    If a scrape run is unfinished, it is resumed and discovery is skipped, so a restarted pod carries
+    on where the last one stopped.
+    """
+    with _session() as session:
+        unfinished = resumable_run(session)
+        latest = _latest_scrape_run(session)
+        if unfinished is None and latest is not None and latest.status == "paused":
+            typer.echo(f"Run {latest.id} was paused by hand; nothing to do until `cwc resume {latest.id}`.")
+            raise typer.Exit(0)
+    if unfinished is None:
+        if not _discover(_vendors(vendor), None):
+            typer.echo("Discovery had errors (see above); scraping what the inventory has.", err=True)
+    scrape(vendor=vendor, limit=None, new=False, force=False, today=None, report_every=report_every)
 
 
 @app.command()
