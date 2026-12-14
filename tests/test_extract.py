@@ -43,6 +43,22 @@ def test_publish_date_per_site(site, name, expected, source):
     assert publish_date(page(site, name)) == (expected, source)
 
 
+def test_commvault_dates_come_from_the_structured_data():
+    """No publish meta tag, and the first dates in the text belong to other posts or the dateline."""
+    blog = ScrapeResult.from_response("x", load_response("commvault", "page-blog-1"))
+    press = ScrapeResult.from_response("x", load_response("commvault", "page-press-1"))
+    assert publish_date(blog, prefer="jsonld") == (date(2026, 12, 10), "jsonld")
+    assert publish_date(press, prefer="jsonld") == (date(2026, 3, 5), "jsonld")
+    assert publish_date(blog) is None  # the default order finds nothing usable at the top of the text
+
+
+def test_commvault_press_release_is_kept_with_its_real_date():
+    payload = load_response("commvault", "page-press-1")
+    result = ScrapeResult.from_response(payload["data"]["metadata"]["sourceURL"], payload)
+    outcome = validate(result, row(result, "press"), load_site("commvault"), WINDOW, lambda n: False)
+    assert outcome.keep and (outcome.published_at, outcome.date_source) == (date(2026, 3, 5), "jsonld")
+
+
 def test_good_blog_post_is_kept_with_its_facts():
     outcome = check("veeam", "page-blog-1", "blog")
     assert outcome.keep

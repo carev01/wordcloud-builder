@@ -127,6 +127,14 @@ def discover_site(session: Session, site: SiteConfig, client, run: Run) -> Disco
     if isinstance(robots, str):
         stats.errors.append(robots)
         return stats
+    asked = robots.crawl_delay()
+    if asked is not None and asked > site.min_seconds_per_request:
+        # We promised to honor robots.txt: stop here until the site's YAML is slowed down to match.
+        stats.errors.append(
+            f"{site.slug}: robots.txt asks for Crawl-delay: {asked:g} seconds, but the configured pace is one request every "
+            f"{site.min_seconds_per_request:g} seconds; set scrape.min_seconds_per_request to at least {asked:g}"
+        )
+        return stats
 
     window = (run.window_start, run.window_end)
     existing = {u.url_norm: u for u in session.scalars(select(Url).where(Url.vendor_id == vendor.id))}

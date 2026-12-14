@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 class Robots:
     def __init__(self, text: str = "") -> None:
         self.groups: dict[str, list[tuple[bool, str]]] = {}
+        self.delays: dict[str, float] = {}
         self.sitemaps: list[str] = []
         agents: list[str] = []
         in_rules = False
@@ -31,6 +32,13 @@ class Robots:
                 if value:
                     for agent in agents:
                         self.groups[agent].append((field == "allow", value))
+            elif field == "crawl-delay":
+                in_rules = True
+                try:
+                    for agent in agents:
+                        self.delays[agent] = float(value)
+                except ValueError:
+                    pass
             elif field == "sitemap":
                 self.sitemaps.append(value)
 
@@ -44,6 +52,10 @@ class Robots:
         anchored = rule.endswith("$")
         body = ".*".join(re.escape(part) for part in rule.rstrip("$").split("*"))
         return re.compile("^" + body + ("$" if anchored else ""))
+
+    def crawl_delay(self, agent: str = "*") -> float | None:
+        """Seconds the site asks crawlers to leave between requests, if it says."""
+        return self.delays.get(agent.lower(), self.delays.get("*"))
 
     def allows(self, url: str, agent: str = "*") -> bool:
         """The longest matching rule wins; Allow wins a tie; no match means allowed."""

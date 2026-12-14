@@ -164,3 +164,34 @@ rubrik:
   - Rubrik Envision
   - Rubrik Firefly
   - Rubrik Forward
+# Seeded on 2026-12-14 from the site's own page names, before the first collection.
+commvault:
+  - Commvault Systems
+  - Commvault Cloud
+  - Commvault Cloud Rewind
+  - Commvault Cloud Console
+  - Commvault Cloud Unity
+  - Commvault Complete
+  - Commvault Complete Data Protection
+  - Commvault Backup & Recovery
+  - Commvault HyperScale X
+  - Commvault HyperScale
+  - Commvault Command Center
+  - Commvault Recovery Studio
+  - Commvault Cleanroom Recovery
+  - Commvault Air Gap Protect
+  - Commvault Threat Scan
+  - Commvault Threatwise
+  - Commvault Risk Analysis
+  - Commvault Auto Recovery
+  - Commvault Compliance
+  - Commvault Arlie
+  - Cleanroom Recovery
+  - Air Gap Protect
+  - Cloud Rewind
+  - HyperScale X
+  - Metallic AI
+  - Clumio Backtrack
+  - Clumio Cloud Recover
+  - Clumio Cloud Resilience
+  - Satori Cyber

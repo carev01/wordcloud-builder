@@ -32,6 +32,14 @@ def test_rubrik_allows_cxo_and_blocks_api():
     assert robots.sitemaps[0] == "https://www.rubrik.com/sitemap.xml"
 
 
+def test_crawl_delay_is_read_for_the_matching_group():
+    robots = Robots((FIX / "commvault" / "robots.txt").read_text())
+    assert robots.crawl_delay() == 5
+    assert robots.allows("https://www.commvault.com/blogs/some-post")
+    assert not robots.allows("https://www.commvault.com/files/paper.pdf")
+    assert Robots((FIX / "veeam" / "robots.txt").read_text()).crawl_delay() is None
+
+
 def test_text_that_is_not_a_robots_file_is_rejected():
     assert not Robots.looks_like_robots("<html><title>Access Denied</title></html>")
     assert Robots.looks_like_robots("User-agent: *\nDisallow:\n")

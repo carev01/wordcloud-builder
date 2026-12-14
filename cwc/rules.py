@@ -53,6 +53,7 @@ class SiteRules:
         self.blog_date_source = blog.get("date_source")
         self._path_date = re.compile(blog["path_date"]) if blog.get("path_date") else None
         self._dates = dict(spec.get("dates") or {})
+        self.default_page_type = spec.get("default_page_type", "other")
 
     def date_preference(self, page_type: str | None) -> str | None:
         """How the publish date of this page type is read ("meta" or "visible"); None when it has none."""
@@ -96,7 +97,7 @@ class SiteRules:
         if robots is not None and not robots.allows(url):
             return Decision("exclude", "robots", lang_guess="en")
 
-        page_type, type_exclusion = "other", None
+        page_type, type_exclusion = self.default_page_type, None
         for pattern, name, exclusion in self._page_types:
             if pattern.search(target):
                 page_type, type_exclusion = name, exclusion

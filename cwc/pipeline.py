@@ -74,7 +74,8 @@ def process_documents(
             # dates for pages collected before their type was dated (press releases): read from the stored page
             url = session.get(Url, url_id)
             if url.published_at is None:
-                stored = ScrapeResult(url=url.url, ok=True, markdown=document.markdown or "", metadata=document.meta_json or {})
+                html = zlib.decompress(document.raw_html).decode("utf-8", "replace") if prefer == "jsonld" and document.raw_html else ""
+                stored = ScrapeResult(url=url.url, ok=True, markdown=document.markdown or "", raw_html=html, metadata=document.meta_json or {})
                 if found := publish_date(stored, prefer):
                     url.published_at, url.date_source = found
                     stats.dated += 1

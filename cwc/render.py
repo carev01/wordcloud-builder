@@ -20,7 +20,7 @@ RAMP = ["#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#184f
 PAPER = "#fcfcfb"
 INK = "#16202e"
 MUTED = "#5c6b7e"
-VENDOR_COLOURS = {"veeam": "#2F855A", "cohesity": "#C05621", "rubrik": "#2B6CB0"}  # identity only, always with a label
+VENDOR_COLOURS = {"veeam": "#2F855A", "cohesity": "#C05621", "rubrik": "#2B6CB0", "commvault": "#A0328C"}  # identity only, always with a label
 
 
 def _font() -> str:

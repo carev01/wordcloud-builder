@@ -43,6 +43,16 @@ def publish_date(result: ScrapeResult, prefer: str = "meta") -> tuple[date, str]
 
     Modification dates (article:modified_time, "Last updated") are never used.
     """
+    if prefer == "jsonld":
+        # schema.org structured data, then the page's own <time> element (Commvault has no meta tag,
+        # and the first dates in its text belong to related posts)
+        for pattern in (r'"datePublished"\s*:\s*"([^"]+)"', r'<time[^>]*\bdatetime="([^"]+)"'):
+            if m := re.search(pattern, result.raw_html):
+                try:
+                    return datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).date(), "jsonld"
+                except ValueError:
+                    continue
+        return None
     if prefer != "visible":
         for key in ("article:published_time", "publishedTime"):
             value = result.metadata.get(key)

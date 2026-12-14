@@ -48,3 +48,13 @@ rubrik:
   - agent cloud
   - cloud vault
   - forward
+commvault:
+  - commvault
+  - metallic
+  - clumio
+  - appranix
+  - hyperscale
+  - arlie
+  - threatwise
+  - satori
+  - cvlt

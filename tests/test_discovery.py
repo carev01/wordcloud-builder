@@ -90,6 +90,27 @@ def test_veeam_follows_only_post_sitemaps_from_the_blog_index(session):
     assert session.scalar(select(func.count()).select_from(Url).where(Url.exclude_reason == "kb")) == 1377  # 1,376 articles and the KB index page
 
 
+def test_commvault_follows_only_the_us_english_sitemaps(session):
+    client = ReplayFirecrawl()
+    _, stats = run_discovery(session, "commvault", client)
+    fetched = client.requested[2:]
+    assert client.requested[:2] == ["https://www.commvault.com/robots.txt", "https://www.commvault.com/wp-sitemap.xml"]
+    assert len(fetched) == 21 and not any("cvlt-person" in u or "-fr-fr-" in u or "-en-gb-" in u for u in fetched)
+    assert stats.errors == []
+    included = session.scalars(select(Url.url).where(Url.decision == "include")).all()
+    assert 2000 < len(included) < 3400
+    assert not any("/bios/" in u or "/en-gb/" in u or "/fr-fr/" in u or "/legal/" in u or "/trials/" in u for u in included)
+    blog = session.scalar(select(func.count()).select_from(Url).where(Url.decision == "include", Url.page_type == "blog"))
+    assert 100 <= blog <= 171  # 171 posts were modified inside the window
+
+
+def test_site_asking_for_a_slower_pace_than_configured_is_reported(session):
+    slow = ScrapeResult(url="https://www.cohesity.com/robots.txt", ok=True, status=200, raw_html="User-agent: *\nCrawl-delay: 30\nDisallow: /wp-admin/\n")
+    _, stats = run_discovery(session, "cohesity", ReplayFirecrawl({"https://www.cohesity.com/robots.txt": slow}))
+    assert any("Crawl-delay" in e and "30" in e for e in stats.errors)
+    assert session.scalar(select(func.count()).select_from(Url)) == 0  # nothing is requested faster than asked
+
+
 def test_second_run_adds_nothing_and_updates_last_seen(session):
     first, _ = run_discovery(session, "cohesity")
     second, stats = run_discovery(session, "cohesity")

@@ -1,0 +1,15 @@
+{
+ "success": true,
+ "data": {
+  "rawHtml": "User-Agent: *\r\nContent-Signal: ai-train=yes, search=yes, ai-input=yes\r\nCrawl-delay: 5\r\nAllow: /\r\nDisallow: /~\r\nDisallow: /*.pdf$\r\nDisallow: /wp-admin/\r\n\r\n# Chinese Search Engines\r\n\r\n# Block Baidu (China's largest search engine)\r\nUser-agent: Baiduspider\r\nDisallow: /\r\n\r\n# Block Sogou (Sohu's search engine)\r\nUser-agent: Sogou web spider\r\nDisallow: /\r\nUser-agent: Sogou spider\r\nDisallow: /\r\n\r\n# Block Youdao (NetEase search)\r\nUser-agent: YoudaoBot\r\nDisallow: /\r\n\r\n# Block Shenma Search (Alibaba's mobile search)\r\nUser-agent: YisouSpider\r\nDisallow: /\r\n\r\n# Block 360 Search (Qihoo 360)\r\nUser-agent: 360Spider\r\nDisallow: /\r\n\r\n# Block Toutiao/ByteDance Search\r\nUser-agent: Bytespider\r\nDisallow: /\r\n\r\nSitemap: https://www.commvault.com/wp-sitemap.xml\r\n",
+  "metadata": {
+   "scrapeId": "01a276c3-2a6c-74e8-91ce-93d47216ee7e",
+   "sourceURL": "https://www.commvault.com/robots.txt",
+   "url": "https://www.commvault.com/robots.txt",
+   "statusCode": 200,
+   "contentType": "text/plain",
+   "proxyUsed": "basic",
+   "concurrencyLimited": false
+  }
+ }
+}

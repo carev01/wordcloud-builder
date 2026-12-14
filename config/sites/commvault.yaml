@@ -1,0 +1,78 @@
+# Rules for www.commvault.com. Probed on 2026-12-14 (docs/commvault.md).
+name: Commvault
+slug: commvault
+base_url: https://www.commvault.com
+allowed_hosts: [www.commvault.com]
+
+scrape:
+  options: {fastMode: true, headers: {Accept-Language: "en-US,en;q=0.9"}}
+  # robots.txt asks for "Crawl-delay: 5": one request every 5 seconds, one at a time
+  min_seconds_per_request: 5
+  parallel: 1
+
+# A stored page is fetched again when the sitemap shows a change, or after this many days anyway.
+refresh:
+  default_days: 30
+  by_type: {press: 180, blog: 90, customer: 90}
+
+sitemaps:
+  # WordPress index with one sitemap per content type and per locale. Only the US-English ones
+  # are followed ("wp-sitemap-posts-..."); locale ones are "wp-sitemap-fr-fr-posts-...".
+  # Staff biographies (cvlt-person) are not followed.
+  - url: https://www.commvault.com/wp-sitemap.xml
+    follow: '/wp-sitemap-posts-(?!cvlt-person-)[a-z-]+-\d+\.xml$'
+
+language:
+  # locale folders, including regional English editions that repeat the US pages
+  prefixes: [fr-fr, de-de, it-it, pt-br, es-es, en-au, en-ca, en-gb, en-in, en-sa, en-ae]
+  # translated pages that sit at the root of the US site
+  patterns: ['^/(de|fr)-[a-z0-9-]+$', '^/(plataforma|integrationen|imballaggio|convenzione-|hyperscale-x-validierte|la-business-continuity)']
+
+exclude:
+  - {reason: legal, pattern: '^/(legal|ip)(/|$)'}
+  - {reason: legal, pattern: '^/(cookie-notice|end-user-license-agreement|list-of-sub-processors|government-access-policy|gender-pay-gap|privacy[a-z-]*|commvault-software-terms-conditions|brand-guidelines)$'}
+  - {reason: legal, pattern: '(terms|legal-notices|privacy|modern-slavery|sub-processors)'}
+  - {reason: careers, pattern: '^/careers(/|$)'}
+  - {reason: people, pattern: '^/bios(/|$)'}
+  - {reason: login_or_form, pattern: '^/(contact-us|demo|free-trial|get-ready|become-a-partner)$'}
+  - {reason: login_or_form, pattern: '^/trials(/|$)'}
+  - {reason: login_or_form, pattern: '(request-(a-)?demo|request-an-account|solicitar-una-demostracion|-registration$|/questions$)'}
+  - {reason: login_or_form, pattern: '^/(sales|search)$'}
+  - {reason: support_or_docs, pattern: '^/(support|soporte|supporto|training|training-videos|training-and-education)(/|$)'}
+  - {reason: listing, pattern: '^/(newsroom|pressroom|podcasts|webinars|webinars-and-events)/?$'}
+  # error pages, drafts and test pages that the site lists in its sitemap
+  - {reason: utility, pattern: '(something-went-wrong|si-e-verificato-un-errore|un-probleme-est-survenu|support-portal-unavailable|do-not-delete)'}
+  - {reason: utility, pattern: '^/(prod|new-home|new-customers|new-aws-12-20|questionit|video-assets|nuovi-blocchi)$'}
+  - {reason: listing, pattern: '^/(blogs|events|glossary|glossary-library|learn|analyst-reports|capabilities-a-to-z|interactive-demos|customers|integrations|gc)/?$'}
+  - {reason: listing, pattern: '^/(resources|news|explore|capabilities|workloads|solutions|use-cases|supported-technologies|document)/?$'}
+  - {reason: listing, pattern: '^/resources/[a-z-]+/?$'}
+  - {reason: utility, pattern: '^/(home|home-crr|local|local-2|community|commvault-user-hub)$'}
+  - {reason: file, pattern: '\.(pdf|docx?|zip|xlsx?)$'}
+
+page_types:
+  - {type: blog, pattern: '^/blogs/[^/]+/?$'}
+  - {type: press, pattern: '^/news/[^/]+/?$'}
+  - {type: customer, pattern: '^/resources/case-stud(y|ies)/'}
+  - {type: event, pattern: '^/(resources/(events|webinars)|events|shift-virtual|webinars)/'}
+  - {type: event, pattern: '^/(shift|shift-[a-z0-9-]+|virtual-connections[a-z-]*|vault-talks|cxo-exchange|rsa-\d+|aws-reinvent-\d+|hpe-discover-[a-z0-9-]+|gartner-it-symposium-\d+)(/|$)'}
+  - {type: competitive, pattern: '-vs-'}
+  - {type: educational, pattern: '^/(explore|glossary|learn)/'}
+  - {type: resource, pattern: '^/(resources|document)/'}
+  - {type: campaign, pattern: '^/(gc|minimum-viability|becoming-cyber-ready)(/|$)'}
+  - {type: product, pattern: '^/(capabilities|workloads|products|platform|platform-services|cloud-rewind)(/|$)'}
+  - {type: solution, pattern: '^/(solutions|use-cases|who-we-serve)(/|$)'}
+  - {type: partner, pattern: '^/(partners|integrations|supported-technologies|[a-z-]*-partners|why-partner-with-commvault)(/|$)'}
+  - {type: company, pattern: '^/(about-us|awards-and-accolades|impact-awards|commvault-user-group)(/|$)'}
+
+# Commvault keeps most product and capability pages at the root of the site (/cleanroom-recovery,
+# /air-gap-protect), so a page no rule recognizes is a product page far more often than not.
+default_page_type: product
+
+# Blog posts and press releases carry their publish date in the page's structured data.
+dates:
+  blog: jsonld
+  press: jsonld
+
+blog:
+  page_type: blog
+  date_source: jsonld

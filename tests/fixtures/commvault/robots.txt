@@ -1,0 +1,37 @@
+User-Agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Crawl-delay: 5
+Allow: /
+Disallow: /~
+Disallow: /*.pdf$
+Disallow: /wp-admin/
+
+# Chinese Search Engines
+
+# Block Baidu (China's largest search engine)
+User-agent: Baiduspider
+Disallow: /
+
+# Block Sogou (Sohu's search engine)
+User-agent: Sogou web spider
+Disallow: /
+User-agent: Sogou spider
+Disallow: /
+
+# Block Youdao (NetEase search)
+User-agent: YoudaoBot
+Disallow: /
+
+# Block Shenma Search (Alibaba's mobile search)
+User-agent: YisouSpider
+Disallow: /
+
+# Block 360 Search (Qihoo 360)
+User-agent: 360Spider
+Disallow: /
+
+# Block Toutiao/ByteDance Search
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://www.commvault.com/wp-sitemap.xml
