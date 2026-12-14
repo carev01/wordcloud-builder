@@ -49,6 +49,11 @@ def app(tmp_path):
                            decision="exclude", exclude_reason="kb", first_seen_run=run.id, last_seen_run=run.id)
             s.add(excluded)
         s.commit()
+    # Term rows are cached per (database, analysis id). A shared test database is reset between
+    # tests and reuses ids, so the cache must not survive a test.
+    from cwc import views
+
+    views._rows_cached.cache_clear()
     return create_app(url, count_in_background=False)
 
 
