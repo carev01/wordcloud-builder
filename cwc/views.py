@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from cwc.analysis import (
     LAYERS, AnalysisConfig, Stoplists, TermRow, corpus_fingerprint, distinctive, drop_subsumed, load_stoplists,
-    mixed_view, run_analysis, slice_terms, stored_rows,
+    mixed_view, pairings, run_analysis, slice_terms, stored_rows,
 )
 from cwc.models import Analysis, DocTokens, Document, Run, Url, Vendor
 from cwc.worker import analysis_window_run
@@ -236,6 +236,42 @@ def collection_changes(session: Session, query: CloudQuery, top: int = 8):
     moved = {slug: rate_changes(old_rows, new_rows, slug, page_types, top) for slug in slugs}
     # a vendor with nothing to report (first collection, or no notable movement) gets no note
     return earlier.created_at, {slug: m for slug, m in moved.items() if m.rising or m.falling}
+
+
+def find_term(session: Session, analysis: Analysis, text: str) -> str:
+    """A typed word or phrase as it is spelled in the counts: spaces tidied, and the case the vendors use."""
+    typed = " ".join(text.split())
+    best: dict[str, int] = {}
+    for row in analysis_rows(session, analysis):
+        if row.term == typed:
+            return typed
+        if row.term.lower() == typed.lower():
+            best[row.term] = best.get(row.term, 0) + row.tf
+    return max(best, key=best.get) if best else typed.lower()
+
+
+def term_across(session: Session, analysis: Analysis, query: CloudQuery, term: str) -> list[tuple[VendorCloud, CloudTerm | None]]:
+    """One term's numbers for every vendor. Counted as the screen counts it when the term is in that view
+    (a word inside a phrase, in the mixed view), otherwise every occurrence: a searched phrase has numbers
+    even when the screen shows single words."""
+    rows = analysis_rows(session, analysis)
+    page_types = set(query.page_types) if query.page_types is not None else None
+    across = []
+    for slug, name in vendor_list(session):
+        terms = slice_terms(rows, slug, page_types)
+        base = sum(t.tf_capped for t in terms.values() if t.n == 1) or 1
+        found = (mixed_view(terms) if query.view == "mixed" else terms).get(term) or terms.get(term)
+        match = CloudTerm(term, found.tf_capped, found.df, found.tf_capped / base * 10_000) if found and found.tf else None
+        across.append((VendorCloud(slug, name), match))
+    return across
+
+
+def term_pairings(session: Session, analysis: Analysis, query: CloudQuery, term: str, top: int = 6) -> dict[str, list]:
+    """Per vendor, the phrases a term is most often part of, over the page types on screen. Vendors with none are left out."""
+    rows = analysis_rows(session, analysis)
+    page_types = set(query.page_types) if query.page_types is not None else None
+    found = {slug: pairings(slice_terms(rows, slug, page_types), term, top) for slug, _ in vendor_list(session)}
+    return {slug: items for slug, items in found.items() if items}
 
 
 def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str, limit: int = 200) -> list[tuple[str, str, int, str]]:

@@ -4,7 +4,7 @@ import pytest
 from conftest import make_test_engine
 
 from cwc.analysis import (
-    AnalysisConfig, Doc, Stoplists, count_terms, distinctive, drop_subsumed, mixed_view, prune_analyses, rate_changes,
+    AnalysisConfig, Doc, Stoplists, count_terms, distinctive, drop_subsumed, mixed_view, pairings, prune_analyses, rate_changes,
     run_analysis, slice_terms,
 )
 from cwc.db import session_factory
@@ -140,6 +140,25 @@ def test_slice_adds_page_types_together():
     assert (terms["ransomware"].tf, terms["ransomware"].df) == (3, 2)
     only_blog = slice_terms(count_terms(docs, STOP, ALL_LAYERS), "veeam", page_types={"blog"})
     assert only_blog["ransomware"].tf == 2
+
+
+def test_pairings_list_the_phrases_a_word_is_part_of_with_their_share_of_its_uses():
+    docs = [d("veeam", "product", "cyber resilience", "data resilience", "cyber resilience plan", "resilience") for _ in range(3)]
+    docs += [d("rubrik", "product", "resilience") for _ in range(3)]
+    rows = count_terms(docs, STOP, ALL_LAYERS)
+    found = pairings(slice_terms(rows, "veeam"), "resilience")
+    assert [(p.phrase, p.pages, round(p.share, 2)) for p in found] == [
+        ("cyber resilience", 3, 0.5), ("data resilience", 3, 0.25), ("resilience plan", 3, 0.25)]
+    assert pairings(slice_terms(rows, "rubrik"), "resilience") == []  # only ever on its own
+    assert pairings(slice_terms(rows, "rubrik"), "zero trust") == []  # not used at all
+
+
+def test_pairings_of_a_phrase_are_the_longer_phrases_around_it():
+    docs = [d("veeam", "product", "cyber resilience plan", "presilience cyber resilience") for _ in range(3)]
+    found = pairings(slice_terms(count_terms(docs, STOP, ALL_LAYERS), "veeam"), "cyber resilience")
+    assert [p.phrase for p in found] == ["cyber resilience plan", "presilience cyber resilience"]
+    words = pairings(slice_terms(count_terms(docs, STOP, ALL_LAYERS), "veeam"), "resilience")
+    assert "presilience cyber" not in [p.phrase for p in words]  # whole words only
 
 
 def test_mixed_view_gives_each_occurrence_to_one_term_only():

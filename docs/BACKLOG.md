@@ -107,3 +107,11 @@ domain, then `reader.frameAncestors`.
 Update, same day: SharePoint refuses to embed the domain (and `azurewebsites.net`), so the embed
 and the referrer rule are replaced by an Azure App Service proxy with Entra ID sign-in and a secret
 header that Cloudflare requires (`docs/azure-proxy.md`). The Azure and Cloudflare steps are the owner's.
+
+## 6. Pairings and term search (asked by the executives, done 2026-12-15)
+
+- The term pane lists, per vendor, the phrases a word is most often part of ("resilience": data
+  resilience, cyber resilience ...) with the share of the word's uses. They come from the stored
+  counts (`analysis.pairings`): phrases one word longer than the term, so only adjacent words.
+- A search box in the header opens the same pane for any typed word or phrase, whatever its case,
+  and whatever view is on screen (`views.find_term`, `views.term_across`).

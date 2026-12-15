@@ -453,17 +453,17 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
         return Response(body, media_type="image/png" if fmt == "png" else "image/svg+xml", headers=headers)
 
     @app.get("/terms/panel", response_class=HTMLResponse)
-    def term_panel(request: Request, vendor: str, term: str):
+    def term_panel(request: Request, term: str, vendor: str = ""):
         query = parse_query(request)
         with app.state.sessions() as session:
             analysis = views.ensure_analysis(session, query)
-            wide = views.CloudQuery(query.layers, query.press_history, query.page_types, query.view, 100_000)
-            across = []
-            for cloud in views.vendor_clouds(session, analysis, wide):
-                match = next((t for t in cloud.terms if t.term == term), None)
-                across.append((cloud, match))
+            term = views.find_term(session, analysis, term)
+            across = views.term_across(session, analysis, query, term)
+            vendor = vendor or (across[0][0].slug if across else "")
             pages = {cloud.slug: views.pages_with_term(session, query, cloud.slug, term, limit=12) for cloud, _ in across}
-            return page(request, "_term_drawer.html", term=term, vendor=vendor, across=across, pages=pages, qs=query_string(query))
+            paired = views.term_pairings(session, analysis, query, term)
+            return page(request, "_term_drawer.html", term=term, vendor=vendor, across=across, pages=pages, paired=paired,
+                        qs=query_string(query))
 
     @app.post("/stopwords", response_class=HTMLResponse)
     def add_stopword(request: Request, term: str = Form(...), scope: str = Form("global")):

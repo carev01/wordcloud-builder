@@ -1,4 +1,8 @@
 <h2 class="term">{{ term }}</h2>
+{% if not across|map(attribute=1)|select|list %}
+<p>No vendor uses “{{ term }}” in the pages counted.</p>
+<p class="hint">Very common words are never counted, and product or company names only when “product names” are shown. Phrases longer than three words are not counted either: try a shorter one.</p>
+{% else %}
 <table class="data">
   <thead><tr><th>Vendor</th><th class="num">Pages using it</th><th class="num">Per 10,000 words</th><th></th></tr></thead>
   <tbody>
@@ -14,6 +18,21 @@
   {% endfor %}
   </tbody>
 </table>
+{% endif %}
+
+{% if paired %}
+<h3>Usually paired as</h3>
+<p class="hint">The phrases “{{ term }}” is most often part of, with the share of its uses. Select one for its details.</p>
+<dl class="paired">
+  {% for cloud, match in across %}
+  <dt><span class="dot" style="background: {{ vendor_colours.get(cloud.slug, '#5c6b7e') }}"></span>{{ cloud.name }}</dt>
+  <dd data-vendor="{{ cloud.slug }}">
+    {% for p in paired.get(cloud.slug, []) %}<button class="chip" data-term="{{ p.phrase }}" title="{{ p.pages|thousands }} pages">{{ p.phrase }} <span class="count">{{ (p.share * 100)|round|int or "<1" }}%</span></button>
+    {% else %}<span class="muted">no common pairing</span>{% endfor %}
+  </dd>
+  {% endfor %}
+</dl>
+{% endif %}
 
 {% for cloud, match in across %}
 {% if pages[cloud.slug] %}

@@ -16,6 +16,10 @@
     <a href="/urls" {% if active == "urls" %}aria-current="page"{% endif %}>Pages</a>
     {% if admin %}<a href="/runs" {% if active == "runs" %}aria-current="page"{% endif %}>Runs</a>{% endif %}
   </nav>
+  <form id="term-search" class="search" role="search">
+    <input type="search" name="term" aria-label="Search a word or phrase" placeholder="Search a word or phrase" required>
+    <button class="quiet">Search</button>
+  </form>
   {% if admin %}<p class="mode">Admin mode <a href="/admin/leave">Leave</a></p>{% endif %}
 </header>
 <main>
@@ -52,6 +56,11 @@
       return;
     }
     if (event.target === backdrop || event.target.id === 'drawer-close') close();
+  });
+  document.getElementById('term-search').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var term = this.elements.term.value.trim();
+    if (term) open('', term, this.elements.term);
   });
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && !drawer.hidden) close(); });
   // A link can open the drawer directly: /clouds?vendor=rubrik&term=zero%20trust

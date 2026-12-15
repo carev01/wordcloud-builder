@@ -299,6 +299,24 @@ def drop_subsumed(terms: dict[str, Term], share: float = 0.8) -> dict[str, Term]
     return {name: t for name, t in terms.items() if longer.get(name, 0) < share * t.tf}
 
 
+@dataclass(frozen=True)
+class Pairing:
+    phrase: str
+    pages: int
+    share: float  # of the term's own occurrences
+
+
+def pairings(terms: dict[str, Term], term: str, top: int = 6) -> list[Pairing]:
+    """The phrases one word longer that contain a term, most used first: what a word is usually paired with."""
+    own = terms.get(term)
+    if own is None or not own.tf:
+        return []
+    inside = " " + term + " "
+    found = [(name, t) for name, t in terms.items() if t.n == own.n + 1 and inside in " " + name + " "]
+    found.sort(key=lambda item: (-item[1].tf, item[0]))
+    return [Pairing(name, t.df, t.tf / own.tf) for name, t in found[:top]]
+
+
 def distinctive(rows: Iterable, vendor: str, top: int = 10, page_types: set[str] | None = None, min_df: int = 3) -> list[tuple[str, float]]:
     """Terms that set one vendor apart from the others: log-odds ratio with an informative
     Dirichlet prior (Monroe, Colaresi and Quinn 2008), on per-page capped counts. Higher is more distinctive."""

@@ -262,6 +262,36 @@ def test_term_drawer_compares_vendors_and_lists_pages_by_title(client, reader):
     assert "Hide term" in client.get("/terms/panel", params={"vendor": "veeam", "term": "data resilience"}).text
 
 
+def test_term_drawer_lists_the_phrases_a_word_is_paired_in_for_each_vendor(reader):
+    panel = reader.get("/terms/panel", params={"vendor": "veeam", "term": "resilience"}).text
+    assert "Usually paired as" in panel
+    assert 'data-term="data resilience"' in panel  # a pairing opens its own details
+    assert 'data-vendor="veeam"' in panel
+
+
+def test_every_reader_screen_has_a_term_search(reader):
+    for path in ("/clouds", "/summary", "/urls"):
+        assert 'id="term-search"' in reader.get(path).text, path
+
+
+def test_a_searched_term_is_found_whatever_its_case_and_without_naming_a_vendor(reader):
+    panel = reader.get("/terms/panel", params={"term": "  Data   Resilience "})
+    assert panel.status_code == 200
+    assert '<h2 class="term">data resilience</h2>' in panel.text
+    assert "veeam page 0" in panel.text
+
+
+def test_a_searched_phrase_shows_its_numbers_even_when_the_screen_shows_single_words(reader):
+    panel = reader.get("/terms/panel", params={"term": "data resilience", "view": "words"}).text
+    assert "veeam page 0" in panel
+    assert panel.count("not used") == 2  # Cohesity and Rubrik; Veeam has numbers
+
+
+def test_a_searched_term_nobody_uses_says_so(reader):
+    panel = reader.get("/terms/panel", params={"term": "quantum blockchain"}).text
+    assert "No vendor uses" in panel and "not used" not in panel
+
+
 # ---- reader and admin ------------------------------------------------------------------------
 
 
