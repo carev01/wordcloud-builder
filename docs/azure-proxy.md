@@ -13,25 +13,31 @@ browser -> App Service (Entra ID sign-in) -> Caddy proxy -> Cloudflare (secret h
 The proxy removes App Service's identity headers (`X-MS-*`, which carry the person's tokens)
 before forwarding, and replaces any `X-Proxy-Key` a caller sends with the real one.
 
-## 1. Create the app
+## 1. Create the app (Azure portal)
 
-```bash
-az login
-RG=wordcloud-rg; LOC=brazilsouth; PLAN=wordcloud-plan
-APP=<name>            # becomes https://<name>.azurewebsites.net
+The subscription is in the company's Entra tenant, so a single-tenant sign-in covers the readers.
 
-az group create -n $RG -l $LOC
-az appservice plan create -g $RG -n $PLAN --is-linux --sku F1     # F1 is free; B1 if it must never sleep
-az webapp create -g $RG -p $PLAN -n $APP \
-  --container-image-name ghcr.io/carev01/wordcloud-builder-proxy:latest
-az webapp config appsettings set -g $RG -n $APP --settings \
-  WEBSITES_PORT=8080 \
-  UPSTREAM=https://wordcloud-builder.area51.pp.ua \
-  PROXY_KEY=$(openssl rand -hex 24)
-az webapp update -g $RG -n $APP --https-only true
-```
+**Create a resource, Web App.**
 
-Older CLI versions name the image flag `--deployment-container-image-name`.
+- Basics: new resource group `wordcloud-rg`; a name (it becomes `https://<name>.azurewebsites.net`;
+  turn off "Secure unique default hostname" for the short form); Publish **Container**; OS
+  **Linux**; a nearby region; pricing plan **Free F1** (B1 if F1 refuses a container or must never sleep).
+- Container: image source **Other container registries**; access **Public**; registry server
+  `https://ghcr.io`; image and tag `carev01/wordcloud-builder-proxy:latest`; no startup command.
+- Review and create.
+
+**Then, on the app, Settings, Environment variables, App settings**, add and apply:
+
+| Name | Value |
+|---|---|
+| `WEBSITES_PORT` | `8080` |
+| `UPSTREAM` | `https://wordcloud-builder.area51.pp.ua` |
+| `PROXY_KEY` | a long random value, e.g. from `openssl rand -hex 24`; keep it out of chats and files |
+
+Under **Settings, Configuration, General settings**, check that **HTTPS Only** is on.
+
+The same with the CLI: `az webapp create ... --container-image-name ghcr.io/carev01/wordcloud-builder-proxy:latest`
+and `az webapp config appsettings set`.
 
 ## 2. Require Entra ID sign-in
 
@@ -46,13 +52,8 @@ To limit it to named people: **Entra ID, Enterprise applications**, the new appl
 
 ## 3. Make Cloudflare require the secret
 
-Read the key (do not paste it anywhere else):
-
-```bash
-az webapp config appsettings list -g $RG -n $APP --query "[?name=='PROXY_KEY'].value" -o tsv
-```
-
-In **Security, Security rules**, replace the referrer rule's expression with this one, action Block:
+In **Security, Security rules**, replace the referrer rule's expression with this one, action
+Block, using the value given to `PROXY_KEY`:
 
 ```
 (http.host eq "wordcloud-builder.area51.pp.ua"
