@@ -225,9 +225,12 @@ def collection_changes(session: Session, query: CloudQuery, top: int = 8):
     if len(snapshots) < 2:
         return None
     latest = snapshots[0]
-    # an earlier collection, not a recount of the latest one after a list change
+    # an earlier collection, not a recount of the latest one, and counted under the same rules: after a
+    # synonym, product-name or stopword change the difference would be ours, not the vendor's
+    rules = latest.config_json.get("rules")
     earlier = next((a for a in snapshots[1:] if a.run_id != latest.run_id
-                    and a.config_json.get("corpus") != latest.config_json.get("corpus")), None)
+                    and a.config_json.get("corpus") != latest.config_json.get("corpus")
+                    and rules and a.config_json.get("rules") == rules), None)
     if earlier is None:
         return None
     new_rows, old_rows = analysis_rows(session, latest), analysis_rows(session, earlier)

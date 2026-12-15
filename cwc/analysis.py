@@ -388,6 +388,17 @@ def load_docs(session: Session, run: Run, config: "AnalysisConfig | None" = None
     return docs, corpus_fingerprint(session, run, config)[0]
 
 
+def rules_fingerprint(session: Session, run: Run, stop: Stoplists, config: "AnalysisConfig | None" = None) -> str:
+    """Identity of the counting rules: tokenization and synonyms, product names, stopword lists.
+
+    Two collections counted under different rules differ because of our change, not the vendors'.
+    """
+    versions = sorted({v for (v,) in session.execute(_corpus_query(run, config, DocTokens.nlp_version))})
+    names = ROOT / "config" / "products.yaml"
+    names_digest = hashlib.sha256(names.read_bytes()).hexdigest() if names.exists() else "-"
+    return hashlib.sha256(json.dumps([versions, names_digest, stop.fingerprint()]).encode()).hexdigest()[:16]
+
+
 KEEP_RECENT = 12     # analyses made by trying settings in the UI
 KEEP_SNAPSHOTS = 6   # one per collection, for comparing collections over time
 
@@ -416,12 +427,17 @@ def run_analysis(session: Session, run: Run, stop: Stoplists, config: AnalysisCo
     config_hash = hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
     existing = session.scalar(select(Analysis).where(Analysis.config_hash == config_hash).order_by(Analysis.id.desc()).limit(1))
     if existing is not None:
+        added = {}
         if snapshot_run_id is not None and not existing.config_json.get("snapshot_of_run"):
-            existing.config_json = {**existing.config_json, "snapshot_of_run": snapshot_run_id}
+            added["snapshot_of_run"] = snapshot_run_id
+        if not existing.config_json.get("rules"):
+            added["rules"] = rules_fingerprint(session, run, stop, config)
+        if added:
+            existing.config_json = {**existing.config_json, **added}
             session.commit()
         return existing
     docs, _ = load_docs(session, run, config)
-    details = {**settings, "documents": documents}
+    details = {**settings, "documents": documents, "rules": rules_fingerprint(session, run, stop, config)}
     if snapshot_run_id is not None:
         details["snapshot_of_run"] = snapshot_run_id
     analysis = Analysis(run_id=run.id, config_hash=config_hash, config_json=details)

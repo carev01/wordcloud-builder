@@ -383,3 +383,23 @@ def test_a_vendor_whose_terms_did_not_move_has_no_change_note(tmp_path):
     run_analysis(session, later, STOP, AnalysisConfig(), snapshot_run_id=later.id)
     _since, moved = collection_changes(session, CloudQuery())
     assert "veeam" not in moved
+
+
+def test_collections_counted_under_different_rules_are_not_compared(tmp_path):
+    """A new synonym ("cleanroom" counted as "clean room") is a change of ours, not of the vendor's messaging."""
+    from datetime import date
+
+    from sqlalchemy import select
+
+    from cwc.discovery.run import start_run
+    from cwc.models import DocTokens
+    from cwc.views import CloudQuery, collection_changes
+
+    session, run = corpus(tmp_path, [("product", None)] * 3)
+    run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id)
+    later = start_run(session, "analyze", today=date(2026, 12, 15))
+    for tokens in session.scalars(select(DocTokens)):
+        tokens.segments, tokens.clean_hash, tokens.nlp_version = "clean room", tokens.clean_hash + "v2", "new-synonyms"
+    session.commit()
+    run_analysis(session, later, STOP, AnalysisConfig(), snapshot_run_id=later.id)
+    assert collection_changes(session, CloudQuery()) is None
