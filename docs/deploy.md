@@ -75,14 +75,19 @@ site, or past their refresh age (see `docs/phase5.md`), so a weekly run is a few
 
 `reader.enabled: true` adds a second copy of the web UI, `wordcloud-builder-reader`, started with
 `CWC_READER_ONLY=1`: Word clouds, Summary and Pages only. `/admin`, Runs and every operation answer
-404 there, whatever cookie the request carries. It has a Service and no Ingress.
+404 there, whatever cookie the request carries.
 
-- **Tunnel:** in the Cloudflare dashboard, add a public hostname to the tunnel with the service
-  `http://wordcloud-builder-reader.wordcloud-builder.svc:80`. Never point a tunnel at
-  `wordcloud-builder-web` or at the LAN ingress: that is the admin instance.
+- **Public address:** `reader.publicIngress` creates the Ingress `wordcloud-builder-reader-public`
+  for `wordcloud-builder.area51.pp.ua` on Traefik's `websecure` entrypoint, like the sibling
+  projects. Its certificate is `cloudflare-origin-ca`, copied into this namespace once:
+  `kubectl -n docextractor get secret cloudflare-origin-ca -o json | jq '{apiVersion, kind, type, data, metadata: {name: .metadata.name, namespace: "wordcloud-builder"}}' | kubectl apply -f -`
+- **Tunnel:** in the Cloudflare dashboard, add the public hostname to the tunnel with the same
+  service as the other published hosts (Traefik over HTTPS). The admin instance only answers on
+  the LAN host name, which Cloudflare never sends.
 - **Who may open it:** a Cloudflare firewall rule that blocks requests whose referrer is neither the
   SharePoint tenant nor the published hostname itself (the clicks inside the frame). This is
-  obscurity, not security: a referrer can be faked.
+  obscurity, not security: a referrer can be faked. Expression (Security, WAF, Custom rules, Block):
+  `(http.host eq "wordcloud-builder.area51.pp.ua" and not starts_with(http.referer, "https://<tenant>.sharepoint.com/") and not starts_with(http.referer, "https://wordcloud-builder.area51.pp.ua/"))`
 - **Framing:** set `reader.frameAncestors` to the tenant (`https://<tenant>.sharepoint.com`) so
   only that site can show the page in a frame. Empty, any site can.
 - **SharePoint:** add the published hostname to the site's allowed domains for embedding (HTML

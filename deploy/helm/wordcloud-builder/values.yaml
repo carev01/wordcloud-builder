@@ -27,14 +27,16 @@ web:
     limits: { memory: 2Gi }
 
 # The published, reader-only copy of the web UI: no admin mode, no Runs, no operations (they answer
-# 404). It has a Service and no Ingress: a Cloudflare tunnel is pointed at
-#   http://<release>-reader.<namespace>.svc:80
-# so nothing that comes through the tunnel can reach the admin instance.
+# 404). Its public Ingress serves only the public host name, so nothing that comes through the
+# Cloudflare tunnel can reach the admin instance.
 reader:
   enabled: false
   # Sites allowed to show it in a frame, space-separated origins, e.g.
   # "https://contoso.sharepoint.com". Empty: no framing rule is sent (any site may frame it).
   frameAncestors: ""
+  publicIngress:
+    host: ""               # wordcloud-builder.area51.pp.ua
+    tlsSecret: ""          # cloudflare-origin-ca (a copy in this namespace)
 
 ingress:
   enabled: true
