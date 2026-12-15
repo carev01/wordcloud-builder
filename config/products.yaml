@@ -165,33 +165,61 @@ rubrik:
   - Rubrik Firefly
   - Rubrik Forward
 # Seeded on 2026-12-14 from the site's own page names, before the first collection.
+# Commvault: refined on 2026-12-15 from its collected text, same method. Names that are also
+# ordinary phrases are listed only with the vendor's name in front ("Commvault Identity
+# Resilience", "Commvault Auto Recovery"), so "identity resilience" still counts as a phrase.
 commvault:
   - Commvault Systems
   - Commvault Cloud
   - Commvault Cloud Rewind
   - Commvault Cloud Console
   - Commvault Cloud Unity
+  - Commvault Cloud Backup & Recovery
+  - Commvault Cloud Cleanroom Recovery
+  - Commvault Cloud Air Gap Protect
+  - Commvault Cloud Autonomous Recovery
+  - Commvault Cloud for Government
+  - Commvault Cloud SaaS
   - Commvault Complete
   - Commvault Complete Data Protection
   - Commvault Backup & Recovery
+  - Commvault Disaster Recovery
   - Commvault HyperScale X
   - Commvault HyperScale
   - Commvault Command Center
   - Commvault Recovery Studio
   - Commvault Cleanroom Recovery
+  - Commvault Cleanroom
   - Commvault Air Gap Protect
+  - Commvault AirGap
   - Commvault Threat Scan
   - Commvault Threatwise
   - Commvault Risk Analysis
   - Commvault Auto Recovery
+  - Commvault Identity Resilience
+  - Commvault Geo Shield
+  - Commvault Grid
+  - Commvault Flex
+  - Commvault Edge
+  - Commvault Orchestrate
+  - Commvault Activate
+  - Commvault Advantage
+  - Commvault OnePass
+  - Commvault GO
+  - Commvault SHIFT
   - Commvault Compliance
   - Commvault Arlie
   - Cleanroom Recovery
   - Air Gap Protect
   - Cloud Rewind
+  - Threat Scan
+  - Synthetic Recovery
   - HyperScale X
   - Metallic AI
+  - Metallic SaaS
   - Clumio Backtrack
+  - Clumio CloudRecover
   - Clumio Cloud Recover
   - Clumio Cloud Resilience
+  - Clumio In-Place Recovery
   - Satori Cyber
