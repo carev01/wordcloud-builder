@@ -385,3 +385,33 @@ def test_summary_csv_and_xlsx_exports(client):
     assert any("top terms" in line and "backup" in line for line in lines)
     xlsx = client.get("/summary/export.xlsx")
     assert xlsx.content[:2] == b"PK"
+
+
+@pytest.fixture
+def published(app):
+    """The instance published outside the LAN: reader screens only, admin mode cannot be entered."""
+    public = create_app(app.state.database_url, count_in_background=False, reader_only=True,
+                        frame_ancestors="https://contoso.sharepoint.com")
+    with TestClient(public) as c:
+        yield c
+
+
+def test_published_instance_has_no_admin_mode(published):
+    assert published.get("/admin", follow_redirects=False).status_code == 404
+    published.cookies.set("cwc_admin", "1")  # a cookie brought from the LAN instance changes nothing
+    assert published.get("/runs").status_code == 404
+    assert published.post("/runs", data={"kind": "full"}).status_code == 404
+    assert published.post("/stopwords", data={"term": "backup", "scope": "global"}).status_code == 404
+    page = published.get("/clouds")
+    assert page.status_code == 200
+    assert 'href="/runs"' not in page.text and 'href="/admin"' not in page.text
+
+
+def test_published_instance_serves_the_reader_screens(published):
+    for path in ("/clouds", "/clouds/panel", "/summary", "/urls", "/terms/panel?vendor=veeam&term=backup", "/healthz"):
+        assert published.get(path).status_code == 200, path
+
+
+def test_published_instance_may_only_be_framed_by_the_named_site(published, reader):
+    assert published.get("/clouds").headers["content-security-policy"] == "frame-ancestors 'self' https://contoso.sharepoint.com"
+    assert "content-security-policy" not in reader.get("/clouds").headers

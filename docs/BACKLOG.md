@@ -93,3 +93,13 @@ pages; 919 are counted by default (English, press releases of the last 6 months 
 not refuse us. Product names were refined from the collected text and the analysis re-run (run 11).
 Commvault's identity colour is magenta, checked against the other three for colour-blind readers;
 clouds show two by two, and the PDF and summary take four vendors.
+
+## 5. Access control by network
+
+Decided on 2026-12-15: no login. Executives reach a reader-only copy through a Cloudflare tunnel,
+embedded in a SharePoint Online page; admin stays on the LAN. Cloudflare admits only requests
+referred by the SharePoint tenant (accepted as good enough; it is not real security).
+
+What was done: `CWC_READER_ONLY` mode and the `wordcloud-builder-reader` Deployment and Service
+(`docs/deploy.md`). To do by the owner: tunnel hostname, the referrer rule, the SharePoint allowed
+domain, then `reader.frameAncestors`.

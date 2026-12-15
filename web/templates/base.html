@@ -26,7 +26,7 @@
   <button type="button" class="close" id="drawer-close" aria-label="Close">Close</button>
   <div id="term-panel"></div>
 </aside>
-{% if not admin %}<footer class="foot"><a href="/admin">Admin</a></footer>{% endif %}
+{% if not admin and not reader_only %}<footer class="foot"><a href="/admin">Admin</a></footer>{% endif %}
 <script>
 (function () {
   var drawer = document.getElementById('drawer'), backdrop = document.getElementById('drawer-backdrop'), opener = null;

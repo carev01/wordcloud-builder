@@ -50,10 +50,12 @@ def is_admin(request: Request) -> bool:
     This is a switch, not security: anyone who opens /admin gets it. It keeps operations out of a
     reader's way until real roles exist (docs/BACKLOG.md).
     """
-    return request.cookies.get(ADMIN_COOKIE) == "1"
+    return not request.app.state.reader_only and request.cookies.get(ADMIN_COOKIE) == "1"
 
 
 def require_admin(request: Request) -> None:
+    if request.app.state.reader_only:  # the published instance has no operations at all
+        raise HTTPException(404)
     if not is_admin(request):
         raise HTTPException(403, "This action belongs to admin mode.")
 
@@ -113,10 +115,31 @@ def ago(moment: datetime | None) -> str:
     return f"{seconds // 86400} days ago"
 
 
-def create_app(database_url: str | None = None, count_in_background: bool = True) -> FastAPI:
+def create_app(database_url: str | None = None, count_in_background: bool = True, reader_only: bool | None = None,
+               frame_ancestors: str | None = None) -> FastAPI:
+    """Build the app.
+
+    `reader_only` (env `CWC_READER_ONLY=1`) is for the instance published outside the LAN: admin mode
+    cannot be entered and every operation answers 404, whatever cookie the request carries.
+    `frame_ancestors` (env `CWC_FRAME_ANCESTORS`, space-separated origins) names the sites allowed to
+    show the app in a frame, such as a SharePoint tenant; unset, no framing rule is sent.
+    """
+    import os
+
     database_url = database_url or Settings.from_env().database_url
+    if reader_only is None:
+        reader_only = os.environ.get("CWC_READER_ONLY", "").strip().lower() in ("1", "true", "yes", "on")
+    if frame_ancestors is None:
+        frame_ancestors = os.environ.get("CWC_FRAME_ANCESTORS", "").strip()
     app = FastAPI(title="Messaging clouds", docs_url=None, redoc_url=None)
     app.state.database_url = database_url
+    app.state.reader_only = reader_only
+    if frame_ancestors:
+        @app.middleware("http")
+        async def framing_rule(request: Request, call_next):
+            response = await call_next(request)
+            response.headers["Content-Security-Policy"] = f"frame-ancestors 'self' {frame_ancestors}"
+            return response
     app.state.sessions = session_factory(make_engine(database_url))
     app.state.counting = {}  # analysis key -> error text or None while a count is in flight
     app.state.lock = threading.Lock()
@@ -128,10 +151,12 @@ def create_app(database_url: str | None = None, count_in_background: bool = True
     app.mount("/static", StaticFiles(directory=str(HERE / "static")), name="static")
 
     def page(request: Request, name: str, **context) -> HTMLResponse:
-        return templates.TemplateResponse(request, name, {"admin": is_admin(request), **context})
+        return templates.TemplateResponse(request, name, {"admin": is_admin(request), "reader_only": reader_only, **context})
 
     @app.get("/admin")
     def enter_admin():
+        if reader_only:
+            raise HTTPException(404)
         response = RedirectResponse("/runs", status_code=303)
         response.set_cookie(ADMIN_COOKIE, "1", max_age=60 * 60 * 24 * 365, httponly=True, samesite="lax")
         return response

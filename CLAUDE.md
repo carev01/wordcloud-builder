@@ -107,7 +107,7 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
   Commands and behavior: `docs/deploy.md`. Deploying is a manual `helm upgrade`.
 - The repository is public: never commit credentials, and never print `DATABASE_URL` unmasked
   (use `safe_url`).
-- Three workloads from one image: `cwc web` (UI), `cwc worker` (the only process that executes
+- Workloads from one image: `cwc web` (UI, plus a reader-only copy for publishing), `cwc worker` (the only process that executes
   runs; exactly one replica), and a suspended schedule that calls `cwc enqueue full`.
 - Anything that starts work inserts a `queued` run (`cwc.worker.request_run`); never scrape from the
   web process or from a second process.
@@ -144,6 +144,10 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Two audiences. Reader screens (Word clouds, Summary, Pages) are for executives: few controls, plain
   words, no operations. Admin mode (`/admin`, a cookie; `require_admin` on routes, `admin` in
   templates) adds Runs and tuning. It is a switch, not access control; real roles are in the backlog.
+- Access control is by network: the published copy (`reader.enabled`, `CWC_READER_ONLY=1`, Service
+  `wordcloud-builder-reader`, reached through the Cloudflare tunnel) has no admin mode at all; the
+  admin instance is only on the LAN ingress. A new operation must use `require_admin`, which answers
+  404 on the published copy. See `docs/deploy.md`.
 - A reader never needs to know about layers, page-type lists or runs: use `SCOPES` presets and
   `CloudQuery.plain()` wording on reader screens.
 - The UI is server-rendered: Jinja2 templates in `web/templates` (fragments start with `_`), HTMX for

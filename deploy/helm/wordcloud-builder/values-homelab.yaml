@@ -1,2 +1,6 @@
 image:
   tag: latest
+
+reader:
+  enabled: true
+  frameAncestors: ""   # set to the SharePoint tenant, e.g. "https://<tenant>.sharepoint.com"

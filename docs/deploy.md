@@ -70,3 +70,21 @@ site, or past their refresh age (see `docs/phase5.md`), so a weekly run is a few
 - No backup of the PostgreSQL volume (vendorkb has a Kasten policy that could be copied).
 - `playwright-service` is unused; the plain HTTP engine needs no browser.
 - The UI has no login; it relies on the LAN.
+
+## Publishing the reader view (Cloudflare tunnel, SharePoint embed)
+
+`reader.enabled: true` adds a second copy of the web UI, `wordcloud-builder-reader`, started with
+`CWC_READER_ONLY=1`: Word clouds, Summary and Pages only. `/admin`, Runs and every operation answer
+404 there, whatever cookie the request carries. It has a Service and no Ingress.
+
+- **Tunnel:** in the Cloudflare dashboard, add a public hostname to the tunnel with the service
+  `http://wordcloud-builder-reader.wordcloud-builder.svc:80`. Never point a tunnel at
+  `wordcloud-builder-web` or at the LAN ingress: that is the admin instance.
+- **Who may open it:** a Cloudflare firewall rule that blocks requests whose referrer is neither the
+  SharePoint tenant nor the published hostname itself (the clicks inside the frame). This is
+  obscurity, not security: a referrer can be faked.
+- **Framing:** set `reader.frameAncestors` to the tenant (`https://<tenant>.sharepoint.com`) so
+  only that site can show the page in a frame. Empty, any site can.
+- **SharePoint:** add the published hostname to the site's allowed domains for embedding (HTML
+  Field Security), then use the Embed web part with the `https://` address.
+- **Try it from the LAN:** `kubectl -n wordcloud-builder port-forward svc/wordcloud-builder-reader 8080:80`.
