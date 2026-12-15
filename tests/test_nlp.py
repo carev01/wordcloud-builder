@@ -110,3 +110,16 @@ def test_company_name_does_not_leave_its_second_word_behind(nlp):
 def test_product_names_match_whole_words_only(nlp):
     tokens = flat(tokenize(nlp, "Veeam Software-defined storage", SYN, PRODUCTS))
     assert "^Veeam_Software" not in tokens
+
+
+def test_cleanroom_in_one_word_counts_as_clean_room(nlp):
+    import yaml
+
+    from cwc.analysis import ROOT
+
+    synonyms = Synonyms(yaml.safe_load((ROOT / "config" / "synonyms.yaml").read_text()))
+    for text in ("Recover in a cleanroom.", "Recover in a clean room.", "Recover in a clean-room.", "Recover in cleanrooms.",
+                 "Recover in clean rooms."):
+        assert flat(tokenize(nlp, text, synonyms)) == ["clean", "room"], text
+    names = ProductNames(["Cleanroom Recovery"])  # a product name stays a name
+    assert "^Cleanroom_Recovery" in flat(tokenize(nlp, "Test with Cleanroom Recovery today.", synonyms, names))
