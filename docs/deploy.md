@@ -93,3 +93,6 @@ site, or past their refresh age (see `docs/phase5.md`), so a weekly run is a few
 - **SharePoint:** add the published hostname to the site's allowed domains for embedding (HTML
   Field Security), then use the Embed web part with the `https://` address.
 - **Try it from the LAN:** `kubectl -n wordcloud-builder port-forward svc/wordcloud-builder-reader 8080:80`.
+
+Embedding was dropped on 2026-12-15 (SharePoint blocks the domain). Executives now sign in with
+Entra ID on an Azure App Service proxy in front of the public address: `docs/azure-proxy.md`.

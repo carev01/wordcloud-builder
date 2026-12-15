@@ -1,0 +1,18 @@
+# Reverse proxy run on Azure App Service, in front of the published reader instance.
+# App Service signs people in with Entra ID before a request reaches this proxy; the proxy then
+# forwards it to UPSTREAM with a shared secret that Cloudflare requires (see docs/deploy.md).
+#   UPSTREAM   https://wordcloud-builder.area51.pp.ua
+#   PROXY_KEY  the shared secret (an App Service application setting, never committed)
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT:8080} {
+	reverse_proxy {$UPSTREAM} {
+		header_up Host {upstream_hostport}
+		header_up X-Proxy-Key {$PROXY_KEY}
+		# App Service adds the signed-in person's identity and tokens; they stay in Azure
+		header_up -X-MS-*
+	}
+}

@@ -103,3 +103,7 @@ referred by the SharePoint tenant (accepted as good enough; it is not real secur
 What was done: `CWC_READER_ONLY` mode and the `wordcloud-builder-reader` Deployment and Service
 (`docs/deploy.md`). To do by the owner: tunnel hostname, the referrer rule, the SharePoint allowed
 domain, then `reader.frameAncestors`.
+
+Update, same day: SharePoint refuses to embed the domain (and `azurewebsites.net`), so the embed
+and the referrer rule are replaced by an Azure App Service proxy with Entra ID sign-in and a secret
+header that Cloudflare requires (`docs/azure-proxy.md`). The Azure and Cloudflare steps are the owner's.
