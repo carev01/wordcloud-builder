@@ -316,3 +316,51 @@ def test_rate_changes_between_two_collections():
     assert "backup" not in rising  # said as often as before, relative to the rest
     term, old, new = next(c for c in changes.falling if c[0] == "availability")
     assert old > 0 and new == 0
+
+
+def test_rate_changes_ignore_small_movements():
+    before = [d("veeam", "product", "backup recovery cloud") for _ in range(10)]
+    after = before + [d("veeam", "product", "backup recovery")]
+    changes = rate_changes(count_terms(before, STOP, ALL_LAYERS), count_terms(after, STOP, ALL_LAYERS), "veeam")
+    assert changes.rising == [] and changes.falling == []
+
+
+def test_rate_changes_are_empty_for_a_vendor_that_was_not_collected_before():
+    before = [d("cohesity", "product", "backup recovery") for _ in range(5)]
+    after = before + [d("veeam", "product", "backup resilience") for _ in range(5)]
+    changes = rate_changes(count_terms(before, STOP, ALL_LAYERS), count_terms(after, STOP, ALL_LAYERS), "veeam")
+    assert changes.rising == [] and changes.falling == []
+
+
+def test_a_recount_of_the_same_collection_is_not_compared_with_itself(tmp_path):
+    from sqlalchemy import select
+
+    from cwc.models import DocTokens
+    from cwc.views import CloudQuery, collection_changes
+
+    session, run = corpus(tmp_path, [("product", None)] * 3)
+    run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id)
+    tokens = session.scalars(select(DocTokens)).first()  # the same pages, tokenized again after a list change
+    tokens.segments, tokens.clean_hash = "renamed", "re-tokenized"
+    session.commit()
+    run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id + 1)
+    assert collection_changes(session, CloudQuery()) is None
+
+
+def test_a_vendor_whose_terms_did_not_move_has_no_change_note(tmp_path):
+    from datetime import date
+
+    from sqlalchemy import select
+
+    from cwc.discovery.run import start_run
+    from cwc.models import DocTokens
+    from cwc.views import CloudQuery, collection_changes
+
+    session, run = corpus(tmp_path, [("product", None)] * 3)
+    run_analysis(session, run, STOP, AnalysisConfig(), snapshot_run_id=run.id)
+    later = start_run(session, "analyze", today=date(2026, 12, 15))
+    session.scalars(select(DocTokens)).first().clean_hash = "fetched again, same words"
+    session.commit()
+    run_analysis(session, later, STOP, AnalysisConfig(), snapshot_run_id=later.id)
+    _since, moved = collection_changes(session, CloudQuery())
+    assert "veeam" not in moved

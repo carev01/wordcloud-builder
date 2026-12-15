@@ -2,8 +2,8 @@
 
 Follow-up work requested on 2026-12-14, after Phase 5, with the answers given the same day.
 
-Status on 2026-12-14: items 1 to 3 are built and deployed (see "What was done" under each);
-item 4 (Commvault) is collected by run 10; the role split (real access control) is still open.
+Status on 2026-12-15: items 1 to 4 are built and deployed (see "What was done" under each).
+Still open: the role split (real access control) and a usability check with the actual readers.
 
 ## 1. Usability and design pass on the web UI
 
@@ -86,3 +86,10 @@ page) must take four; "distinctive" becomes one vendor against three.
 
 Standing rules still apply: honor robots.txt, at most one request every 2 seconds per domain, and
 stop and report if the site refuses us rather than working around a block.
+
+What was done (details in `docs/commvault.md`): probed on 2026-12-14; robots.txt asks for one
+request every 5 seconds, which we follow. Run 10 read 2,732 URLs in 4 h 34 min and kept 1,195
+pages; 919 are counted by default (English, press releases of the last 6 months only). The site did
+not refuse us. Product names were refined from the collected text and the analysis re-run (run 11).
+Commvault's identity colour is magenta, checked against the other three for colour-blind readers;
+clouds show two by two, and the PDF and summary take four vendors.

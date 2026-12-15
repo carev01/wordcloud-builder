@@ -225,13 +225,17 @@ def collection_changes(session: Session, query: CloudQuery, top: int = 8):
     if len(snapshots) < 2:
         return None
     latest = snapshots[0]
-    earlier = next((a for a in snapshots[1:] if a.config_json.get("corpus") != latest.config_json.get("corpus")), None)
+    # an earlier collection, not a recount of the latest one after a list change
+    earlier = next((a for a in snapshots[1:] if a.run_id != latest.run_id
+                    and a.config_json.get("corpus") != latest.config_json.get("corpus")), None)
     if earlier is None:
         return None
     new_rows, old_rows = analysis_rows(session, latest), analysis_rows(session, earlier)
     page_types = set(query.page_types) if query.page_types is not None else None
     slugs = [slug for slug, _name in vendor_list(session)]
-    return earlier.created_at, {slug: rate_changes(old_rows, new_rows, slug, page_types, top) for slug in slugs}
+    moved = {slug: rate_changes(old_rows, new_rows, slug, page_types, top) for slug in slugs}
+    # a vendor with nothing to report (first collection, or no notable movement) gets no note
+    return earlier.created_at, {slug: m for slug, m in moved.items() if m.rising or m.falling}
 
 
 def pages_with_term(session: Session, query: CloudQuery, vendor: str, term: str, limit: int = 200) -> list[tuple[str, str, int, str]]:

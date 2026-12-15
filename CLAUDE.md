@@ -1,7 +1,8 @@
-# Competitive word clouds (Veeam, Cohesity, Rubrik)
+# Competitive word clouds (Veeam, Cohesity, Rubrik, Commvault)
 
 Builds one word cloud per vendor from English marketing pages and blog posts of the last 6 months.
 `PLAN.md` is the spec; its five phases are done and reported in `docs/phase0.md` to `docs/phase5.md`.
+Commvault was added afterwards (`docs/commvault.md`).
 Requested follow-up work, with the owner's answers, is in `docs/BACKLOG.md`.
 
 ## Stack
@@ -36,7 +37,7 @@ FIRECRAWL_URL=... uv run python scripts/phase0_probe.py [robots|sitemaps|feeds|l
 ```
 PLAN.md  CLAUDE.md  README.md  pyproject.toml  .env.example  docker-compose.yml
 config/
-  sites/{veeam,cohesity,rubrik}.yaml   # domains, sitemaps, include/exclude regex, page_type, limits
+  sites/{veeam,cohesity,rubrik,commvault}.yaml   # domains, sitemaps, include/exclude regex, page_type, limits
   stopwords/                           # english.txt, web.txt, marketing.txt, brands.txt
   synonyms.yaml
 cwc/
@@ -70,9 +71,11 @@ data/                   # SQLite database and exports (gitignored)
 - Read `robots.txt` before anything else on a site and never request a URL it disallows.
   If `robots.txt` cannot be read, request nothing else from that site.
 - At most **1 request every 2 seconds per domain**, enforced in our code before calling Firecrawl.
+  A longer `Crawl-delay` in robots.txt wins (Commvault: 5 seconds, one request at a time); discovery
+  refuses to run when a site asks for a slower pace than its YAML sets.
 - An "Access Denied" page is a refusal, not content: record it, stop requesting that site, and report it.
   Do not add stealth, user-agent spoofing or proxies to get past a block without the owner's decision.
-- Only the three `www` hosts are in scope. No other subdomain, no language-prefixed URL.
+- Only the four `www` hosts are in scope. No other subdomain, no language-prefixed URL.
 - Collected text is for internal analysis only.
 
 ## Firecrawl facts for this installation (confirmed in Phase 0, see docs/phase0.md)
@@ -84,7 +87,7 @@ data/                   # SQLite database and exports (gitignored)
   `metadata.url` never shows a redirect, and XML or plain text arrives wrapped in Chrome viewer markup.
   The plain engine reports the real status, final URL and content type.
 - Whatever the engine, also detect a block from the content (title "Access Denied", tiny body).
-- **Use the plain engine for all three sites**, always with
+- **Use the plain engine for all four sites**, always with
   `"headers": {"Accept-Language": "en-US,en;q=0.9"}` (its default is `*`).
 - `/v2/scrape` rejects `maxAge` and `storeInCache` as unknown keys, and fails when `location` is sent.
   There is no cache in this build: every scrape is fresh.
@@ -128,6 +131,9 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
   count time; only synonyms and tokenization rules (bump `NLP_VERSION`) force a re-tokenization.
 - Stopword, brand, person and synonym lists live in `config/stopwords/` and `config/synonyms.yaml`.
   A word that should not rank gets added there with a test in `tests/test_analysis.py` if it is a rule.
+- Product names (`config/products.yaml`) are part of a vendor's tokenization: changing a vendor's list
+  re-tokenizes only that vendor's pages on the next analysis. A new vendor's list is seeded, then
+  refined from its collected text.
 - Never `alembic downgrade` a database whose data matters: the Phase 3 downgrade drops `doc_tokens`.
 - What a run fetches is decided in one place, `queue.enqueue` (new, changed, aged, retry, forced).
   Refresh ages per page type are in each site's YAML under `refresh:`.

@@ -431,11 +431,12 @@ class Changes:
 
 
 def rate_changes(old_rows: Iterable, new_rows: Iterable, vendor: str, page_types: set[str] | None = None,
-                 top: int = 8, min_df: int = 3) -> Changes:
+                 top: int = 8, min_df: int = 3, min_change: float = 0.2) -> Changes:
     """Terms a vendor says more, or less, than in an earlier collection.
 
     Rates are occurrences per 10,000 counted words (capped at 5 per page), so a collection with
-    more pages does not look like more of everything.
+    more pages does not look like more of everything. A term must move by at least `min_change`
+    of its larger rate to be reported.
     """
     def rates(rows):
         terms = slice_terms(rows, vendor, page_types)
@@ -443,11 +444,15 @@ def rate_changes(old_rows: Iterable, new_rows: Iterable, vendor: str, page_types
         return {name: (t.tf_capped / base * 10_000, t.df) for name, t in terms.items()}
 
     old, new = rates(old_rows), rates(new_rows)
+    if not old or not new:  # a vendor collected for the first time has nothing to compare with
+        return Changes()
     moved = []
     for term in set(old) | set(new):
         before, df_before = old.get(term, (0.0, 0))
         now, df_now = new.get(term, (0.0, 0))
         if max(df_before, df_now) < min_df:
+            continue
+        if abs(now - before) < min_change * max(before, now):  # a recount shifts every rate a little
             continue
         moved.append((term, before, now))
     rising = sorted((m for m in moved if m[2] > m[1]), key=lambda m: m[1] - m[2])[:top]

@@ -1,6 +1,6 @@
 # Competitive word clouds
 
-One word cloud per vendor (Veeam, Cohesity, Rubrik) from their English marketing pages and the last
+One word cloud per vendor (Veeam, Cohesity, Rubrik, Commvault) from their English marketing pages and the last
 six months of blog posts. The plan is in `PLAN.md`; progress reports are in `docs/`.
 
 Status: all five phases of PLAN.md are done. Follow-up work is listed in `docs/BACKLOG.md`.
