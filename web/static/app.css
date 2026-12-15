@@ -167,6 +167,10 @@ table.urls td { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 
 /* ---- summary --------------------------------------------------------------------------- */
 .summaries { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+/* four vendors: four across, or two by two; never three and one left over */
+.summaries.count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1250px) { .summaries.count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .summaries.count-4 { grid-template-columns: 1fr; } }
 .summary { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); }
 .summary h2 { font-size: 1.35rem; }
 .summary .meta { margin: 0.3rem 0 0; }
