@@ -9,7 +9,7 @@ Deployed on 2026-12-14. The collection runs in the cluster; nothing needs the wo
 | Database | StatefulSet `wordcloud-builder-postgres` (PostgreSQL 16, 5 Gi volume, default storage class) | Password in Secret `wordcloud-builder-secrets`, created by hand, not in git |
 | Web UI | Deployment `wordcloud-builder-web` (1 replica), Service, Ingress `wordcloud-builder.k3s.home.lan` | Runs `cwc web`. No login. |
 | Worker | Deployment `wordcloud-builder-worker` (**always 1 replica**, `Recreate`) | Runs `cwc worker`: executes the runs requested from the UI. The only process that scrapes. |
-| Schedule | CronJob `wordcloud-builder-schedule`, **suspended** | Runs `cwc enqueue full`: only requests a run; the worker executes it. |
+| Schedule | CronJob `wordcloud-builder-schedule`, Mondays 06:00 UTC (enabled in the homelab since 2026-12-16; suspended by default) | Runs `cwc enqueue full`: only requests a run; the worker executes it. |
 | Settings | ConfigMap `wordcloud-builder-config` | `FIRECRAWL_URL=http://firecrawl-firecrawl-api.firecrawl.svc:3002` (the service, not the ingress) |
 | Image | `ghcr.io/carev01/wordcloud-builder:latest` | Built by GitHub Actions on every push to `main`; public, so no pull secret |
 

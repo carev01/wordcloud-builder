@@ -7,3 +7,6 @@ reader:
   publicIngress:
     host: wordcloud-builder.area51.pp.ua
     tlsSecret: cloudflare-origin-ca
+
+schedule:
+  suspend: false   # weekly full run, Mondays 06:00 UTC (enabled 2026-12-16)
