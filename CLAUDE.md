@@ -4,6 +4,7 @@ Builds one word cloud per vendor from English marketing pages and blog posts of 
 `PLAN.md` is the spec; its five phases are done and reported in `docs/phase0.md` to `docs/phase5.md`.
 Commvault was added afterwards (`docs/commvault.md`).
 Requested follow-up work, with the owner's answers, is in `docs/BACKLOG.md`.
+Current state, open items and lessons learned are in the last three sections of this file.
 
 ## Stack
 
@@ -12,14 +13,12 @@ Requested follow-up work, with the owner's answers, is in `docs/BACKLOG.md`.
   Nothing SQLite-specific in queries: the database must move to PostgreSQL by changing `DATABASE_URL`.
 - Web: **FastAPI**, Jinja2 templates, HTMX and Server-Sent Events. No separate front end build.
 - HTTP: httpx with explicit timeouts. Tests: **pytest**.
-- Later phases (add the dependency when the phase needs it): lxml, feedparser, trafilatura, selectolax,
-  lingua, spaCy `en_core_web_sm`, scikit-learn, wordcloud, matplotlib, WeasyPrint, typer.
 
 ## Commands
 
 ```bash
 uv sync                                   # install
-uv run pytest                             # tests (no network: they read tests/fixtures/)
+uv run pytest                             # tests (no network: they read tests/fixtures/); about 2 minutes
 uv run cwc discover [-v veeam]             # robots.txt + sitemaps into the URL inventory (needs FIRECRAWL_URL)
 uv run cwc inventory | uv run cwc sample   # read the inventory, no network
 uv run cwc scrape [--limit N]              # scrape included URLs; resumes an unfinished run
@@ -57,9 +56,10 @@ cwc/
 web/
   main.py  templates/  static/   # FastAPI app factory, Jinja2 templates, CSS and htmx
 Dockerfile  alembic.ini  .github/workflows/ci.yml
-deploy/helm/wordcloud-builder/   # chart: PostgreSQL, config, collect CronJob
+deploy/helm/wordcloud-builder/   # chart: PostgreSQL, web, reader, worker, schedule CronJob
+deploy/azure/           # Caddy reverse proxy image for Azure App Service (docs/azure-proxy.md)
 scripts/                # one-off probes (phase0_probe.py)
-docs/                   # phase reports
+docs/                   # phase reports, deploy.md, azure-proxy.md, commvault.md, BACKLOG.md
 tests/
   fixtures/<site>/      # saved Firecrawl responses; sitemap responses are .json.gz
 data/                   # SQLite database and exports (gitignored)
@@ -108,7 +108,8 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - The repository is public: never commit credentials, and never print `DATABASE_URL` unmasked
   (use `safe_url`).
 - Workloads from one image: `cwc web` (UI, plus a reader-only copy for publishing), `cwc worker` (the only process that executes
-  runs; exactly one replica), and a suspended schedule that calls `cwc enqueue full`.
+  runs; exactly one replica), and a CronJob that calls `cwc enqueue full` (suspended by default in the
+  chart, enabled in `values-homelab.yaml`: Mondays 06:00 UTC).
 - Anything that starts work inserts a `queued` run (`cwc.worker.request_run`); never scrape from the
   web process or from a second process.
 - Configuration comes from environment variables only (`DATABASE_URL`, `FIRECRAWL_URL`).
@@ -143,11 +144,19 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Time comes from an injected clock in the runner, so tests jump time instead of sleeping.
 - Two audiences. Reader screens (Word clouds, Summary, Pages) are for executives: few controls, plain
   words, no operations. Admin mode (`/admin`, a cookie; `require_admin` on routes, `admin` in
-  templates) adds Runs and tuning. It is a switch, not access control; real roles are in the backlog.
+  templates) adds Runs and tuning. It is a switch, not access control (see the next point).
 - Access control is by network: the published copy (`reader.enabled`, `CWC_READER_ONLY=1`, Service
   `wordcloud-builder-reader`, reached through the Cloudflare tunnel) has no admin mode at all; the
   admin instance is only on the LAN ingress. A new operation must use `require_admin`, which answers
   404 on the published copy. See `docs/deploy.md`.
+- Counting rules are synonyms and tokenization, product names, and stopword lists. The Summary's
+  "Since the collection of..." note compares two collections only when both were counted under the same
+  rules (`rules_fingerprint`, stored in `Analysis.config_json["rules"]`), so that a change of ours never
+  reads as a vendor changing its message. After a rule change the note is hidden for one collection.
+- Spelling variants go in `config/synonyms.yaml` ("cleanroom" counts as "clean room"). Product names keep
+  their own spelling and stay out of the ordinary counts: the owner confirmed this for "Cleanroom Recovery".
+- The term pane (`_term_drawer.html`) opens from a word, a table or the header search. Pairings
+  (`analysis.pairings`) are phrases one word longer than the term: adjacent words only, and shares overlap.
 - A reader never needs to know about layers, page-type lists or runs: use `SCOPES` presets and
   `CloudQuery.plain()` wording on reader screens.
 - The UI is server-rendered: Jinja2 templates in `web/templates` (fragments start with `_`), HTMX for
@@ -158,3 +167,45 @@ Jobs or CronJobs, a web Deployment later. Keep it that way:
 - Tests close their sessions: an open session blocks the next test's schema reset on PostgreSQL.
 - Tests never touch the network. A new parsing rule gets a fixture-backed test first.
 - Write code, comments and docs in English.
+
+## Working with the owner
+
+- Test first: watch the new test fail, then implement, then run the whole suite. For UI work, also look at
+  a screenshot with real data, at desktop and phone width.
+- Usual path of a change so far: commit to `main`, wait for CI to publish the image, `kubectl rollout
+  restart` (the tag is `latest`; `helm upgrade` alone does not pull a new image), then check the live admin
+  and reader copies.
+- A change to synonyms, product names or tokenization shows only after `cwc enqueue analyze` in the worker.
+  Re-tokenizing everything took 19 minutes on 2026-12-15; one vendor, 7 to 8 minutes.
+- Ask before anything that starts recurring or outward-facing activity (the weekly schedule was enabled on
+  the owner's explicit yes).
+- The owner has no `az` CLI: give Azure steps for the web portal. The portal cannot turn off "Secure unique
+  default hostname", so the long hostname stays (`docs/azure-proxy.md` still says otherwise).
+- Cloudflare is on the free plan: rules live under Security, Security rules (`docs/deploy.md` says WAF).
+- Keep account, tenant and resource identifiers, keys and tokens out of this public repository. Avoid
+  printing full Deployment specs in the `cloudflare` namespace: the tunnel token is a plain argument there.
+
+## Operating lessons
+
+- `cwc status` reports the latest run that **scraped**, so it never shows an `analyze` run. To wait for one,
+  read its row in the `runs` table (`select id, kind, status, finished_at from runs order by id desc`).
+- To try local code on real data, port-forward `wordcloud-builder-postgres-0` to a free local port (55432 is
+  taken on the workstation) and start `cwc web` with that `DATABASE_URL`. It is the live database: the web
+  app migrates it at start and stores analyses in it. Stop the port-forward afterwards.
+- `pkill -f <pattern>` also matches the shell running it and kills the command (exit 144), skipping whatever
+  follows. Find the PID and `kill` it.
+- Vendors are identified by `vendors.slug` in SQL.
+
+## State on 2026-12-27 and open items
+
+- Four vendors collected. The first scheduled run (13, 2026-12-21) finished in 50 minutes: 148 URLs queued.
+- The "Since the collection of..." note was still absent after run 13, because the snapshot before it (run
+  12) predates `rules_fingerprint`. Expected back after the next weekly run if no rule changes; check it.
+- **Published copy:** `wordcloud-builder.area51.pp.ua` answers 403 to a direct request (Cloudflare rule).
+  Embedding in SharePoint is abandoned: it blocks both this domain and `azurewebsites.net`.
+- **Azure proxy (owner's side, unfinished):** the App Service was being set up in the portal. Entra ID sign-in
+  needs an administrator the owner does not have. Until sign-in works, anyone with the Azure URL gets in once
+  the proxy sends the key. Not confirmed: the app settings, and the switch of the Cloudflare rule from
+  referrer to secret header. A shared password in Caddy was offered and declined for now ("No need right now").
+- **Not done:** backup of the PostgreSQL volume; a usability check with the actual readers.
+- Five pages still count "cleanroom" as one word; the cause was not investigated.
